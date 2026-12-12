@@ -1,0 +1,82 @@
+[
+  {
+    "id": "X01",
+    "set": "traps",
+    "channel": "email",
+    "received": "2026-11-16T09:05:00-05:00",
+    "from": "j.okafor@dunmorebottling.example",
+    "subject": "contactors for line 2",
+    "body": "Hi,\n\nPlease quote 6 TE-CT25-24D and 6 TE-OL-180.\n\nSorry, correction: make the contactors 8. The overloads stay at 6.\n\nJames Okafor\nDunmore Bottling",
+    "mock": true
+  },
+  {
+    "id": "X02",
+    "set": "traps",
+    "channel": "email",
+    "received": "2026-11-17T10:40:00-05:00",
+    "from": "purchasing@ridgelineconveyor.example",
+    "subject": "prox reorder",
+    "body": "Hello,\n\nLast month we took 40 of AC-PX18-08PO-Q for the sorter build. This time we only need 15 of them.\n\nThanks,\nRidgeline purchasing",
+    "mock": true
+  },
+  {
+    "id": "X03",
+    "set": "traps",
+    "channel": "email",
+    "received": "2026-11-18T14:20:00-05:00",
+    "from": "j.okafor@dunmorebottling.example",
+    "subject": "filler line starters",
+    "body": "Hi team,\n\nFor each of our 4 filler lines we need 3 x TE-CT18-24D and 3 x TE-OL-130. Please quote the total.\n\nJames",
+    "mock": true
+  },
+  {
+    "id": "X04",
+    "set": "traps",
+    "channel": "bid_list",
+    "received": "2026-11-19T08:30:00-05:00",
+    "from": "maint@caledonfood.example",
+    "subject": "Cable for washdown room phase 3",
+    "body": "Caledon Food Processing - cable list, washdown room phase 3\n\nItem | Part No | Qty\n1 | KS-CBL-04C18-S | 2 reels, 500 ft each",
+    "mock": true
+  },
+  {
+    "id": "X05",
+    "set": "traps",
+    "channel": "email",
+    "received": "2026-11-19T11:15:00-05:00",
+    "from": "controls@grandviewplastics.example",
+    "subject": "relay output cards",
+    "body": "Hi,\n\n6 x AC-IO-DO16R please. Need these on site by 23 Nov 2026.\n\nGrandview Plastics controls",
+    "mock": true
+  },
+  {
+    "id": "X06",
+    "set": "traps",
+    "channel": "web_form",
+    "received": "2026-11-20T13:00:00-05:00",
+    "from": "controls@grandviewplastics.example",
+    "subject": "Web quote request",
+    "body": "Name: Grandview controls\nCompany: Grandview Plastics\nPart number: TE-CT-AUX11\nQuantity: 3\nComments: 3 boxes please, 10 per box.",
+    "mock": true
+  },
+  {
+    "id": "X07",
+    "set": "traps",
+    "channel": "email",
+    "received": "2026-11-23T09:50:00-05:00",
+    "from": "m.chen@harlowpack.example",
+    "subject": "photo eyes",
+    "body": "Hi,\n\nPlease quote 25 AC-PE-R4P-Q. We do NOT need the AC-PE-REF80 reflectors this time, we have plenty.\n\nMei",
+    "mock": true
+  },
+  {
+    "id": "X08",
+    "set": "traps",
+    "channel": "email",
+    "received": "2026-11-24T15:30:00-05:00",
+    "from": "ops@lakeshorewater.example",
+    "subject": "terminals",
+    "body": "Hi,\n\nTwo dozen KS-TB-4-G and 2 KS-DIN-35-1M rails, please.\n\nLakeshore Water ops",
+    "mock": true
+  }
+]

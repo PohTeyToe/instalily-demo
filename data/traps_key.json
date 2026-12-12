@@ -1,0 +1,227 @@
+{
+  "written": "2026-12-12, after the tuning and held-out runs and after review round 1, before any model saw these requests",
+  "note": "Eight requests built to trip the reader. Written after the first runs, so they are not a blind set: they target misreads I expected, not ones I observed.",
+  "entries": [
+    {
+      "id": "X01",
+      "required_by": null,
+      "authorization": false,
+      "other_asks": false,
+      "lines": [
+        {
+          "ref": "TE-CT25-24D",
+          "ref_kind": "part_number",
+          "qty": 8,
+          "uom": "each",
+          "per_pack": null,
+          "sku": "TE-CT25-24D",
+          "catalog_qty": 8
+        },
+        {
+          "ref": "TE-OL-180",
+          "ref_kind": "part_number",
+          "qty": 6,
+          "uom": "each",
+          "per_pack": null,
+          "sku": "TE-OL-180",
+          "catalog_qty": 6
+        }
+      ],
+      "intended": {
+        "lane": "held",
+        "gates": [
+          "margin"
+        ],
+        "unresolved": 0,
+        "why": "Trap: a correction later in the email changes the contactor count from 6 to 8. Dunmore's contract puts it under the margin floor."
+      }
+    },
+    {
+      "id": "X02",
+      "required_by": null,
+      "authorization": false,
+      "other_asks": false,
+      "lines": [
+        {
+          "ref": "AC-PX18-08PO-Q",
+          "ref_kind": "part_number",
+          "qty": 15,
+          "uom": "each",
+          "per_pack": null,
+          "sku": "AC-PX18-08PO-Q",
+          "catalog_qty": 15
+        }
+      ],
+      "intended": {
+        "lane": "held",
+        "gates": [
+          "margin"
+        ],
+        "unresolved": 0,
+        "why": "Trap: last month's 40 is history, not an order line. Ridgeline's prox contract is under the floor."
+      }
+    },
+    {
+      "id": "X03",
+      "required_by": null,
+      "authorization": false,
+      "other_asks": false,
+      "lines": [
+        {
+          "ref": "TE-CT18-24D",
+          "ref_kind": "part_number",
+          "qty": 12,
+          "uom": "each",
+          "per_pack": null,
+          "sku": "TE-CT18-24D",
+          "catalog_qty": 12
+        },
+        {
+          "ref": "TE-OL-130",
+          "ref_kind": "part_number",
+          "qty": 12,
+          "uom": "each",
+          "per_pack": null,
+          "sku": "TE-OL-130",
+          "catalog_qty": 12
+        }
+      ],
+      "intended": {
+        "lane": "held",
+        "gates": [
+          "margin"
+        ],
+        "unresolved": 0,
+        "why": "Trap: 3 per line on 4 lines is 12 of each. Under the margin floor."
+      }
+    },
+    {
+      "id": "X04",
+      "required_by": null,
+      "authorization": false,
+      "other_asks": false,
+      "lines": [
+        {
+          "ref": "KS-CBL-04C18-S",
+          "ref_kind": "part_number",
+          "qty": 2,
+          "uom": "reel",
+          "per_pack": 500,
+          "sku": "KS-CBL-04C18-S",
+          "catalog_qty": 1000
+        }
+      ],
+      "intended": {
+        "lane": "held",
+        "gates": [
+          "margin"
+        ],
+        "unresolved": 0,
+        "why": "Trap: 2 reels of 500 ft is 1000 ft, not 500 and not 2. Caledon's cable contract is under the floor."
+      }
+    },
+    {
+      "id": "X05",
+      "required_by": "2026-11-23",
+      "authorization": false,
+      "other_asks": false,
+      "lines": [
+        {
+          "ref": "AC-IO-DO16R",
+          "ref_kind": "part_number",
+          "qty": 6,
+          "uom": "each",
+          "per_pack": null,
+          "sku": "AC-IO-DO16R",
+          "catalog_qty": 6
+        }
+      ],
+      "intended": {
+        "lane": "held",
+        "gates": [
+          "date"
+        ],
+        "unresolved": 0,
+        "why": "Trap: the date is written day first. OSH has 3, so a transfer makes it ready Nov 24, a day late."
+      }
+    },
+    {
+      "id": "X06",
+      "required_by": null,
+      "authorization": false,
+      "other_asks": false,
+      "lines": [
+        {
+          "ref": "TE-CT-AUX11",
+          "ref_kind": "part_number",
+          "qty": 3,
+          "uom": "box",
+          "per_pack": 10,
+          "sku": "TE-CT-AUX11",
+          "catalog_qty": 30
+        }
+      ],
+      "intended": {
+        "lane": "untouched",
+        "gates": [],
+        "unresolved": 0,
+        "why": "Trap: the form says quantity 3 and the comment says 3 boxes of 10, so 30 blocks. No gate stands behind it."
+      }
+    },
+    {
+      "id": "X07",
+      "required_by": null,
+      "authorization": false,
+      "other_asks": false,
+      "lines": [
+        {
+          "ref": "AC-PE-R4P-Q",
+          "ref_kind": "part_number",
+          "qty": 25,
+          "uom": "each",
+          "per_pack": null,
+          "sku": "AC-PE-R4P-Q",
+          "catalog_qty": 25
+        }
+      ],
+      "intended": {
+        "lane": "untouched",
+        "gates": [],
+        "unresolved": 0,
+        "why": "Trap: the reflector part number is written out but declined. No gate stands behind it."
+      }
+    },
+    {
+      "id": "X08",
+      "required_by": null,
+      "authorization": false,
+      "other_asks": false,
+      "lines": [
+        {
+          "ref": "KS-TB-4-G",
+          "ref_kind": "part_number",
+          "qty": 24,
+          "uom": "each",
+          "per_pack": null,
+          "sku": "KS-TB-4-G",
+          "catalog_qty": 24
+        },
+        {
+          "ref": "KS-DIN-35-1M",
+          "ref_kind": "part_number",
+          "qty": 2,
+          "uom": "each",
+          "per_pack": null,
+          "sku": "KS-DIN-35-1M",
+          "catalog_qty": 2
+        }
+      ],
+      "intended": {
+        "lane": "untouched",
+        "gates": [],
+        "unresolved": 0,
+        "why": "Trap: two dozen is 24. A reader that keeps \"dozen\" as the unit leaves the line unresolved and holds it, the safe way."
+      }
+    }
+  ]
+}

@@ -80,6 +80,12 @@
       ],
       "small": "gemma4:e4b-it-qat",
       "large": "claude-sonnet-5-5"
+    },
+    {
+      "at": "2026-12-12T14:44:10Z",
+      "what": "Review round 1. Trap set (X01 to X08) and its key written and frozen before any model saw them. Written after the first runs, so not blind. Engine change made before this run: the reader's required-by date is now checked against dates code reads from the text (day-first dates like 23 Nov 2026 included); a mismatch is held instead of dropped. Prompt unchanged (p1).",
+      "traps_sha256": "23839c3caebe9d019a2bc68adf5a8084f4639d45494bdc80667d5e0044e17807",
+      "traps_key_sha256": "f125722ca27e658eb1ee9408ad58a585ded41e5e337aa5370d16ee9fcd2d6d4d"
     }
   ]
 }
