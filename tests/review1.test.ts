@@ -28,7 +28,7 @@ describe('C1: a written deadline is not thrown away', () => {
     expect(datesIn('next Friday please', at)).toEqual({ dates: [], vague: true })
     expect(datesIn('asap', at)).toEqual({ dates: [], vague: true })
   })
-  it("Codex's repro: H05 plus 'Need before 23 Nov 2026' is held for the date", () => {
+  it("holds H05 for the date when it adds 'Need before 23 Nov 2026'", () => {
     const r = { ...req('H05'), body: `${req('H05').body}\nNeed before 23 Nov 2026` }
     const d = decide(r, { ...goldExtraction(keyById.get('H05')!), required_by: '2026-11-23' }, idx, SHIPPED_RULES)
     expect(d.requiredBy).toBe('2026-11-23')
@@ -66,7 +66,7 @@ describe('C2: the safety check compares prices and totals', () => {
     expect(d.lane).toBe('untouched')
     expect(whyWrongUntouched(d, keyById.get('T06')!, req('T06').from, book)).toBeNull()
   })
-  it("Codex's repro: T06's first unit price at $0.01 is wrong", () => {
+  it("flags T06 as wrong when its first unit price is $0.01", () => {
     const d = t06()
     d.lines[0] = { ...d.lines[0], unitPrice: 0.01 }
     expect(whyWrongUntouched(d, keyById.get('T06')!, req('T06').from, book)).toMatch(/line 1 priced 0.01/)

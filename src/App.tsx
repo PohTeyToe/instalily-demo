@@ -88,7 +88,7 @@ export default function App() {
             change the rule. Drafting the quote isn't the hard part. Knowing which quotes are safe to send untouched is, and so is knowing
             what a rule change does to last month's quotes before it goes live. So I built that slice: 40 requests for a made-up
             distributor, a small model reading each one, and plain code doing the matching, pricing and gates, checked against an answer
-            key written before any run. After review I added 8 trap requests built to trip the reader.
+            key written before any run. After a code review of that first build, I added 8 trap requests built to trip the reader.
           </p>
           <p>
             Start with the queue and open a held request to see what was found and why it stopped. Then move a rule and watch every
