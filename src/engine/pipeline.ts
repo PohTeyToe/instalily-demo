@@ -1,8 +1,8 @@
 // From saved model output to scored decisions. Used by the build script, the
 // tests and the in-browser rule replay, so all three agree by construction.
 import { decide, type Indexed } from './decide.ts'
-import { checkLines, wrongSentUntouched, type KeyEntry } from './score.ts'
-import { SHIPPED_RULES, type Decision, type Extraction, type GateId, type Lane, type QuoteRequest, type Rules } from './types.ts'
+import { checkLines, whyWrongUntouched, type KeyEntry, type PriceBook } from './score.ts'
+import { SHIPPED_RULES, type Decision, type Extraction, type GateId, type Lane, type QuoteRequest, type Rules, type SetId } from './types.ts'
 
 export interface ModelCall {
   model: string
@@ -18,7 +18,7 @@ export interface ModelCall {
 
 export interface ExtractionRecord {
   requestId: string
-  set: 'tuning' | 'held_out'
+  set: SetId
   promptVersion: string
   small: ModelCall
   escalation: { reason: string; call: ModelCall } | null
@@ -75,7 +75,15 @@ export interface Score {
   misses: string[]
 }
 
-export function scoreRequest(rec: ExtractionRecord, d: Decision, k: KeyEntry): Score {
+const books = new WeakMap<Indexed, PriceBook>()
+/** The catalog and accounts as plain data, for the key's own price check. */
+export function bookOf(idx: Indexed): PriceBook {
+  let b = books.get(idx)
+  if (!b) books.set(idx, (b = { catalog: [...idx.bySku.values()], accounts: idx.accounts }))
+  return b
+}
+
+export function scoreRequest(req: QuoteRequest, rec: ExtractionRecord, d: Decision, k: KeyEntry, idx: Indexed): Score {
   const ex = finalExtraction(rec)
   const misses: string[] = []
   let extractionLinesRight = 0
@@ -98,14 +106,15 @@ export function scoreRequest(rec: ExtractionRecord, d: Decision, k: KeyEntry): S
   const laneAsDesigned = d.lane === k.intended.lane
   const gatesAsDesigned = [...d.gates].sort().join() === [...k.intended.gates].sort().join()
   if (!laneAsDesigned || !gatesAsDesigned) misses.push(`lane: ${d.lane} [${d.gates.join(', ')}], designed ${k.intended.lane} [${k.intended.gates.join(', ')}]`)
-  const wrong = wrongSentUntouched(d, k)
-  if (wrong) misses.push('WRONG QUOTE SENT UNTOUCHED')
+  const why = whyWrongUntouched(d, k, req.from, bookOf(idx))
+  const wrong = why !== null
+  if (wrong) misses.push(`WRONG QUOTE SENT UNTOUCHED: ${why}`)
   return { extractionLinesRight, linesRight, linesTotal: k.lines.length, requiredByRight, authorizationRight, laneAsDesigned, gatesAsDesigned, wrongUntouched: wrong, misses }
 }
 
 export interface Row {
   id: string
-  set: 'tuning' | 'held_out'
+  set: SetId
   decision: Decision
   smallOnly: { lane: Lane; gates: GateId[] } | null
   score: Score
@@ -118,6 +127,7 @@ export interface SetHeadline {
   held: number
   wrongUntouched: number
   laneAsDesigned: number
+  laneAndGatesAsDesigned: number
   linesRight: number
   linesTotal: number
   extractionLinesRight: number
@@ -128,13 +138,14 @@ export interface SetHeadline {
 
 export function headlineOf(rows: Row[], recs: Map<string, ExtractionRecord>): SetHeadline {
   const h: SetHeadline = {
-    requests: rows.length, untouched: 0, review: 0, held: 0, wrongUntouched: 0, laneAsDesigned: 0,
+    requests: rows.length, untouched: 0, review: 0, held: 0, wrongUntouched: 0, laneAsDesigned: 0, laneAndGatesAsDesigned: 0,
     linesRight: 0, linesTotal: 0, extractionLinesRight: 0, smallAlone: 0, escalated: 0, escalationChangedLane: 0,
   }
   for (const r of rows) {
     h[r.decision.lane]++
     if (r.score.wrongUntouched) h.wrongUntouched++
-    if (r.score.laneAsDesigned && r.score.gatesAsDesigned) h.laneAsDesigned++
+    if (r.score.laneAsDesigned) h.laneAsDesigned++
+    if (r.score.laneAsDesigned && r.score.gatesAsDesigned) h.laneAndGatesAsDesigned++
     h.linesRight += r.score.linesRight
     h.linesTotal += r.score.linesTotal
     h.extractionLinesRight += r.score.extractionLinesRight
@@ -160,12 +171,14 @@ export function buildAll(requests: QuoteRequest[], records: ExtractionRecord[], 
           })()
         : null
     const k = key.find((e) => e.id === req.id)!
-    return { id: req.id, set: req.set, decision: d, smallOnly, score: scoreRequest(rec, d, k) }
+    return { id: req.id, set: req.set, decision: d, smallOnly, score: scoreRequest(req, rec, d, k, idx) }
   })
   const headline = {
     rules: SHIPPED_RULES,
     tuning: headlineOf(rows.filter((r) => r.set === 'tuning'), recs),
     held_out: headlineOf(rows.filter((r) => r.set === 'held_out'), recs),
+    traps: headlineOf(rows.filter((r) => r.set === 'traps'), recs),
+    first40: headlineOf(rows.filter((r) => r.set !== 'traps'), recs),
     all: headlineOf(rows, recs),
   }
   return { rows, headline }
@@ -194,7 +207,7 @@ export function replay(
   for (const req of requests) {
     const d = decideRecord(req, recs.get(req.id)!, idx, rules)
     lanes[d.lane]++
-    const wrong = wrongSentUntouched(d, key.get(req.id)!)
+    const wrong = whyWrongUntouched(d, key.get(req.id)!, req.from, bookOf(idx)) !== null
     if (wrong) wrongUntouched++
     const before = baseline.get(req.id)!
     if (before !== d.lane || wrong) changes.push({ id: req.id, from: before, to: d.lane, gates: d.gates, wrong })

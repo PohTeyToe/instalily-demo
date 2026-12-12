@@ -63,9 +63,11 @@ export interface XrefRow {
 
 export type Channel = 'email' | 'bid_list' | 'spreadsheet' | 'web_form'
 
+export type SetId = 'tuning' | 'held_out' | 'traps'
+
 export interface QuoteRequest {
   id: string
-  set: 'tuning' | 'held_out'
+  set: SetId
   channel: Channel
   received: string // ISO datetime, America/Toronto
   from: string // sender address, domain picks the account

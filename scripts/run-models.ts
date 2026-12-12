@@ -99,7 +99,7 @@ function finish(model: string, started: string, ms: number, tokensIn: number, to
 
 const arg = process.argv[2] ?? 'tuning'
 const { idx, requests } = loadAll()
-const pick = arg === 'tuning' || arg === 'held_out' ? requests.filter((r) => r.set === arg) : requests.filter((r) => arg.split(',').includes(r.id))
+const pick = arg === 'tuning' || arg === 'held_out' || arg === 'traps' ? requests.filter((r) => r.set === arg) : requests.filter((r) => arg.split(',').includes(r.id))
 mkdirSync(new URL('extractions/', DATA), { recursive: true })
 
 for (const r of pick) {

@@ -1,8 +1,7 @@
-// Compare a decision with the answer key. "Wrong" means the quote that would
-// go out has a different set of (sku, qty) lines than the key, or a line the
-// key says nobody can resolve was resolved anyway. Price and date follow from
-// sku, qty and account, so a right line has a right price and date.
-import type { Decision, Extraction, GateId, Lane } from './types.ts'
+// Compare a decision with the answer key: which lines it should have, what
+// they should cost, and whether the quote promises a date the customer cannot
+// have.
+import type { Account, CatalogItem, Decision, Extraction, GateId, Lane } from './types.ts'
 import { EXTRACTION_SCHEMA_VERSION } from './types.ts'
 
 export interface KeyLine {
@@ -57,11 +56,53 @@ export function checkLines(d: Decision, k: KeyEntry): LineCheck {
   return { expected, got, missing, extra: pool }
 }
 
-/** The quote would leave untouched and does not match the key. */
-export function wrongSentUntouched(d: Decision, k: KeyEntry): boolean {
-  if (d.lane !== 'untouched') return false
+// ---- the price the key implies ----
+// A second, separate implementation of the price list on purpose: it reads the
+// catalog and the sender's account directly and never calls the engine, so a
+// pricing bug in the engine shows up as a mismatch here.
+
+export interface PriceBook {
+  catalog: CatalogItem[]
+  accounts: Account[]
+}
+
+const cents = (n: number) => Math.round(n * 100) / 100
+
+export function keyUnitPrice(sku: string, qty: number, from: string, book: PriceBook): number | null {
+  const item = book.catalog.find((c) => c.sku === sku)
+  if (!item) return null
+  const domain = from.slice(from.indexOf('@') + 1).toLowerCase()
+  const off = book.accounts.find((a) => a.domain === domain)?.contract[item.family] ?? 0
+  if (off > 0) return cents(item.list * (100 - off) / 100)
+  const big = item.unit === 'ft' ? qty >= 5000 : qty >= 100
+  const mid = item.unit === 'ft' ? qty >= 1000 : qty >= 25
+  return cents(item.list * (big ? 0.9 : mid ? 0.95 : 1))
+}
+
+/**
+ * Why the quote would leave untouched and still be wrong, or null. Wrong means
+ * a line, quantity, unit price or total the key disagrees with, or a ready date
+ * later than the key's required-by date.
+ */
+export function whyWrongUntouched(d: Decision, k: KeyEntry, from: string, book: PriceBook): string | null {
+  if (d.lane !== 'untouched') return null
   const c = checkLines(d, k)
-  if (c.missing.length || c.extra.length) return true
-  // A missed required-by date only matters if the quote then promises late.
-  return k.required_by !== null && d.readyBy !== null && d.readyBy > k.required_by
+  if (c.missing.length || c.extra.length) {
+    return `lines ${c.got.join(', ') || 'none'}; the key has ${c.expected.join(', ')}`
+  }
+  let total = 0
+  for (const l of d.lines) {
+    const want = l.sku ? keyUnitPrice(l.sku, l.qty, from, book) : null
+    if (want === null || l.unitPrice === null || l.extended === null) return `line ${l.index} has no price the key can check`
+    if (Math.abs(l.unitPrice - want) > 0.005) return `line ${l.index} priced ${l.unitPrice.toFixed(2)}; the price list gives ${want.toFixed(2)}`
+    if (Math.abs(l.extended - cents(want * l.qty)) > 0.005) return `line ${l.index} extends to ${l.extended.toFixed(2)}; ${l.qty} at ${want.toFixed(2)} is ${cents(want * l.qty).toFixed(2)}`
+    total += cents(want * l.qty)
+  }
+  if (Math.abs(d.total - cents(total)) > 0.005) return `total ${d.total.toFixed(2)}; the lines add to ${cents(total).toFixed(2)}`
+  if (k.required_by !== null && d.readyBy !== null && d.readyBy > k.required_by) return `ready ${d.readyBy}, the customer needs it by ${k.required_by}`
+  return null
+}
+
+export function wrongSentUntouched(d: Decision, k: KeyEntry, from: string, book: PriceBook): boolean {
+  return whyWrongUntouched(d, k, from, book) !== null
 }

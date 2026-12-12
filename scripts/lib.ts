@@ -13,7 +13,8 @@ export function loadAll() {
     accounts: readJson('accounts.json'),
     xref: readJson('xref.json'),
   })
-  const requests = readJson<QuoteRequest[]>('requests.json')
-  const key = readJson<{ entries: KeyEntry[] }>('answer_key.json').entries
+  // The trap set was written after the first runs; it lives in its own files.
+  const requests = [...readJson<QuoteRequest[]>('requests.json'), ...readJson<QuoteRequest[]>('traps.json')]
+  const key = [...readJson<{ entries: KeyEntry[] }>('answer_key.json').entries, ...readJson<{ entries: KeyEntry[] }>('traps_key.json').entries]
   return { idx, requests, key }
 }

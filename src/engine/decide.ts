@@ -1,5 +1,6 @@
 // The decision engine: resolve every line, price it, date it, apply the six
 // gates, pick a lane. Pure functions over data passed in, no I/O.
+import { datesIn } from './dates.ts'
 import { canonicalTokens, normalizePn } from './normalize.ts'
 import {
   GATE_LABEL,
@@ -186,29 +187,35 @@ export function grounded(ref: string, body: string): boolean {
   return squash(body).includes(squash(ref))
 }
 
-// A required-by date only counts if the request says something date-like.
-const DATE_WORDS =
-  /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\b|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}\/\d{1,2}\b|\b(mon|tues|wednes|thurs|fri|satur|sun)day\b|\b(today|tomorrow|tonight|asap|eod|eow)\b|\bend of (the )?(day|week|month)\b|\bnext week\b/i
-export function mentionsDate(text: string): boolean {
-  return DATE_WORDS.test(text)
-}
-
 // ---- the decision ----
 
 export function decide(req: QuoteRequest, exIn: Extraction, idx: Indexed, rules: Rules, reader = 'reader'): Decision {
   const account = accountFor(req.from, idx.accounts)
   const home: BranchId = account?.branch ?? 'HAM'
   const audit: string[] = []
-  let ex = exIn
-  if (ex.required_by && !mentionsDate(`${req.subject}\n${req.body}`)) {
-    audit.push(`${req.received.slice(0, 16).replace('T', ' ')}  engine  reader returned required-by ${ex.required_by} but the request names no date; ignored`)
-    ex = { ...ex, required_by: null }
-  }
   const gates = new Set<GateId>()
   const review: string[] = []
   const unresolved: string[] = []
   const policyHolds: string[] = []
   const at = req.received.slice(0, 16).replace('T', ' ')
+
+  // The reader's required-by date is checked against the dates code finds in
+  // the text. Dropped only when the text has no date at all; any other
+  // mismatch goes to a person.
+  let ex = exIn
+  const written = datesIn(`${req.subject}\n${req.body}`, req.received)
+  if (ex.required_by && !written.dates.includes(ex.required_by)) {
+    if (!written.dates.length && !written.vague) {
+      audit.push(`${at}  engine  reader returned required-by ${ex.required_by} but the request names no date; ignored`)
+      ex = { ...ex, required_by: null }
+    } else {
+      const seen = written.dates.length ? `the request says ${written.dates.join(' or ')}` : 'the request gives no exact date'
+      unresolved.push(`required-by ${ex.required_by} does not match a date in the request (${seen})`)
+      audit.push(`${at}  engine  reader returned required-by ${ex.required_by}; ${seen}; held`)
+    }
+  } else if (!ex.required_by && written.dates.length) {
+    review.push(`the request names ${written.dates.join(', ')}, which the reader did not take as a deadline`)
+  }
 
   audit.push(`${at}  ${reader}  read ${ex.lines.length} line(s), required-by ${ex.required_by ?? 'not stated'}`)
   audit.push(`${at}  engine  account ${account ? `${account.id} ${account.name}` : `none for ${req.from.split('@')[1]}`}, home branch ${home}`)
