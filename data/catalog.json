@@ -1,0 +1,2030 @@
+[
+  {
+    "sku": "AC-PX08-02PO-Q",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M08 thread, 2 mm range, PNP, N.O., M12 quick-disconnect",
+    "match": [
+      "prox",
+      "m08",
+      "2mm",
+      "pnp",
+      "n_o",
+      "qd"
+    ],
+    "unit": "each",
+    "list": 62,
+    "cost": 39.68,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PX08-02PO-C2",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M08 thread, 2 mm range, PNP, N.O., 2 m PVC cable",
+    "match": [
+      "prox",
+      "m08",
+      "2mm",
+      "pnp",
+      "n_o",
+      "cable2m"
+    ],
+    "unit": "each",
+    "list": 68,
+    "cost": 43.52,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PX08-02NO-Q",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M08 thread, 2 mm range, NPN, N.O., M12 quick-disconnect",
+    "match": [
+      "prox",
+      "m08",
+      "2mm",
+      "npn",
+      "n_o",
+      "qd"
+    ],
+    "unit": "each",
+    "list": 62,
+    "cost": 39.68,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PX08-02NO-C2",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M08 thread, 2 mm range, NPN, N.O., 2 m PVC cable",
+    "match": [
+      "prox",
+      "m08",
+      "2mm",
+      "npn",
+      "n_o",
+      "cable2m"
+    ],
+    "unit": "each",
+    "list": 68,
+    "cost": 43.52,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PX12-04PO-Q",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M12 thread, 4 mm range, PNP, N.O., M12 quick-disconnect",
+    "match": [
+      "prox",
+      "m12",
+      "4mm",
+      "pnp",
+      "n_o",
+      "qd"
+    ],
+    "unit": "each",
+    "list": 58,
+    "cost": 37.12,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PX12-04PO-C2",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M12 thread, 4 mm range, PNP, N.O., 2 m PVC cable",
+    "match": [
+      "prox",
+      "m12",
+      "4mm",
+      "pnp",
+      "n_o",
+      "cable2m"
+    ],
+    "unit": "each",
+    "list": 64,
+    "cost": 40.96,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PX12-04NO-Q",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M12 thread, 4 mm range, NPN, N.O., M12 quick-disconnect",
+    "match": [
+      "prox",
+      "m12",
+      "4mm",
+      "npn",
+      "n_o",
+      "qd"
+    ],
+    "unit": "each",
+    "list": 58,
+    "cost": 37.12,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PX12-04NO-C2",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M12 thread, 4 mm range, NPN, N.O., 2 m PVC cable",
+    "match": [
+      "prox",
+      "m12",
+      "4mm",
+      "npn",
+      "n_o",
+      "cable2m"
+    ],
+    "unit": "each",
+    "list": 64,
+    "cost": 40.96,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PX18-08PO-Q",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M18 thread, 8 mm range, PNP, N.O., M12 quick-disconnect",
+    "match": [
+      "prox",
+      "m18",
+      "8mm",
+      "pnp",
+      "n_o",
+      "qd"
+    ],
+    "unit": "each",
+    "list": 64,
+    "cost": 40.96,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PX18-08PO-C2",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M18 thread, 8 mm range, PNP, N.O., 2 m PVC cable",
+    "match": [
+      "prox",
+      "m18",
+      "8mm",
+      "pnp",
+      "n_o",
+      "cable2m"
+    ],
+    "unit": "each",
+    "list": 70,
+    "cost": 44.8,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PX18-08NO-Q",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M18 thread, 8 mm range, NPN, N.O., M12 quick-disconnect",
+    "match": [
+      "prox",
+      "m18",
+      "8mm",
+      "npn",
+      "n_o",
+      "qd"
+    ],
+    "unit": "each",
+    "list": 64,
+    "cost": 40.96,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PX18-08NO-C2",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M18 thread, 8 mm range, NPN, N.O., 2 m PVC cable",
+    "match": [
+      "prox",
+      "m18",
+      "8mm",
+      "npn",
+      "n_o",
+      "cable2m"
+    ],
+    "unit": "each",
+    "list": 70,
+    "cost": 44.8,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PX30-15PO-Q",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M30 thread, 15 mm range, PNP, N.O., M12 quick-disconnect",
+    "match": [
+      "prox",
+      "m30",
+      "15mm",
+      "pnp",
+      "n_o",
+      "qd"
+    ],
+    "unit": "each",
+    "list": 79,
+    "cost": 50.56,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PX30-15PO-C2",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M30 thread, 15 mm range, PNP, N.O., 2 m PVC cable",
+    "match": [
+      "prox",
+      "m30",
+      "15mm",
+      "pnp",
+      "n_o",
+      "cable2m"
+    ],
+    "unit": "each",
+    "list": 85,
+    "cost": 54.4,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PX30-15NO-Q",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M30 thread, 15 mm range, NPN, N.O., M12 quick-disconnect",
+    "match": [
+      "prox",
+      "m30",
+      "15mm",
+      "npn",
+      "n_o",
+      "qd"
+    ],
+    "unit": "each",
+    "list": 79,
+    "cost": 50.56,
+    "stocked": false,
+    "discontinued": false,
+    "leadDays": 18,
+    "mock": true
+  },
+  {
+    "sku": "AC-PX30-15NO-C2",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M30 thread, 15 mm range, NPN, N.O., 2 m PVC cable",
+    "match": [
+      "prox",
+      "m30",
+      "15mm",
+      "npn",
+      "n_o",
+      "cable2m"
+    ],
+    "unit": "each",
+    "list": 85,
+    "cost": 54.4,
+    "stocked": false,
+    "discontinued": false,
+    "leadDays": 18,
+    "mock": true
+  },
+  {
+    "sku": "AC-PX12-04PC-Q",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M12 thread, 4 mm range, PNP, N.C., M12 quick-disconnect",
+    "match": [
+      "prox",
+      "m12",
+      "4mm",
+      "pnp",
+      "n_c",
+      "qd"
+    ],
+    "unit": "each",
+    "list": 62,
+    "cost": 39.68,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PX18-08PC-Q",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M18 thread, 8 mm range, PNP, N.C., M12 quick-disconnect",
+    "match": [
+      "prox",
+      "m18",
+      "8mm",
+      "pnp",
+      "n_c",
+      "qd"
+    ],
+    "unit": "each",
+    "list": 68,
+    "cost": 43.52,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PX18-08PO-QL",
+    "family": "prox",
+    "maker": "Ardent Controls",
+    "description": "Inductive proximity sensor, M18, 8 mm, PNP, N.O., M12 QD (legacy L series, discontinued)",
+    "match": [
+      "prox",
+      "m18",
+      "8mm",
+      "pnp",
+      "n_o",
+      "qd",
+      "legacy"
+    ],
+    "unit": "each",
+    "list": 61,
+    "cost": 39.04,
+    "stocked": true,
+    "discontinued": true,
+    "replacedBy": "AC-PX18-08PO-Q",
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PE-D30P-Q",
+    "family": "photo",
+    "maker": "Ardent Controls",
+    "description": "Photoelectric sensor, diffuse, 300 mm range, PNP, M12 quick-disconnect",
+    "match": [
+      "photo",
+      "diffuse",
+      "300mm",
+      "pnp"
+    ],
+    "unit": "each",
+    "list": 118,
+    "cost": 73.16,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PE-D30N-Q",
+    "family": "photo",
+    "maker": "Ardent Controls",
+    "description": "Photoelectric sensor, diffuse, 300 mm range, NPN, M12 quick-disconnect",
+    "match": [
+      "photo",
+      "diffuse",
+      "300mm",
+      "npn"
+    ],
+    "unit": "each",
+    "list": 118,
+    "cost": 73.16,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PE-R4P-Q",
+    "family": "photo",
+    "maker": "Ardent Controls",
+    "description": "Photoelectric sensor, retroreflective, 4 m range, PNP, M12 quick-disconnect",
+    "match": [
+      "photo",
+      "retroreflective",
+      "4m",
+      "pnp"
+    ],
+    "unit": "each",
+    "list": 142,
+    "cost": 88.04,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PE-R4N-Q",
+    "family": "photo",
+    "maker": "Ardent Controls",
+    "description": "Photoelectric sensor, retroreflective, 4 m range, NPN, M12 quick-disconnect",
+    "match": [
+      "photo",
+      "retroreflective",
+      "4m",
+      "npn"
+    ],
+    "unit": "each",
+    "list": 142,
+    "cost": 88.04,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PE-T15P-Q",
+    "family": "photo",
+    "maker": "Ardent Controls",
+    "description": "Photoelectric sensor, through-beam, 15 m range, PNP, M12 quick-disconnect, emitter and receiver pair",
+    "match": [
+      "photo",
+      "throughbeam",
+      "15m",
+      "pnp"
+    ],
+    "unit": "each",
+    "list": 236,
+    "cost": 146.32,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PE-T15N-Q",
+    "family": "photo",
+    "maker": "Ardent Controls",
+    "description": "Photoelectric sensor, through-beam, 15 m range, NPN, M12 quick-disconnect, emitter and receiver pair",
+    "match": [
+      "photo",
+      "throughbeam",
+      "15m",
+      "npn"
+    ],
+    "unit": "each",
+    "list": 236,
+    "cost": 146.32,
+    "stocked": false,
+    "discontinued": false,
+    "leadDays": 18,
+    "mock": true
+  },
+  {
+    "sku": "AC-PE-REF50",
+    "family": "photo",
+    "maker": "Ardent Controls",
+    "description": "Reflector, 50 mm round, for retroreflective sensors",
+    "match": [
+      "reflector",
+      "50mm"
+    ],
+    "unit": "each",
+    "list": 14,
+    "cost": 8.68,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-PE-REF80",
+    "family": "photo",
+    "maker": "Ardent Controls",
+    "description": "Reflector, 80 mm round, for retroreflective sensors",
+    "match": [
+      "reflector",
+      "80mm"
+    ],
+    "unit": "each",
+    "list": 19,
+    "cost": 11.78,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-CS-M12-4S-02",
+    "family": "cordset",
+    "maker": "Kestrel",
+    "description": "Cordset, M12 female 4-pin, straight, 2 m PVC",
+    "match": [
+      "cordset",
+      "straight",
+      "2m"
+    ],
+    "unit": "each",
+    "list": 18,
+    "cost": 9.9,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-CS-M12-4S-05",
+    "family": "cordset",
+    "maker": "Kestrel",
+    "description": "Cordset, M12 female 4-pin, straight, 5 m PVC",
+    "match": [
+      "cordset",
+      "straight",
+      "5m"
+    ],
+    "unit": "each",
+    "list": 24,
+    "cost": 13.2,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-CS-M12-4S-10",
+    "family": "cordset",
+    "maker": "Kestrel",
+    "description": "Cordset, M12 female 4-pin, straight, 10 m PVC",
+    "match": [
+      "cordset",
+      "straight",
+      "10m"
+    ],
+    "unit": "each",
+    "list": 36,
+    "cost": 19.8,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-CS-M12-4R-02",
+    "family": "cordset",
+    "maker": "Kestrel",
+    "description": "Cordset, M12 female 4-pin, right-angle, 2 m PVC",
+    "match": [
+      "cordset",
+      "rightangle",
+      "2m"
+    ],
+    "unit": "each",
+    "list": 21,
+    "cost": 11.55,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-CS-M12-4R-05",
+    "family": "cordset",
+    "maker": "Kestrel",
+    "description": "Cordset, M12 female 4-pin, right-angle, 5 m PVC",
+    "match": [
+      "cordset",
+      "rightangle",
+      "5m"
+    ],
+    "unit": "each",
+    "list": 27,
+    "cost": 14.85,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-CS-M12-4R-10",
+    "family": "cordset",
+    "maker": "Kestrel",
+    "description": "Cordset, M12 female 4-pin, right-angle, 10 m PVC",
+    "match": [
+      "cordset",
+      "rightangle",
+      "10m"
+    ],
+    "unit": "each",
+    "list": 39,
+    "cost": 21.45,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT09-24D",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "IEC contactor, 9 A, 3-pole, 24 V DC coil",
+    "match": [
+      "contactor",
+      "9a",
+      "24vdc"
+    ],
+    "unit": "each",
+    "list": 68,
+    "cost": 44.88,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT09-120A",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "IEC contactor, 9 A, 3-pole, 120 V AC coil",
+    "match": [
+      "contactor",
+      "9a",
+      "120vac"
+    ],
+    "unit": "each",
+    "list": 64,
+    "cost": 42.24,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT12-24D",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "IEC contactor, 12 A, 3-pole, 24 V DC coil",
+    "match": [
+      "contactor",
+      "12a",
+      "24vdc"
+    ],
+    "unit": "each",
+    "list": 74,
+    "cost": 48.84,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT12-120A",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "IEC contactor, 12 A, 3-pole, 120 V AC coil",
+    "match": [
+      "contactor",
+      "12a",
+      "120vac"
+    ],
+    "unit": "each",
+    "list": 70,
+    "cost": 46.2,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT18-24D",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "IEC contactor, 18 A, 3-pole, 24 V DC coil",
+    "match": [
+      "contactor",
+      "18a",
+      "24vdc"
+    ],
+    "unit": "each",
+    "list": 96,
+    "cost": 63.36,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT18-120A",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "IEC contactor, 18 A, 3-pole, 120 V AC coil",
+    "match": [
+      "contactor",
+      "18a",
+      "120vac"
+    ],
+    "unit": "each",
+    "list": 92,
+    "cost": 60.72,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT25-24D",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "IEC contactor, 25 A, 3-pole, 24 V DC coil",
+    "match": [
+      "contactor",
+      "25a",
+      "24vdc"
+    ],
+    "unit": "each",
+    "list": 128,
+    "cost": 84.48,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT25-120A",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "IEC contactor, 25 A, 3-pole, 120 V AC coil",
+    "match": [
+      "contactor",
+      "25a",
+      "120vac"
+    ],
+    "unit": "each",
+    "list": 124,
+    "cost": 81.84,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT32-24D",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "IEC contactor, 32 A, 3-pole, 24 V DC coil",
+    "match": [
+      "contactor",
+      "32a",
+      "24vdc"
+    ],
+    "unit": "each",
+    "list": 164,
+    "cost": 108.24,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT32-120A",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "IEC contactor, 32 A, 3-pole, 120 V AC coil",
+    "match": [
+      "contactor",
+      "32a",
+      "120vac"
+    ],
+    "unit": "each",
+    "list": 160,
+    "cost": 105.6,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT40-24D",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "IEC contactor, 40 A, 3-pole, 24 V DC coil",
+    "match": [
+      "contactor",
+      "40a",
+      "24vdc"
+    ],
+    "unit": "each",
+    "list": 238,
+    "cost": 157.08,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT40-120A",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "IEC contactor, 40 A, 3-pole, 120 V AC coil",
+    "match": [
+      "contactor",
+      "40a",
+      "120vac"
+    ],
+    "unit": "each",
+    "list": 234,
+    "cost": 154.44,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT50-24D",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "IEC contactor, 50 A, 3-pole, 24 V DC coil",
+    "match": [
+      "contactor",
+      "50a",
+      "24vdc"
+    ],
+    "unit": "each",
+    "list": 296,
+    "cost": 195.36,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT50-120A",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "IEC contactor, 50 A, 3-pole, 120 V AC coil",
+    "match": [
+      "contactor",
+      "50a",
+      "120vac"
+    ],
+    "unit": "each",
+    "list": 292,
+    "cost": 192.72,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT65-24D",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "IEC contactor, 65 A, 3-pole, 24 V DC coil",
+    "match": [
+      "contactor",
+      "65a",
+      "24vdc"
+    ],
+    "unit": "each",
+    "list": 372,
+    "cost": 245.52,
+    "stocked": false,
+    "discontinued": false,
+    "leadDays": 18,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT65-120A",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "IEC contactor, 65 A, 3-pole, 120 V AC coil",
+    "match": [
+      "contactor",
+      "65a",
+      "120vac"
+    ],
+    "unit": "each",
+    "list": 368,
+    "cost": 242.88,
+    "stocked": false,
+    "discontinued": false,
+    "leadDays": 18,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT25-24D-L",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "IEC contactor, 25 A, 24 V DC coil (legacy L frame, discontinued)",
+    "match": [
+      "contactor",
+      "25a",
+      "24vdc",
+      "legacy"
+    ],
+    "unit": "each",
+    "list": 126,
+    "cost": 83.16,
+    "stocked": true,
+    "discontinued": true,
+    "replacedBy": "TE-CT25-24D",
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT-AUX11",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "Auxiliary contact block, front mount, 1 N.O. + 1 N.C.",
+    "match": [
+      "aux",
+      "1no1nc"
+    ],
+    "unit": "each",
+    "list": 18,
+    "cost": 11.88,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-CT-AUX20",
+    "family": "contactor",
+    "maker": "Teslow Electric",
+    "description": "Auxiliary contact block, front mount, 2 N.O.",
+    "match": [
+      "aux",
+      "2no"
+    ],
+    "unit": "each",
+    "list": 18,
+    "cost": 11.88,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-OL-025",
+    "family": "overload",
+    "maker": "Teslow Electric",
+    "description": "Thermal overload relay, 1.6-2.5 A, class 10",
+    "match": [
+      "overload",
+      "1.6-2.5a"
+    ],
+    "unit": "each",
+    "list": 72,
+    "cost": 47.52,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-OL-040",
+    "family": "overload",
+    "maker": "Teslow Electric",
+    "description": "Thermal overload relay, 2.5-4 A, class 10",
+    "match": [
+      "overload",
+      "2.5-4a"
+    ],
+    "unit": "each",
+    "list": 80,
+    "cost": 52.8,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-OL-060",
+    "family": "overload",
+    "maker": "Teslow Electric",
+    "description": "Thermal overload relay, 4-6 A, class 10",
+    "match": [
+      "overload",
+      "4-6a"
+    ],
+    "unit": "each",
+    "list": 88,
+    "cost": 58.08,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-OL-080",
+    "family": "overload",
+    "maker": "Teslow Electric",
+    "description": "Thermal overload relay, 5.5-8 A, class 10",
+    "match": [
+      "overload",
+      "5.5-8a"
+    ],
+    "unit": "each",
+    "list": 96,
+    "cost": 63.36,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-OL-100",
+    "family": "overload",
+    "maker": "Teslow Electric",
+    "description": "Thermal overload relay, 7-10 A, class 10",
+    "match": [
+      "overload",
+      "7-10a"
+    ],
+    "unit": "each",
+    "list": 104,
+    "cost": 68.64,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-OL-130",
+    "family": "overload",
+    "maker": "Teslow Electric",
+    "description": "Thermal overload relay, 9-13 A, class 10",
+    "match": [
+      "overload",
+      "9-13a"
+    ],
+    "unit": "each",
+    "list": 112,
+    "cost": 73.92,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-OL-180",
+    "family": "overload",
+    "maker": "Teslow Electric",
+    "description": "Thermal overload relay, 12-18 A, class 10",
+    "match": [
+      "overload",
+      "12-18a"
+    ],
+    "unit": "each",
+    "list": 120,
+    "cost": 79.2,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-OL-250",
+    "family": "overload",
+    "maker": "Teslow Electric",
+    "description": "Thermal overload relay, 17-25 A, class 10",
+    "match": [
+      "overload",
+      "17-25a"
+    ],
+    "unit": "each",
+    "list": 128,
+    "cost": 84.48,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-OL-320",
+    "family": "overload",
+    "maker": "Teslow Electric",
+    "description": "Thermal overload relay, 23-32 A, class 10",
+    "match": [
+      "overload",
+      "23-32a"
+    ],
+    "unit": "each",
+    "list": 136,
+    "cost": 89.76,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "TE-OL-400",
+    "family": "overload",
+    "maker": "Teslow Electric",
+    "description": "Thermal overload relay, 30-40 A, class 10",
+    "match": [
+      "overload",
+      "30-40a"
+    ],
+    "unit": "each",
+    "list": 144,
+    "cost": 95.04,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-IO-DI16",
+    "family": "plc_io",
+    "maker": "Ardent Controls",
+    "description": "16-point digital input module, 24 V DC sink/source",
+    "match": [
+      "io",
+      "di16"
+    ],
+    "unit": "each",
+    "list": 186,
+    "cost": 126.48,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-IO-DI32",
+    "family": "plc_io",
+    "maker": "Ardent Controls",
+    "description": "32-point digital input module, 24 V DC",
+    "match": [
+      "io",
+      "di32"
+    ],
+    "unit": "each",
+    "list": 312,
+    "cost": 212.16,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-IO-DO16T",
+    "family": "plc_io",
+    "maker": "Ardent Controls",
+    "description": "16-point digital output module, transistor, 24 V DC",
+    "match": [
+      "io",
+      "do16",
+      "transistor"
+    ],
+    "unit": "each",
+    "list": 214,
+    "cost": 145.52,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-IO-DO16R",
+    "family": "plc_io",
+    "maker": "Ardent Controls",
+    "description": "16-point digital output module, relay",
+    "match": [
+      "io",
+      "do16",
+      "relay"
+    ],
+    "unit": "each",
+    "list": 258,
+    "cost": 175.44,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-IO-AI8",
+    "family": "plc_io",
+    "maker": "Ardent Controls",
+    "description": "8-channel analog input module, 4-20 mA / 0-10 V",
+    "match": [
+      "io",
+      "ai8"
+    ],
+    "unit": "each",
+    "list": 448,
+    "cost": 304.64,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-IO-AO4",
+    "family": "plc_io",
+    "maker": "Ardent Controls",
+    "description": "4-channel analog output module, 4-20 mA / 0-10 V",
+    "match": [
+      "io",
+      "ao4"
+    ],
+    "unit": "each",
+    "list": 412,
+    "cost": 280.16,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-IO-RTD4",
+    "family": "plc_io",
+    "maker": "Ardent Controls",
+    "description": "4-channel RTD input module",
+    "match": [
+      "io",
+      "rtd4"
+    ],
+    "unit": "each",
+    "list": 468,
+    "cost": 318.24,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-IO-TC4",
+    "family": "plc_io",
+    "maker": "Ardent Controls",
+    "description": "4-channel thermocouple input module",
+    "match": [
+      "io",
+      "tc4"
+    ],
+    "unit": "each",
+    "list": 472,
+    "cost": 320.96,
+    "stocked": false,
+    "discontinued": false,
+    "leadDays": 18,
+    "mock": true
+  },
+  {
+    "sku": "AC-IO-HSC2",
+    "family": "plc_io",
+    "maker": "Ardent Controls",
+    "description": "2-channel high-speed counter module",
+    "match": [
+      "io",
+      "hsc2"
+    ],
+    "unit": "each",
+    "list": 396,
+    "cost": 269.28,
+    "stocked": false,
+    "discontinued": false,
+    "leadDays": 18,
+    "mock": true
+  },
+  {
+    "sku": "AC-IO-BUS",
+    "family": "plc_io",
+    "maker": "Ardent Controls",
+    "description": "Bus coupler, EtherNet/IP, for I/O rack",
+    "match": [
+      "io",
+      "coupler"
+    ],
+    "unit": "each",
+    "list": 520,
+    "cost": 353.6,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-IO-PS24",
+    "family": "plc_io",
+    "maker": "Ardent Controls",
+    "description": "I/O rack power supply module, 24 V DC",
+    "match": [
+      "io",
+      "power"
+    ],
+    "unit": "each",
+    "list": 164,
+    "cost": 111.52,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-IO-END",
+    "family": "plc_io",
+    "maker": "Ardent Controls",
+    "description": "I/O rack end cap",
+    "match": [
+      "io",
+      "endcap"
+    ],
+    "unit": "each",
+    "list": 12,
+    "cost": 8.16,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "AC-IO-DI16-L",
+    "family": "plc_io",
+    "maker": "Ardent Controls",
+    "description": "16-point digital input module (legacy L rack, discontinued)",
+    "match": [
+      "io",
+      "di16",
+      "legacy"
+    ],
+    "unit": "each",
+    "list": 180,
+    "cost": 122.4,
+    "stocked": true,
+    "discontinued": true,
+    "replacedBy": "AC-IO-DI16",
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-CBL-02C18-S",
+    "family": "cable",
+    "maker": "Kestrel",
+    "description": "Control cable, 2 conductor, 18 AWG, foil shielded, 600 V, per ft",
+    "match": [
+      "cable",
+      "2c",
+      "18awg",
+      "shielded"
+    ],
+    "unit": "ft",
+    "list": 0.68,
+    "cost": 0.48,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-CBL-04C18-U",
+    "family": "cable",
+    "maker": "Kestrel",
+    "description": "Control cable, 4 conductor, 18 AWG, unshielded, 600 V, per ft",
+    "match": [
+      "cable",
+      "4c",
+      "18awg",
+      "unshielded"
+    ],
+    "unit": "ft",
+    "list": 0.52,
+    "cost": 0.36,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-CBL-04C18-S",
+    "family": "cable",
+    "maker": "Kestrel",
+    "description": "Control cable, 4 conductor, 18 AWG, foil shielded, 600 V, per ft",
+    "match": [
+      "cable",
+      "4c",
+      "18awg",
+      "shielded"
+    ],
+    "unit": "ft",
+    "list": 0.74,
+    "cost": 0.52,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-CBL-06C18-U",
+    "family": "cable",
+    "maker": "Kestrel",
+    "description": "Control cable, 6 conductor, 18 AWG, unshielded, 600 V, per ft",
+    "match": [
+      "cable",
+      "6c",
+      "18awg",
+      "unshielded"
+    ],
+    "unit": "ft",
+    "list": 0.71,
+    "cost": 0.5,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-CBL-06C18-S",
+    "family": "cable",
+    "maker": "Kestrel",
+    "description": "Control cable, 6 conductor, 18 AWG, foil shielded, 600 V, per ft",
+    "match": [
+      "cable",
+      "6c",
+      "18awg",
+      "shielded"
+    ],
+    "unit": "ft",
+    "list": 0.96,
+    "cost": 0.67,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-CBL-08C18-U",
+    "family": "cable",
+    "maker": "Kestrel",
+    "description": "Control cable, 8 conductor, 18 AWG, unshielded, 600 V, per ft",
+    "match": [
+      "cable",
+      "8c",
+      "18awg",
+      "unshielded"
+    ],
+    "unit": "ft",
+    "list": 0.88,
+    "cost": 0.62,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-CBL-08C18-S",
+    "family": "cable",
+    "maker": "Kestrel",
+    "description": "Control cable, 8 conductor, 18 AWG, foil shielded, 600 V, per ft",
+    "match": [
+      "cable",
+      "8c",
+      "18awg",
+      "shielded"
+    ],
+    "unit": "ft",
+    "list": 1.18,
+    "cost": 0.83,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-CBL-12C18-U",
+    "family": "cable",
+    "maker": "Kestrel",
+    "description": "Control cable, 12 conductor, 18 AWG, unshielded, 600 V, per ft",
+    "match": [
+      "cable",
+      "12c",
+      "18awg",
+      "unshielded"
+    ],
+    "unit": "ft",
+    "list": 1.32,
+    "cost": 0.92,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-CBL-12C18-S",
+    "family": "cable",
+    "maker": "Kestrel",
+    "description": "Control cable, 12 conductor, 18 AWG, foil shielded, 600 V, per ft",
+    "match": [
+      "cable",
+      "12c",
+      "18awg",
+      "shielded"
+    ],
+    "unit": "ft",
+    "list": 1.71,
+    "cost": 1.2,
+    "stocked": false,
+    "discontinued": false,
+    "leadDays": 18,
+    "mock": true
+  },
+  {
+    "sku": "KS-CBL-04C16-U",
+    "family": "cable",
+    "maker": "Kestrel",
+    "description": "Control cable, 4 conductor, 16 AWG, unshielded, 600 V, per ft",
+    "match": [
+      "cable",
+      "4c",
+      "16awg",
+      "unshielded"
+    ],
+    "unit": "ft",
+    "list": 0.69,
+    "cost": 0.48,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-CBL-04C16-S",
+    "family": "cable",
+    "maker": "Kestrel",
+    "description": "Control cable, 4 conductor, 16 AWG, foil shielded, 600 V, per ft",
+    "match": [
+      "cable",
+      "4c",
+      "16awg",
+      "shielded"
+    ],
+    "unit": "ft",
+    "list": 0.94,
+    "cost": 0.66,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-GL-M16-N",
+    "family": "gland",
+    "maker": "Kestrel",
+    "description": "Cable gland, M16, nylon",
+    "match": [
+      "gland",
+      "m16",
+      "nylon"
+    ],
+    "unit": "each",
+    "list": 2.1,
+    "cost": 1.05,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-GL-M16-B",
+    "family": "gland",
+    "maker": "Kestrel",
+    "description": "Cable gland, M16, nickel-plated brass",
+    "match": [
+      "gland",
+      "m16",
+      "brass"
+    ],
+    "unit": "each",
+    "list": 7.14,
+    "cost": 3.57,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-GL-M20-N",
+    "family": "gland",
+    "maker": "Kestrel",
+    "description": "Cable gland, M20, nylon",
+    "match": [
+      "gland",
+      "m20",
+      "nylon"
+    ],
+    "unit": "each",
+    "list": 2.4,
+    "cost": 1.2,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-GL-M20-B",
+    "family": "gland",
+    "maker": "Kestrel",
+    "description": "Cable gland, M20, nickel-plated brass",
+    "match": [
+      "gland",
+      "m20",
+      "brass"
+    ],
+    "unit": "each",
+    "list": 8.16,
+    "cost": 4.08,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-GL-M25-N",
+    "family": "gland",
+    "maker": "Kestrel",
+    "description": "Cable gland, M25, nylon",
+    "match": [
+      "gland",
+      "m25",
+      "nylon"
+    ],
+    "unit": "each",
+    "list": 3.2,
+    "cost": 1.6,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-GL-M25-B",
+    "family": "gland",
+    "maker": "Kestrel",
+    "description": "Cable gland, M25, nickel-plated brass",
+    "match": [
+      "gland",
+      "m25",
+      "brass"
+    ],
+    "unit": "each",
+    "list": 10.88,
+    "cost": 5.44,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-GL-M32-N",
+    "family": "gland",
+    "maker": "Kestrel",
+    "description": "Cable gland, M32, nylon",
+    "match": [
+      "gland",
+      "m32",
+      "nylon"
+    ],
+    "unit": "each",
+    "list": 4.6,
+    "cost": 2.3,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-GL-M32-B",
+    "family": "gland",
+    "maker": "Kestrel",
+    "description": "Cable gland, M32, nickel-plated brass",
+    "match": [
+      "gland",
+      "m32",
+      "brass"
+    ],
+    "unit": "each",
+    "list": 15.64,
+    "cost": 7.82,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-GL-050NPT-N",
+    "family": "gland",
+    "maker": "Kestrel",
+    "description": "Cable gland, 1/2 in NPT, nylon",
+    "match": [
+      "gland",
+      "1/2npt",
+      "nylon"
+    ],
+    "unit": "each",
+    "list": 2.3,
+    "cost": 1.15,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-GL-050NPT-B",
+    "family": "gland",
+    "maker": "Kestrel",
+    "description": "Cable gland, 1/2 in NPT, nickel-plated brass",
+    "match": [
+      "gland",
+      "1/2npt",
+      "brass"
+    ],
+    "unit": "each",
+    "list": 7.82,
+    "cost": 3.91,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-GL-075NPT-N",
+    "family": "gland",
+    "maker": "Kestrel",
+    "description": "Cable gland, 3/4 in NPT, nylon",
+    "match": [
+      "gland",
+      "3/4npt",
+      "nylon"
+    ],
+    "unit": "each",
+    "list": 2.9,
+    "cost": 1.45,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-GL-075NPT-B",
+    "family": "gland",
+    "maker": "Kestrel",
+    "description": "Cable gland, 3/4 in NPT, nickel-plated brass",
+    "match": [
+      "gland",
+      "3/4npt",
+      "brass"
+    ],
+    "unit": "each",
+    "list": 9.86,
+    "cost": 4.93,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-LN-M16",
+    "family": "gland",
+    "maker": "Kestrel",
+    "description": "Locknut, M16, nylon",
+    "match": [
+      "locknut",
+      "m16"
+    ],
+    "unit": "each",
+    "list": 0.6,
+    "cost": 0.3,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-LN-M20",
+    "family": "gland",
+    "maker": "Kestrel",
+    "description": "Locknut, M20, nylon",
+    "match": [
+      "locknut",
+      "m20"
+    ],
+    "unit": "each",
+    "list": 0.75,
+    "cost": 0.38,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-LN-M25",
+    "family": "gland",
+    "maker": "Kestrel",
+    "description": "Locknut, M25, nylon",
+    "match": [
+      "locknut",
+      "m25"
+    ],
+    "unit": "each",
+    "list": 0.95,
+    "cost": 0.48,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-LN-M32",
+    "family": "gland",
+    "maker": "Kestrel",
+    "description": "Locknut, M32, nylon",
+    "match": [
+      "locknut",
+      "m32"
+    ],
+    "unit": "each",
+    "list": 1.4,
+    "cost": 0.7,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-TB-25-G",
+    "family": "terminal",
+    "maker": "Kestrel",
+    "description": "DIN-rail terminal block, 2.5 mm², screw, grey",
+    "match": [
+      "terminal",
+      "2.5mm2",
+      "grey"
+    ],
+    "unit": "each",
+    "list": 1.15,
+    "cost": 0.6,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-TB-25-B",
+    "family": "terminal",
+    "maker": "Kestrel",
+    "description": "DIN-rail terminal block, 2.5 mm², screw, blue",
+    "match": [
+      "terminal",
+      "2.5mm2",
+      "blue"
+    ],
+    "unit": "each",
+    "list": 1.15,
+    "cost": 0.6,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-TB-4-G",
+    "family": "terminal",
+    "maker": "Kestrel",
+    "description": "DIN-rail terminal block, 4 mm², screw, grey",
+    "match": [
+      "terminal",
+      "4mm2",
+      "grey"
+    ],
+    "unit": "each",
+    "list": 1.4,
+    "cost": 0.73,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-TB-4-B",
+    "family": "terminal",
+    "maker": "Kestrel",
+    "description": "DIN-rail terminal block, 4 mm², screw, blue",
+    "match": [
+      "terminal",
+      "4mm2",
+      "blue"
+    ],
+    "unit": "each",
+    "list": 1.4,
+    "cost": 0.73,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-TB-6-G",
+    "family": "terminal",
+    "maker": "Kestrel",
+    "description": "DIN-rail terminal block, 6 mm², screw, grey",
+    "match": [
+      "terminal",
+      "6mm2",
+      "grey"
+    ],
+    "unit": "each",
+    "list": 1.95,
+    "cost": 1.01,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-TB-6-B",
+    "family": "terminal",
+    "maker": "Kestrel",
+    "description": "DIN-rail terminal block, 6 mm², screw, blue",
+    "match": [
+      "terminal",
+      "6mm2",
+      "blue"
+    ],
+    "unit": "each",
+    "list": 1.95,
+    "cost": 1.01,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-TB-END",
+    "family": "terminal",
+    "maker": "Kestrel",
+    "description": "End cover for DIN-rail terminal blocks",
+    "match": [
+      "endcover"
+    ],
+    "unit": "each",
+    "list": 1.1,
+    "cost": 0.57,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-DIN-35-1M",
+    "family": "terminal",
+    "maker": "Kestrel",
+    "description": "DIN rail, 35 mm top hat, 1 m length",
+    "match": [
+      "dinrail",
+      "1m"
+    ],
+    "unit": "each",
+    "list": 6.8,
+    "cost": 3.54,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  }
+]

@@ -1,0 +1,662 @@
+[
+  {
+    "sku": "AC-PX08-02PO-Q",
+    "HAM": 55,
+    "KIT": 40,
+    "OSH": 27
+  },
+  {
+    "sku": "AC-PX08-02PO-C2",
+    "HAM": 64,
+    "KIT": 45,
+    "OSH": 22
+  },
+  {
+    "sku": "AC-PX08-02NO-Q",
+    "HAM": 25,
+    "KIT": 34,
+    "OSH": 15
+  },
+  {
+    "sku": "AC-PX08-02NO-C2",
+    "HAM": 59,
+    "KIT": 66,
+    "OSH": 64
+  },
+  {
+    "sku": "AC-PX12-04PO-Q",
+    "HAM": 34,
+    "KIT": 16,
+    "OSH": 26
+  },
+  {
+    "sku": "AC-PX12-04PO-C2",
+    "HAM": 32,
+    "KIT": 22,
+    "OSH": 48
+  },
+  {
+    "sku": "AC-PX12-04NO-Q",
+    "HAM": 16,
+    "KIT": 67,
+    "OSH": 29
+  },
+  {
+    "sku": "AC-PX12-04NO-C2",
+    "HAM": 41,
+    "KIT": 49,
+    "OSH": 33
+  },
+  {
+    "sku": "AC-PX18-08PO-Q",
+    "HAM": 49,
+    "KIT": 36,
+    "OSH": 35
+  },
+  {
+    "sku": "AC-PX18-08PO-C2",
+    "HAM": 68,
+    "KIT": 27,
+    "OSH": 46
+  },
+  {
+    "sku": "AC-PX18-08NO-Q",
+    "HAM": 71,
+    "KIT": 38,
+    "OSH": 33
+  },
+  {
+    "sku": "AC-PX18-08NO-C2",
+    "HAM": 41,
+    "KIT": 32,
+    "OSH": 23
+  },
+  {
+    "sku": "AC-PX30-15PO-Q",
+    "HAM": 44,
+    "KIT": 42,
+    "OSH": 44
+  },
+  {
+    "sku": "AC-PX30-15PO-C2",
+    "HAM": 68,
+    "KIT": 54,
+    "OSH": 60
+  },
+  {
+    "sku": "AC-PX30-15NO-Q",
+    "HAM": 0,
+    "KIT": 0,
+    "OSH": 0
+  },
+  {
+    "sku": "AC-PX30-15NO-C2",
+    "HAM": 0,
+    "KIT": 0,
+    "OSH": 0
+  },
+  {
+    "sku": "AC-PX12-04PC-Q",
+    "HAM": 12,
+    "KIT": 31,
+    "OSH": 19
+  },
+  {
+    "sku": "AC-PX18-08PC-Q",
+    "HAM": 14,
+    "KIT": 60,
+    "OSH": 40
+  },
+  {
+    "sku": "AC-PX18-08PO-QL",
+    "HAM": 0,
+    "KIT": 0,
+    "OSH": 0
+  },
+  {
+    "sku": "AC-PE-D30P-Q",
+    "HAM": 24,
+    "KIT": 8,
+    "OSH": 15
+  },
+  {
+    "sku": "AC-PE-D30N-Q",
+    "HAM": 7,
+    "KIT": 22,
+    "OSH": 7
+  },
+  {
+    "sku": "AC-PE-R4P-Q",
+    "HAM": 9,
+    "KIT": 26,
+    "OSH": 16
+  },
+  {
+    "sku": "AC-PE-R4N-Q",
+    "HAM": 9,
+    "KIT": 17,
+    "OSH": 26
+  },
+  {
+    "sku": "AC-PE-T15P-Q",
+    "HAM": 11,
+    "KIT": 8,
+    "OSH": 18
+  },
+  {
+    "sku": "AC-PE-T15N-Q",
+    "HAM": 0,
+    "KIT": 0,
+    "OSH": 0
+  },
+  {
+    "sku": "AC-PE-REF50",
+    "HAM": 6,
+    "KIT": 27,
+    "OSH": 13
+  },
+  {
+    "sku": "AC-PE-REF80",
+    "HAM": 26,
+    "KIT": 20,
+    "OSH": 20
+  },
+  {
+    "sku": "KS-CS-M12-4S-02",
+    "HAM": 127,
+    "KIT": 89,
+    "OSH": 95
+  },
+  {
+    "sku": "KS-CS-M12-4S-05",
+    "HAM": 89,
+    "KIT": 69,
+    "OSH": 120
+  },
+  {
+    "sku": "KS-CS-M12-4S-10",
+    "HAM": 119,
+    "KIT": 90,
+    "OSH": 133
+  },
+  {
+    "sku": "KS-CS-M12-4R-02",
+    "HAM": 109,
+    "KIT": 66,
+    "OSH": 110
+  },
+  {
+    "sku": "KS-CS-M12-4R-05",
+    "HAM": 29,
+    "KIT": 133,
+    "OSH": 131
+  },
+  {
+    "sku": "KS-CS-M12-4R-10",
+    "HAM": 50,
+    "KIT": 77,
+    "OSH": 105
+  },
+  {
+    "sku": "TE-CT09-24D",
+    "HAM": 16,
+    "KIT": 12,
+    "OSH": 11
+  },
+  {
+    "sku": "TE-CT09-120A",
+    "HAM": 29,
+    "KIT": 32,
+    "OSH": 31
+  },
+  {
+    "sku": "TE-CT12-24D",
+    "HAM": 23,
+    "KIT": 9,
+    "OSH": 24
+  },
+  {
+    "sku": "TE-CT12-120A",
+    "HAM": 35,
+    "KIT": 16,
+    "OSH": 26
+  },
+  {
+    "sku": "TE-CT18-24D",
+    "HAM": 35,
+    "KIT": 10,
+    "OSH": 22
+  },
+  {
+    "sku": "TE-CT18-120A",
+    "HAM": 17,
+    "KIT": 8,
+    "OSH": 9
+  },
+  {
+    "sku": "TE-CT25-24D",
+    "HAM": 6,
+    "KIT": 11,
+    "OSH": 16
+  },
+  {
+    "sku": "TE-CT25-120A",
+    "HAM": 13,
+    "KIT": 35,
+    "OSH": 29
+  },
+  {
+    "sku": "TE-CT32-24D",
+    "HAM": 11,
+    "KIT": 20,
+    "OSH": 21
+  },
+  {
+    "sku": "TE-CT32-120A",
+    "HAM": 12,
+    "KIT": 28,
+    "OSH": 26
+  },
+  {
+    "sku": "TE-CT40-24D",
+    "HAM": 22,
+    "KIT": 32,
+    "OSH": 26
+  },
+  {
+    "sku": "TE-CT40-120A",
+    "HAM": 24,
+    "KIT": 7,
+    "OSH": 20
+  },
+  {
+    "sku": "TE-CT50-24D",
+    "HAM": 9,
+    "KIT": 14,
+    "OSH": 19
+  },
+  {
+    "sku": "TE-CT50-120A",
+    "HAM": 36,
+    "KIT": 28,
+    "OSH": 22
+  },
+  {
+    "sku": "TE-CT65-24D",
+    "HAM": 0,
+    "KIT": 0,
+    "OSH": 0
+  },
+  {
+    "sku": "TE-CT65-120A",
+    "HAM": 0,
+    "KIT": 0,
+    "OSH": 0
+  },
+  {
+    "sku": "TE-CT25-24D-L",
+    "HAM": 0,
+    "KIT": 0,
+    "OSH": 0
+  },
+  {
+    "sku": "TE-CT-AUX11",
+    "HAM": 31,
+    "KIT": 22,
+    "OSH": 14
+  },
+  {
+    "sku": "TE-CT-AUX20",
+    "HAM": 32,
+    "KIT": 15,
+    "OSH": 8
+  },
+  {
+    "sku": "TE-OL-025",
+    "HAM": 25,
+    "KIT": 14,
+    "OSH": 14
+  },
+  {
+    "sku": "TE-OL-040",
+    "HAM": 9,
+    "KIT": 27,
+    "OSH": 27
+  },
+  {
+    "sku": "TE-OL-060",
+    "HAM": 7,
+    "KIT": 25,
+    "OSH": 28
+  },
+  {
+    "sku": "TE-OL-080",
+    "HAM": 14,
+    "KIT": 10,
+    "OSH": 7
+  },
+  {
+    "sku": "TE-OL-100",
+    "HAM": 12,
+    "KIT": 16,
+    "OSH": 26
+  },
+  {
+    "sku": "TE-OL-130",
+    "HAM": 25,
+    "KIT": 22,
+    "OSH": 17
+  },
+  {
+    "sku": "TE-OL-180",
+    "HAM": 16,
+    "KIT": 21,
+    "OSH": 12
+  },
+  {
+    "sku": "TE-OL-250",
+    "HAM": 26,
+    "KIT": 7,
+    "OSH": 13
+  },
+  {
+    "sku": "TE-OL-320",
+    "HAM": 12,
+    "KIT": 16,
+    "OSH": 20
+  },
+  {
+    "sku": "TE-OL-400",
+    "HAM": 6,
+    "KIT": 17,
+    "OSH": 6
+  },
+  {
+    "sku": "AC-IO-DI16",
+    "HAM": 3,
+    "KIT": 10,
+    "OSH": 8
+  },
+  {
+    "sku": "AC-IO-DI32",
+    "HAM": 3,
+    "KIT": 11,
+    "OSH": 12
+  },
+  {
+    "sku": "AC-IO-DO16T",
+    "HAM": 7,
+    "KIT": 12,
+    "OSH": 7
+  },
+  {
+    "sku": "AC-IO-DO16R",
+    "HAM": 11,
+    "KIT": 4,
+    "OSH": 3
+  },
+  {
+    "sku": "AC-IO-AI8",
+    "HAM": 9,
+    "KIT": 8,
+    "OSH": 9
+  },
+  {
+    "sku": "AC-IO-AO4",
+    "HAM": 6,
+    "KIT": 9,
+    "OSH": 12
+  },
+  {
+    "sku": "AC-IO-RTD4",
+    "HAM": 9,
+    "KIT": 2,
+    "OSH": 5
+  },
+  {
+    "sku": "AC-IO-TC4",
+    "HAM": 0,
+    "KIT": 0,
+    "OSH": 0
+  },
+  {
+    "sku": "AC-IO-HSC2",
+    "HAM": 0,
+    "KIT": 0,
+    "OSH": 0
+  },
+  {
+    "sku": "AC-IO-BUS",
+    "HAM": 5,
+    "KIT": 3,
+    "OSH": 10
+  },
+  {
+    "sku": "AC-IO-PS24",
+    "HAM": 11,
+    "KIT": 3,
+    "OSH": 9
+  },
+  {
+    "sku": "AC-IO-END",
+    "HAM": 2,
+    "KIT": 3,
+    "OSH": 3
+  },
+  {
+    "sku": "AC-IO-DI16-L",
+    "HAM": 0,
+    "KIT": 0,
+    "OSH": 0
+  },
+  {
+    "sku": "KS-CBL-02C18-S",
+    "HAM": 4658,
+    "KIT": 2019,
+    "OSH": 4532
+  },
+  {
+    "sku": "KS-CBL-04C18-U",
+    "HAM": 3055,
+    "KIT": 6387,
+    "OSH": 6256
+  },
+  {
+    "sku": "KS-CBL-04C18-S",
+    "HAM": 3643,
+    "KIT": 4618,
+    "OSH": 4146
+  },
+  {
+    "sku": "KS-CBL-06C18-U",
+    "HAM": 2681,
+    "KIT": 4064,
+    "OSH": 1676
+  },
+  {
+    "sku": "KS-CBL-06C18-S",
+    "HAM": 4768,
+    "KIT": 6221,
+    "OSH": 5027
+  },
+  {
+    "sku": "KS-CBL-08C18-U",
+    "HAM": 1576,
+    "KIT": 6030,
+    "OSH": 2171
+  },
+  {
+    "sku": "KS-CBL-08C18-S",
+    "HAM": 1438,
+    "KIT": 2760,
+    "OSH": 4203
+  },
+  {
+    "sku": "KS-CBL-12C18-U",
+    "HAM": 4008,
+    "KIT": 2626,
+    "OSH": 6675
+  },
+  {
+    "sku": "KS-CBL-12C18-S",
+    "HAM": 0,
+    "KIT": 0,
+    "OSH": 0
+  },
+  {
+    "sku": "KS-CBL-04C16-U",
+    "HAM": 5940,
+    "KIT": 6948,
+    "OSH": 4954
+  },
+  {
+    "sku": "KS-CBL-04C16-S",
+    "HAM": 1957,
+    "KIT": 5318,
+    "OSH": 1831
+  },
+  {
+    "sku": "KS-GL-M16-N",
+    "HAM": 516,
+    "KIT": 416,
+    "OSH": 334
+  },
+  {
+    "sku": "KS-GL-M16-B",
+    "HAM": 313,
+    "KIT": 293,
+    "OSH": 319
+  },
+  {
+    "sku": "KS-GL-M20-N",
+    "HAM": 203,
+    "KIT": 611,
+    "OSH": 339
+  },
+  {
+    "sku": "KS-GL-M20-B",
+    "HAM": 25,
+    "KIT": 18,
+    "OSH": 40
+  },
+  {
+    "sku": "KS-GL-M25-N",
+    "HAM": 522,
+    "KIT": 377,
+    "OSH": 592
+  },
+  {
+    "sku": "KS-GL-M25-B",
+    "HAM": 358,
+    "KIT": 176,
+    "OSH": 282
+  },
+  {
+    "sku": "KS-GL-M32-N",
+    "HAM": 127,
+    "KIT": 247,
+    "OSH": 651
+  },
+  {
+    "sku": "KS-GL-M32-B",
+    "HAM": 564,
+    "KIT": 719,
+    "OSH": 631
+  },
+  {
+    "sku": "KS-GL-050NPT-N",
+    "HAM": 653,
+    "KIT": 276,
+    "OSH": 565
+  },
+  {
+    "sku": "KS-GL-050NPT-B",
+    "HAM": 712,
+    "KIT": 632,
+    "OSH": 287
+  },
+  {
+    "sku": "KS-GL-075NPT-N",
+    "HAM": 172,
+    "KIT": 364,
+    "OSH": 245
+  },
+  {
+    "sku": "KS-GL-075NPT-B",
+    "HAM": 410,
+    "KIT": 639,
+    "OSH": 178
+  },
+  {
+    "sku": "KS-LN-M16",
+    "HAM": 694,
+    "KIT": 551,
+    "OSH": 618
+  },
+  {
+    "sku": "KS-LN-M20",
+    "HAM": 155,
+    "KIT": 330,
+    "OSH": 654
+  },
+  {
+    "sku": "KS-LN-M25",
+    "HAM": 593,
+    "KIT": 456,
+    "OSH": 150
+  },
+  {
+    "sku": "KS-LN-M32",
+    "HAM": 702,
+    "KIT": 533,
+    "OSH": 369
+  },
+  {
+    "sku": "KS-TB-25-G",
+    "HAM": 925,
+    "KIT": 445,
+    "OSH": 1348
+  },
+  {
+    "sku": "KS-TB-25-B",
+    "HAM": 1061,
+    "KIT": 1728,
+    "OSH": 850
+  },
+  {
+    "sku": "KS-TB-4-G",
+    "HAM": 902,
+    "KIT": 1381,
+    "OSH": 1068
+  },
+  {
+    "sku": "KS-TB-4-B",
+    "HAM": 617,
+    "KIT": 1450,
+    "OSH": 668
+  },
+  {
+    "sku": "KS-TB-6-G",
+    "HAM": 1659,
+    "KIT": 1134,
+    "OSH": 1674
+  },
+  {
+    "sku": "KS-TB-6-B",
+    "HAM": 1319,
+    "KIT": 1563,
+    "OSH": 1445
+  },
+  {
+    "sku": "KS-TB-END",
+    "HAM": 757,
+    "KIT": 1087,
+    "OSH": 1448
+  },
+  {
+    "sku": "KS-DIN-35-1M",
+    "HAM": 634,
+    "KIT": 1021,
+    "OSH": 815
+  }
+]

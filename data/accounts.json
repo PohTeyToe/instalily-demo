@@ -1,0 +1,102 @@
+[
+  {
+    "id": "A01",
+    "name": "Harlow Packaging Ltd",
+    "domain": "harlowpack.example",
+    "branch": "HAM",
+    "isNew": false,
+    "contract": {
+      "prox": 20,
+      "photo": 20,
+      "cordset": 20
+    },
+    "mock": true
+  },
+  {
+    "id": "A02",
+    "name": "Dunmore Bottling Co",
+    "domain": "dunmorebottling.example",
+    "branch": "KIT",
+    "isNew": false,
+    "contract": {
+      "contactor": 22,
+      "overload": 22
+    },
+    "mock": true
+  },
+  {
+    "id": "A03",
+    "name": "Ridgeline Conveyor Systems",
+    "domain": "ridgelineconveyor.example",
+    "branch": "KIT",
+    "isNew": false,
+    "contract": {
+      "prox": 22,
+      "photo": 22,
+      "plc_io": 18
+    },
+    "mock": true
+  },
+  {
+    "id": "A04",
+    "name": "Port Weller Machine Works",
+    "domain": "portweller.example",
+    "branch": "OSH",
+    "isNew": false,
+    "contract": {},
+    "mock": true
+  },
+  {
+    "id": "A05",
+    "name": "Caledon Food Processing",
+    "domain": "caledonfood.example",
+    "branch": "HAM",
+    "isNew": false,
+    "contract": {
+      "cable": 15,
+      "gland": 15,
+      "terminal": 15
+    },
+    "mock": true
+  },
+  {
+    "id": "A06",
+    "name": "Grandview Plastics",
+    "domain": "grandviewplastics.example",
+    "branch": "OSH",
+    "isNew": false,
+    "contract": {
+      "plc_io": 12,
+      "contactor": 15
+    },
+    "mock": true
+  },
+  {
+    "id": "A07",
+    "name": "Lakeshore Water Utility",
+    "domain": "lakeshorewater.example",
+    "branch": "HAM",
+    "isNew": false,
+    "contract": {
+      "prox": 10,
+      "photo": 10,
+      "cordset": 10,
+      "contactor": 10,
+      "overload": 10,
+      "plc_io": 10,
+      "cable": 10,
+      "gland": 10,
+      "terminal": 10
+    },
+    "mock": true
+  },
+  {
+    "id": "A08",
+    "name": "Northbay Fabricators",
+    "domain": "northbayfab.example",
+    "branch": "KIT",
+    "isNew": true,
+    "contract": {},
+    "mock": true
+  }
+]

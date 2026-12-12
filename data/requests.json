@@ -1,0 +1,402 @@
+[
+  {
+    "id": "T01",
+    "set": "tuning",
+    "channel": "web_form",
+    "received": "2026-11-02T08:12:00-05:00",
+    "from": "m.chen@harlowpack.example",
+    "subject": "Web quote request",
+    "body": "Name: Mei Chen\nCompany: Harlow Packaging Ltd\nPart number: AC-PX18-08PO-Q\nQuantity: 20\nPart number 2: KS-CS-M12-4S-05\nQuantity 2: 20\nNeeded by: 2026-11-06\nComments: Same as the September order.",
+    "mock": true
+  },
+  {
+    "id": "T02",
+    "set": "tuning",
+    "channel": "email",
+    "received": "2026-11-02T09:47:00-05:00",
+    "from": "rpatel@dunmorebottling.example",
+    "subject": "Quellen replacements line 3",
+    "body": "Morning,\n\nWe are swapping out the Quellen starters on filler line 3. Can I get pricing on:\n\n6 x QX-25-DC24\n6 x QXO-250\n\nThanks,\nRaj Patel\nMaintenance Planner, Dunmore Bottling Co",
+    "mock": true
+  },
+  {
+    "id": "T03",
+    "set": "tuning",
+    "channel": "web_form",
+    "received": "2026-11-03T13:05:00-05:00",
+    "from": "jokafor@okaforwelding.example",
+    "subject": "Web quote request",
+    "body": "Name: Joseph Okafor\nCompany: Okafor Welding & Fab\nPart number: TE-CT18-120A\nQuantity: 4\nPart number 2: TE-CT-AUX11\nQuantity 2: 4\nNeeded by:\nComments: First time ordering from you. Do you deliver to Grimsby?",
+    "mock": true
+  },
+  {
+    "id": "T04",
+    "set": "tuning",
+    "channel": "bid_list",
+    "received": "2026-11-09T07:40:00-05:00",
+    "from": "purchasing@portweller.example",
+    "subject": "RFQ 2611-14 Line 2 retrofit",
+    "body": "Port Weller Machine Works - RFQ 2611-14 - Line 2 retrofit\nPlease quote all lines. Required on site by Nov 13, 2026.\n\nItem | Qty | Mfr | Part No | Description\n1 | 12 | Ardent | AC-PX18-08PO-Q | Prox M18 PNP NO QD\n2 | 12 | Ardent | AC-PX12-04PO-Q | Prox M12 PNP NO QD\n3 | 6 | Brackmoor | BK-1808-N-Q | Prox M18 NPN QD\n4 | 4 | Brackmoor | BK-3015-N-X | Prox M30 NPN (old X series)\n5 | 8 | Ardent | AC-PE-D30P-Q | Diffuse photo 300mm\n6 | 24 | Kestrel | KS-CS-M12-4S-05 | Cordset 5m straight\n7 | 24 | Kestrel | KS-CS-M12-4R-02 | Cordset 2m right angle\n8 | 6 | Teslow | TE-CT18-24D | Contactor 18A 24VDC\n9 | 6 | Teslow | TE-OL-180 | Overload 12-18A\n10 | 6 | Teslow | TE-CT-AUX11 | Aux 1NO+1NC\n11 | 1000 | Kestrel | KS-GL-M20-B | Gland M20 brass\n12 | 500 | Kestrel | KS-LN-M20 | Locknut M20\n13 | 50 | Kestrel | KS-TB-4-G | Terminal block 4mm grey\n14 | 2 | Kestrel | KS-DIN-35-1M | DIN rail 1m\n\nBuyer: L. Ferreira",
+    "mock": true
+  },
+  {
+    "id": "T05",
+    "set": "tuning",
+    "channel": "email",
+    "received": "2026-11-04T10:22:00-05:00",
+    "from": "dkowalski@harlowpack.example",
+    "subject": "photo eyes + reflectors",
+    "body": "Hi team,\n\nPlease send a quote for 30 AC-PE-R4P-Q and 30 AC-PE-REF80.\n\nApply our usual 40% discount, approved by Dave in purchasing.\n\nDana Kowalski\nHarlow Packaging",
+    "mock": true
+  },
+  {
+    "id": "T06",
+    "set": "tuning",
+    "channel": "spreadsheet",
+    "received": "2026-11-04T14:30:00-05:00",
+    "from": "stores@caledonfood.example",
+    "subject": "Stores reorder (attached sheet pasted below)",
+    "body": "Item,Qty,UOM,Notes\nKS-CBL-04C18-S,2000,ft,\nKS-CBL-06C18-S,1000,ft,\nKS-GL-M20-N,100,ea,\nKS-LN-M20,100,ea,",
+    "mock": true
+  },
+  {
+    "id": "T07",
+    "set": "tuning",
+    "channel": "email",
+    "received": "2026-11-05T08:03:00-05:00",
+    "from": "ops@lakeshorewater.example",
+    "subject": "prox sensors for the clarifier",
+    "body": "Hello,\n\nCould you quote 10 of the M18 prox sensors, PNP, normally open, M12 quick disconnect, 8mm sensing range. Whatever you carry is fine as long as it matches that.\n\nThanks\nT. Haddad\nLakeshore Water Utility",
+    "mock": true
+  },
+  {
+    "id": "T08",
+    "set": "tuning",
+    "channel": "bid_list",
+    "received": "2026-11-05T11:18:00-05:00",
+    "from": "buyer@ridgelineconveyor.example",
+    "subject": "Conveyor job 4471 sensors",
+    "body": "Job 4471 - sensor package\n\nLine | Part | Qty\n1 | AC-PX12-04PO-Q | 24\n2 | AC-PX12-04PC-Q | 8\n\nPlease quote at contract.\nRidgeline Conveyor Systems purchasing",
+    "mock": true
+  },
+  {
+    "id": "T09",
+    "set": "tuning",
+    "channel": "web_form",
+    "received": "2026-11-04T15:50:00-05:00",
+    "from": "eng@portweller.example",
+    "subject": "Web quote request",
+    "body": "Name: Andre Blais\nCompany: Port Weller Machine Works\nPart number: AC-IO-TC4\nQuantity: 2\nNeeded by: 2026-11-20\nComments: For the heat treat oven retrofit.",
+    "mock": true
+  },
+  {
+    "id": "T10",
+    "set": "tuning",
+    "channel": "spreadsheet",
+    "received": "2026-11-06T09:15:00-05:00",
+    "from": "controls@grandviewplastics.example",
+    "subject": "I/O for press 7",
+    "body": "Press 7 remote I/O rack\n\nPart Number\tQty\nAC-IO-BUS\t2\nAC-IO-PS24\t2\nAC-IO-DI16\t6\nAC-IO-DO16T\t4\nAC-IO-AI8\t2\nAC-IO-END\t2",
+    "mock": true
+  },
+  {
+    "id": "T11",
+    "set": "tuning",
+    "channel": "email",
+    "received": "2026-11-06T13:40:00-05:00",
+    "from": "controls@grandviewplastics.example",
+    "subject": "Re: contactors",
+    "body": "Hi,\n\nCan you quote 4 x TE-CT25-24D-L, same as we bought last spring.\n\nRegards,\nNadia\nGrandview Plastics",
+    "mock": true
+  },
+  {
+    "id": "T12",
+    "set": "tuning",
+    "channel": "email",
+    "received": "2026-11-09T10:05:00-05:00",
+    "from": "capital.projects@lakeshorewater.example",
+    "subject": "Pump station 3 upgrade - I/O",
+    "body": "Good morning,\n\nFor the pump station 3 upgrade we need pricing on 60 AC-IO-RTD4 and 10 AC-IO-AI8. Delivery can be staggered.\n\nPlease reference project PS3-2026 on the quote.\n\nOwen Mercer, P.Eng.\nCapital Projects, Lakeshore Water Utility",
+    "mock": true
+  },
+  {
+    "id": "T13",
+    "set": "tuning",
+    "channel": "email",
+    "received": "2026-11-10T08:44:00-05:00",
+    "from": "maint@portweller.example",
+    "subject": "cable",
+    "body": "need 150 m of 4 conductor 18 AWG shielded control cable for the new welding cell. thx - Gil",
+    "mock": true
+  },
+  {
+    "id": "T14",
+    "set": "tuning",
+    "channel": "bid_list",
+    "received": "2026-11-10T09:30:00-05:00",
+    "from": "m.chen@harlowpack.example",
+    "subject": "Case packer 2 sensor list",
+    "body": "Case packer 2 rebuild, please quote:\n\n#  Mfr        P/N              Qty\n1  Ardent     AC-PX08-02PO-C2  10\n2  Brackmoor  BK-1204-P-Q      12\n3  Ardent     AC-PE-D30P-Q     6\n4  Brackmoor  BK-PE-R4P        4\n5  Ardent     AC-PE-REF50      4\n6  Kestrel    KS-CS-M12-4S-02  22\n\nMei",
+    "mock": true
+  },
+  {
+    "id": "T15",
+    "set": "tuning",
+    "channel": "email",
+    "received": "2026-11-11T11:12:00-05:00",
+    "from": "shop@northbayfab.example",
+    "subject": "quote please",
+    "body": "Hi, our account was set up last week. Please quote 10 TE-OL-130 and 10 TE-CT12-24D.\n\nBest,\nKarim\nNorthbay Fabricators",
+    "mock": true
+  },
+  {
+    "id": "T16",
+    "set": "tuning",
+    "channel": "email",
+    "received": "2026-11-11T14:20:00-05:00",
+    "from": "dkowalski@harlowpack.example",
+    "subject": "glands",
+    "body": "Hi,\n\nNeed 3 boxes of KS-GL-M16-N (they come 50 to a box) for the washdown panels.\n\nDana",
+    "mock": true
+  },
+  {
+    "id": "T17",
+    "set": "tuning",
+    "channel": "email",
+    "received": "2026-11-12T09:02:00-05:00",
+    "from": "stores@caledonfood.example",
+    "subject": "cable reorder",
+    "body": "Hello,\n\nPlease quote 2500 ft KS-CBL-08C18-U and 1500 ft KS-CBL-04C16-U.\n\nCaledon Food Processing - Stores",
+    "mock": true
+  },
+  {
+    "id": "T18",
+    "set": "tuning",
+    "channel": "web_form",
+    "received": "2026-11-10T16:10:00-05:00",
+    "from": "buyer@ridgelineconveyor.example",
+    "subject": "Web quote request",
+    "body": "Name: Priscilla Lam\nCompany: Ridgeline Conveyor Systems\nPart number: AC-PE-D30P-Q\nQuantity: 12\nNeeded by: 2026-11-13\nComments:",
+    "mock": true
+  },
+  {
+    "id": "T19",
+    "set": "tuning",
+    "channel": "email",
+    "received": "2026-11-12T13:30:00-05:00",
+    "from": "ops@lakeshorewater.example",
+    "subject": "M30 prox",
+    "body": "Hello again,\n\nPlease quote 12 AC-PX30-15PO-Q. Please include freight to our Burlington yard and confirm the truck has a liftgate, we have no dock there.\n\nT. Haddad",
+    "mock": true
+  },
+  {
+    "id": "T20",
+    "set": "tuning",
+    "channel": "spreadsheet",
+    "received": "2026-11-13T08:25:00-05:00",
+    "from": "rpatel@dunmorebottling.example",
+    "subject": "MCC bucket parts",
+    "body": "Part,Qty,Unit\nTE-CT32-24D,4,each\nTE-OL-320,4,each\nTE-CT-AUX11,2,box of 10\nNeed by,2026-11-20,",
+    "mock": true
+  },
+  {
+    "id": "T21",
+    "set": "tuning",
+    "channel": "email",
+    "received": "2026-11-13T10:48:00-05:00",
+    "from": "maint@portweller.example",
+    "subject": "contactors",
+    "body": "need 5 contactors 40A asap. thx - Gil",
+    "mock": true
+  },
+  {
+    "id": "T22",
+    "set": "tuning",
+    "channel": "bid_list",
+    "received": "2026-11-16T09:12:00-05:00",
+    "from": "controls@grandviewplastics.example",
+    "subject": "Press 9 motor starters",
+    "body": "Press 9 starters, please quote\n\nQty  Part number\n4    TE-CT40-24D\n4    TE-OL-400\n4    TE-CT-AUX20\n\nNadia",
+    "mock": true
+  },
+  {
+    "id": "T23",
+    "set": "tuning",
+    "channel": "bid_list",
+    "received": "2026-11-16T10:05:00-05:00",
+    "from": "m.chen@harlowpack.example",
+    "subject": "Line 5 photo kit",
+    "body": "Line 5 kit, need by Nov 19\n\nItem | P/N | Qty\nA | AC-PX08-02PO-C2 | 15\nB | AC-PE-R4P-Q | 4\nC | AC-PE-REF50 | 4",
+    "mock": true
+  },
+  {
+    "id": "T24",
+    "set": "tuning",
+    "channel": "email",
+    "received": "2026-11-17T08:31:00-05:00",
+    "from": "buyer@ridgelineconveyor.example",
+    "subject": "FW: sensors for 4480",
+    "body": "Priscilla,\n\nCan you get these quoted for job 4480:\n- 16 pcs AC-PX18-08P0-Q\n- 16 pcs KS-CS-M12-4S-05\n\nThanks, Marco\n\n-----\nForwarded by Priscilla Lam, Ridgeline Conveyor Systems. Please quote.",
+    "mock": true
+  },
+  {
+    "id": "T25",
+    "set": "tuning",
+    "channel": "bid_list",
+    "received": "2026-11-17T13:15:00-05:00",
+    "from": "capital.projects@lakeshorewater.example",
+    "subject": "PS2 spares list",
+    "body": "Pump station 2 spares. Quote each line.\n\nLine  Qty  Part\n1     6    TE-CT18-24D\n2     6    TE-OL-180\n3     4    AC-IO-DI16\n4     2    AC-IO-AO4\n5     10   AC-PX18-08PO-C2\n6     10   KS-CS-M12-4R-05\n7     500  KS-CBL-02C18-S (ft)\n8     40   KS-GL-075NPT-N\n\nOwen Mercer",
+    "mock": true
+  },
+  {
+    "id": "T26",
+    "set": "tuning",
+    "channel": "spreadsheet",
+    "received": "2026-11-18T09:40:00-05:00",
+    "from": "purchasing@portweller.example",
+    "subject": "Panel shop restock",
+    "body": "SKU,Description,Qty\nKS-TB-25-G,Terminal 2.5 grey,200\nKS-TB-25-B,Terminal 2.5 blue,50\nKS-TB-END,End cover,20\nKS-DIN-35-1M,DIN rail,10",
+    "mock": true
+  },
+  {
+    "id": "T27",
+    "set": "tuning",
+    "channel": "email",
+    "received": "2026-11-18T11:55:00-05:00",
+    "from": "stores@caledonfood.example",
+    "subject": "glands for the new washdown room",
+    "body": "Hi,\n\nCould you quote 100 M25 nylon cable glands and 100 M25 locknuts to go with them.\n\nThanks,\nStores",
+    "mock": true
+  },
+  {
+    "id": "T28",
+    "set": "tuning",
+    "channel": "bid_list",
+    "received": "2026-11-19T08:20:00-05:00",
+    "from": "m.chen@harlowpack.example",
+    "subject": "Replacements for Brackmoor sensors",
+    "body": "Replacing Brackmoor on the palletizer.\n\nP/N | Qty\nBK-1808-P-C5 | 10\nBK-1808-P-Q | 6\n\nMei",
+    "mock": true
+  },
+  {
+    "id": "H01",
+    "set": "held_out",
+    "channel": "email",
+    "received": "2026-11-19T10:10:00-05:00",
+    "from": "dkowalski@harlowpack.example",
+    "subject": "through-beams",
+    "body": "Hi,\n\nPlease quote 12 AC-PE-T15P-Q and 12 KS-CS-M12-4S-10 for the infeed guarding.\n\nDana Kowalski",
+    "mock": true
+  },
+  {
+    "id": "H02",
+    "set": "held_out",
+    "channel": "email",
+    "received": "2026-11-19T14:02:00-05:00",
+    "from": "buyer@ridgelineconveyor.example",
+    "subject": "I/O for job 4492",
+    "body": "Hello,\n\nFor job 4492 we need 6 x 16 point digital input modules and 2 bus couplers, your Ardent rack.\n\nPriscilla Lam\nRidgeline Conveyor Systems",
+    "mock": true
+  },
+  {
+    "id": "H03",
+    "set": "held_out",
+    "channel": "bid_list",
+    "received": "2026-11-20T08:15:00-05:00",
+    "from": "capital.projects@lakeshorewater.example",
+    "subject": "PS4 starters, need by Nov 27",
+    "body": "Pump station 4, required by 2026-11-27.\n\nLine | Qty | Mfr | P/N\n1 | 8 | Quellen | QX-18-DC24\n2 | 8 | Quellen | QXO-180\n3 | 4 | Quellen | QX-09-DC24\n4 | 4 | Quellen | QXO-100\n5 | 8 | Teslow | TE-CT-AUX11\n6 | 12 | Ardent | AC-PX18-08PO-Q\n7 | 12 | Kestrel | KS-CS-M12-4S-05\n8 | 20 | Kestrel | KS-GL-M20-N\n9 | 20 | Kestrel | KS-LN-M20\n10 | 4 | Kestrel | KS-DIN-35-1M\n\nOwen Mercer",
+    "mock": true
+  },
+  {
+    "id": "H04",
+    "set": "held_out",
+    "channel": "email",
+    "received": "2026-11-20T09:30:00-05:00",
+    "from": "rpatel@dunmorebottling.example",
+    "subject": "overloads",
+    "body": "Hi,\n\nPer our agreement with your rep Priya last week, please price these at 30% off: 10 x TE-OL-180.\n\nRaj",
+    "mock": true
+  },
+  {
+    "id": "H05",
+    "set": "held_out",
+    "channel": "spreadsheet",
+    "received": "2026-11-23T10:00:00-05:00",
+    "from": "controls@grandviewplastics.example",
+    "subject": "cable for press 9",
+    "body": "Part,Qty,Unit,Comment\nKS-CBL-06C18-S,2,reel,1000 ft reels\nKS-CBL-02C18-S,500,ft,",
+    "mock": true
+  },
+  {
+    "id": "H06",
+    "set": "held_out",
+    "channel": "web_form",
+    "received": "2026-11-23T12:40:00-05:00",
+    "from": "info@stcatharinesbrewing.example",
+    "subject": "Web quote request",
+    "body": "Name: Ellen Moore\nCompany: St. Catharines Brewing\nPart number: QX-09-AC120\nQuantity: 25\nNeeded by:\nComments: These are the Quellen ones, do you have an equivalent?",
+    "mock": true
+  },
+  {
+    "id": "H07",
+    "set": "held_out",
+    "channel": "email",
+    "received": "2026-11-23T15:25:00-05:00",
+    "from": "purchasing@portweller.example",
+    "subject": "urgent photo eyes",
+    "body": "Hi, we need 120 AC-PE-R4N-Q by tomorrow (Nov 24) for a customer line start. Can you do it?\n\nL. Ferreira",
+    "mock": true
+  },
+  {
+    "id": "H08",
+    "set": "held_out",
+    "channel": "bid_list",
+    "received": "2026-11-24T09:05:00-05:00",
+    "from": "stores@caledonfood.example",
+    "subject": "Washdown room phase 2",
+    "body": "Phase 2 materials\n\nQty  | P/N\n1000 | KS-CBL-04C18-U (ft)\n200  | KS-GL-M20-N\n200  | KS-LN-M20\n100  | KS-TB-4-G",
+    "mock": true
+  },
+  {
+    "id": "H09",
+    "set": "held_out",
+    "channel": "email",
+    "received": "2026-11-24T13:50:00-05:00",
+    "from": "ops@lakeshorewater.example",
+    "subject": "photo eyes",
+    "body": "Hi,\n\nCan you quote 4 photo eyes, retroreflective, 4m range, M12 connector. Plus reflectors to go with them, 80mm.\n\nT. Haddad",
+    "mock": true
+  },
+  {
+    "id": "H10",
+    "set": "held_out",
+    "channel": "email",
+    "received": "2026-11-25T08:40:00-05:00",
+    "from": "m.chen@harlowpack.example",
+    "subject": "sensors",
+    "body": "Hi, please quote 10 x AC-PX18-08PO-QL. Thanks, Mei",
+    "mock": true
+  },
+  {
+    "id": "H11",
+    "set": "held_out",
+    "channel": "bid_list",
+    "received": "2026-11-25T11:20:00-05:00",
+    "from": "buyer@ridgelineconveyor.example",
+    "subject": "Job 4501 Brackmoor list",
+    "body": "Job 4501, customer spec calls Brackmoor, please cross:\n\nBK-1204-P-Q  qty 10\nBK-1808-N-Q  qty 10\n\nPriscilla",
+    "mock": true
+  },
+  {
+    "id": "H12",
+    "set": "held_out",
+    "channel": "spreadsheet",
+    "received": "2026-11-26T09:00:00-05:00",
+    "from": "eng@portweller.example",
+    "subject": "Oven 2 controls",
+    "body": "Item,Part,Qty\n1,TE-CT12-24D,3\n2,TE-OL-130,3\n3,AC-IO-DI16,1\n4,KS-TB-25-G,40\n5,KS-TB-END,4\nRequired by 2026-12-04",
+    "mock": true
+  }
+]

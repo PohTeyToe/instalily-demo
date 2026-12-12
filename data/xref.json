@@ -1,0 +1,465 @@
+[
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-0802-P-Q",
+    "skus": [
+      "AC-PX08-02PO-Q"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-0802-P-C",
+    "skus": [
+      "AC-PX08-02PO-C2"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-0802-N-Q",
+    "skus": [
+      "AC-PX08-02NO-Q"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-0802-N-C",
+    "skus": [
+      "AC-PX08-02NO-C2"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-1204-P-Q",
+    "skus": [
+      "AC-PX12-04PO-Q"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-1204-P-C",
+    "skus": [
+      "AC-PX12-04PO-C2"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-1204-N-Q",
+    "skus": [
+      "AC-PX12-04NO-Q"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-1204-N-C",
+    "skus": [
+      "AC-PX12-04NO-C2"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-1808-P-Q",
+    "skus": [
+      "AC-PX18-08PO-Q"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-1808-P-C",
+    "skus": [
+      "AC-PX18-08PO-C2"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-1808-N-Q",
+    "skus": [
+      "AC-PX18-08NO-Q"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-1808-N-C",
+    "skus": [
+      "AC-PX18-08NO-C2"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-3015-P-Q",
+    "skus": [
+      "AC-PX30-15PO-Q"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-3015-P-C",
+    "skus": [
+      "AC-PX30-15PO-C2"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-3015-N-Q",
+    "skus": [
+      "AC-PX30-15NO-Q"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-3015-N-C",
+    "skus": [
+      "AC-PX30-15NO-C2"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-0802-P-C3",
+    "skus": [
+      "AC-PX08-02PO-C2"
+    ],
+    "kind": "substitute",
+    "note": "Brackmoor part has a 3 m cable; ours has 2 m.",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-1808-P-C5",
+    "skus": [
+      "AC-PX18-08PO-C2"
+    ],
+    "kind": "substitute",
+    "note": "Brackmoor part has a 5 m cable; ours has 2 m.",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-3015-N-X",
+    "skus": [
+      "AC-PX30-15NO-Q",
+      "AC-PX30-15NO-C2"
+    ],
+    "kind": "substitute",
+    "note": "Old Brackmoor X series did not encode the connection. Two possible substitutes.",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-PE-D30P",
+    "skus": [
+      "AC-PE-D30P-Q"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-PE-D30N",
+    "skus": [
+      "AC-PE-D30N-Q"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-PE-R4P",
+    "skus": [
+      "AC-PE-R4P-Q"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-PE-R4N",
+    "skus": [
+      "AC-PE-R4N-Q"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-PE-T15P",
+    "skus": [
+      "AC-PE-T15P-Q"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Brackmoor",
+    "pn": "BK-PE-T15N",
+    "skus": [
+      "AC-PE-T15N-Q"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QX-09-DC24",
+    "skus": [
+      "TE-CT09-24D"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QX-09-AC120",
+    "skus": [
+      "TE-CT09-120A"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QX-12-DC24",
+    "skus": [
+      "TE-CT12-24D"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QX-12-AC120",
+    "skus": [
+      "TE-CT12-120A"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QX-18-DC24",
+    "skus": [
+      "TE-CT18-24D"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QX-18-AC120",
+    "skus": [
+      "TE-CT18-120A"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QX-25-DC24",
+    "skus": [
+      "TE-CT25-24D"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QX-25-AC120",
+    "skus": [
+      "TE-CT25-120A"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QX-32-DC24",
+    "skus": [
+      "TE-CT32-24D"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QX-32-AC120",
+    "skus": [
+      "TE-CT32-120A"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QX-40-DC24",
+    "skus": [
+      "TE-CT40-24D"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QX-40-AC120",
+    "skus": [
+      "TE-CT40-120A"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QX-50-DC24",
+    "skus": [
+      "TE-CT50-24D"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QX-50-AC120",
+    "skus": [
+      "TE-CT50-120A"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QX-65-DC24",
+    "skus": [
+      "TE-CT65-24D"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QX-65-AC120",
+    "skus": [
+      "TE-CT65-120A"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QXO-025",
+    "skus": [
+      "TE-OL-025"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QXO-040",
+    "skus": [
+      "TE-OL-040"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QXO-060",
+    "skus": [
+      "TE-OL-060"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QXO-080",
+    "skus": [
+      "TE-OL-080"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QXO-100",
+    "skus": [
+      "TE-OL-100"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QXO-130",
+    "skus": [
+      "TE-OL-130"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QXO-180",
+    "skus": [
+      "TE-OL-180"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QXO-250",
+    "skus": [
+      "TE-OL-250"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QXO-320",
+    "skus": [
+      "TE-OL-320"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  },
+  {
+    "brand": "Quellen",
+    "pn": "QXO-400",
+    "skus": [
+      "TE-OL-400"
+    ],
+    "kind": "equivalent",
+    "mock": true
+  }
+]

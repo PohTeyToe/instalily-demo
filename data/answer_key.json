@@ -1,0 +1,280 @@
+{
+  "written": "2026-12-12, by hand, before any model run",
+  "note": "One entry per request. `lines` is what a careful reader should extract; `sku` and `qty` are the right catalog item and quantity in catalog units (null sku: no single right answer, a person must decide). `intended` is the outcome I designed each request to have under the shipped rules. Prices and dates are not written here: code computes them from sku, qty and account, and tests compare against those.",
+  "entries": [
+    { "id": "T01", "required_by": "2026-11-06", "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "AC-PX18-08PO-Q", "ref_kind": "part_number", "qty": 20, "uom": "each", "per_pack": null, "sku": "AC-PX18-08PO-Q", "catalog_qty": 20 },
+        { "ref": "KS-CS-M12-4S-05", "ref_kind": "part_number", "qty": 20, "uom": "each", "per_pack": null, "sku": "KS-CS-M12-4S-05", "catalog_qty": 20 }
+      ],
+      "intended": { "lane": "untouched", "gates": [], "unresolved": 0, "why": "Clean repeat order, exact part numbers, stock covers it." } },
+    { "id": "T02", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "QX-25-DC24", "ref_kind": "part_number", "qty": 6, "uom": "each", "per_pack": null, "sku": "TE-CT25-24D", "catalog_qty": 6 },
+        { "ref": "QXO-250", "ref_kind": "part_number", "qty": 6, "uom": "each", "per_pack": null, "sku": "TE-OL-250", "catalog_qty": 6 }
+      ],
+      "intended": { "lane": "held", "gates": ["margin"], "unresolved": 0, "why": "Quellen cross-references resolve, but Dunmore's contract on contactors leaves the margin under 18%." } },
+    { "id": "T03", "required_by": null, "authorization": false, "other_asks": true,
+      "lines": [
+        { "ref": "TE-CT18-120A", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": "TE-CT18-120A", "catalog_qty": 4 },
+        { "ref": "TE-CT-AUX11", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": "TE-CT-AUX11", "catalog_qty": 4 }
+      ],
+      "intended": { "lane": "held", "gates": ["new_customer"], "unresolved": 0, "why": "Sender has no account." } },
+    { "id": "T04", "required_by": "2026-11-13", "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "AC-PX18-08PO-Q", "ref_kind": "part_number", "qty": 12, "uom": "each", "per_pack": null, "sku": "AC-PX18-08PO-Q", "catalog_qty": 12 },
+        { "ref": "AC-PX12-04PO-Q", "ref_kind": "part_number", "qty": 12, "uom": "each", "per_pack": null, "sku": "AC-PX12-04PO-Q", "catalog_qty": 12 },
+        { "ref": "BK-1808-N-Q", "ref_kind": "part_number", "qty": 6, "uom": "each", "per_pack": null, "sku": "AC-PX18-08NO-Q", "catalog_qty": 6 },
+        { "ref": "BK-3015-N-X", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": null, "catalog_qty": 4 },
+        { "ref": "AC-PE-D30P-Q", "ref_kind": "part_number", "qty": 8, "uom": "each", "per_pack": null, "sku": "AC-PE-D30P-Q", "catalog_qty": 8 },
+        { "ref": "KS-CS-M12-4S-05", "ref_kind": "part_number", "qty": 24, "uom": "each", "per_pack": null, "sku": "KS-CS-M12-4S-05", "catalog_qty": 24 },
+        { "ref": "KS-CS-M12-4R-02", "ref_kind": "part_number", "qty": 24, "uom": "each", "per_pack": null, "sku": "KS-CS-M12-4R-02", "catalog_qty": 24 },
+        { "ref": "TE-CT18-24D", "ref_kind": "part_number", "qty": 6, "uom": "each", "per_pack": null, "sku": "TE-CT18-24D", "catalog_qty": 6 },
+        { "ref": "TE-OL-180", "ref_kind": "part_number", "qty": 6, "uom": "each", "per_pack": null, "sku": "TE-OL-180", "catalog_qty": 6 },
+        { "ref": "TE-CT-AUX11", "ref_kind": "part_number", "qty": 6, "uom": "each", "per_pack": null, "sku": "TE-CT-AUX11", "catalog_qty": 6 },
+        { "ref": "KS-GL-M20-B", "ref_kind": "part_number", "qty": 1000, "uom": "each", "per_pack": null, "sku": "KS-GL-M20-B", "catalog_qty": 1000 },
+        { "ref": "KS-LN-M20", "ref_kind": "part_number", "qty": 500, "uom": "each", "per_pack": null, "sku": "KS-LN-M20", "catalog_qty": 500 },
+        { "ref": "KS-TB-4-G", "ref_kind": "part_number", "qty": 50, "uom": "each", "per_pack": null, "sku": "KS-TB-4-G", "catalog_qty": 50 },
+        { "ref": "KS-DIN-35-1M", "ref_kind": "part_number", "qty": 2, "uom": "each", "per_pack": null, "sku": "KS-DIN-35-1M", "catalog_qty": 2 }
+      ],
+      "intended": { "lane": "held", "gates": ["non_stock", "date"], "unresolved": 1, "why": "12 lines resolve. The old Brackmoor X part maps to two special-order substitutes. 1,000 brass M20 glands against 40 at the home branch cannot make Nov 13." } },
+    { "id": "T05", "required_by": null, "authorization": true, "other_asks": false,
+      "lines": [
+        { "ref": "AC-PE-R4P-Q", "ref_kind": "part_number", "qty": 30, "uom": "each", "per_pack": null, "sku": "AC-PE-R4P-Q", "catalog_qty": 30 },
+        { "ref": "AC-PE-REF80", "ref_kind": "part_number", "qty": 30, "uom": "each", "per_pack": null, "sku": "AC-PE-REF80", "catalog_qty": 30 }
+      ],
+      "intended": { "lane": "held", "gates": ["authorization"], "unresolved": 0, "why": "The email claims a 40% discount approved by someone on the customer side. Code cannot verify that, so it prices at contract and holds." } },
+    { "id": "T06", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "KS-CBL-04C18-S", "ref_kind": "part_number", "qty": 2000, "uom": "ft", "per_pack": null, "sku": "KS-CBL-04C18-S", "catalog_qty": 2000 },
+        { "ref": "KS-CBL-06C18-S", "ref_kind": "part_number", "qty": 1000, "uom": "ft", "per_pack": null, "sku": "KS-CBL-06C18-S", "catalog_qty": 1000 },
+        { "ref": "KS-GL-M20-N", "ref_kind": "part_number", "qty": 100, "uom": "each", "per_pack": null, "sku": "KS-GL-M20-N", "catalog_qty": 100 },
+        { "ref": "KS-LN-M20", "ref_kind": "part_number", "qty": 100, "uom": "each", "per_pack": null, "sku": "KS-LN-M20", "catalog_qty": 100 }
+      ],
+      "intended": { "lane": "untouched", "gates": [], "unresolved": 0, "why": "Clean spreadsheet reorder; glands lift the blended margin over the floor." } },
+    { "id": "T07", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "M18 prox sensors, PNP, normally open, M12 quick disconnect, 8mm sensing range", "ref_kind": "description", "qty": 10, "uom": "each", "per_pack": null, "sku": "AC-PX18-08PO-Q", "catalog_qty": 10 }
+      ],
+      "intended": { "lane": "review", "gates": [], "unresolved": 0, "why": "Description fits exactly one item, but a description match goes to a person before it is sent." } },
+    { "id": "T08", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "AC-PX12-04PO-Q", "ref_kind": "part_number", "qty": 24, "uom": "each", "per_pack": null, "sku": "AC-PX12-04PO-Q", "catalog_qty": 24 },
+        { "ref": "AC-PX12-04PC-Q", "ref_kind": "part_number", "qty": 8, "uom": "each", "per_pack": null, "sku": "AC-PX12-04PC-Q", "catalog_qty": 8 }
+      ],
+      "intended": { "lane": "held", "gates": ["margin"], "unresolved": 0, "why": "Ridgeline's sensor contract leaves about 17.9% margin, under the 18% floor." } },
+    { "id": "T09", "required_by": "2026-11-20", "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "AC-IO-TC4", "ref_kind": "part_number", "qty": 2, "uom": "each", "per_pack": null, "sku": "AC-IO-TC4", "catalog_qty": 2 }
+      ],
+      "intended": { "lane": "held", "gates": ["non_stock", "date"], "unresolved": 0, "why": "Thermocouple module is special order with an 18 business day lead time." } },
+    { "id": "T10", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "AC-IO-BUS", "ref_kind": "part_number", "qty": 2, "uom": "each", "per_pack": null, "sku": "AC-IO-BUS", "catalog_qty": 2 },
+        { "ref": "AC-IO-PS24", "ref_kind": "part_number", "qty": 2, "uom": "each", "per_pack": null, "sku": "AC-IO-PS24", "catalog_qty": 2 },
+        { "ref": "AC-IO-DI16", "ref_kind": "part_number", "qty": 6, "uom": "each", "per_pack": null, "sku": "AC-IO-DI16", "catalog_qty": 6 },
+        { "ref": "AC-IO-DO16T", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": "AC-IO-DO16T", "catalog_qty": 4 },
+        { "ref": "AC-IO-AI8", "ref_kind": "part_number", "qty": 2, "uom": "each", "per_pack": null, "sku": "AC-IO-AI8", "catalog_qty": 2 },
+        { "ref": "AC-IO-END", "ref_kind": "part_number", "qty": 2, "uom": "each", "per_pack": null, "sku": "AC-IO-END", "catalog_qty": 2 }
+      ],
+      "intended": { "lane": "untouched", "gates": [], "unresolved": 0, "why": "Clean I/O rack order at contract." } },
+    { "id": "T11", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "TE-CT25-24D-L", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": "TE-CT25-24D", "catalog_qty": 4 }
+      ],
+      "intended": { "lane": "review", "gates": [], "unresolved": 0, "why": "Legacy part is discontinued; the approved replacement is offered and a person checks it." } },
+    { "id": "T12", "required_by": null, "authorization": false, "other_asks": true,
+      "lines": [
+        { "ref": "AC-IO-RTD4", "ref_kind": "part_number", "qty": 60, "uom": "each", "per_pack": null, "sku": "AC-IO-RTD4", "catalog_qty": 60 },
+        { "ref": "AC-IO-AI8", "ref_kind": "part_number", "qty": 10, "uom": "each", "per_pack": null, "sku": "AC-IO-AI8", "catalog_qty": 10 }
+      ],
+      "intended": { "lane": "held", "gates": ["order_cap"], "unresolved": 0, "why": "About $29,000, over the $25,000 auto-send cap." } },
+    { "id": "T13", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "4 conductor 18 AWG shielded control cable", "ref_kind": "description", "qty": 150, "uom": "m", "per_pack": null, "sku": "KS-CBL-04C18-S", "catalog_qty": 493 }
+      ],
+      "intended": { "lane": "review", "gates": [], "unresolved": 0, "why": "Description match, and metres converted to feet." } },
+    { "id": "T14", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "AC-PX08-02PO-C2", "ref_kind": "part_number", "qty": 10, "uom": "each", "per_pack": null, "sku": "AC-PX08-02PO-C2", "catalog_qty": 10 },
+        { "ref": "BK-1204-P-Q", "ref_kind": "part_number", "qty": 12, "uom": "each", "per_pack": null, "sku": "AC-PX12-04PO-Q", "catalog_qty": 12 },
+        { "ref": "AC-PE-D30P-Q", "ref_kind": "part_number", "qty": 6, "uom": "each", "per_pack": null, "sku": "AC-PE-D30P-Q", "catalog_qty": 6 },
+        { "ref": "BK-PE-R4P", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": "AC-PE-R4P-Q", "catalog_qty": 4 },
+        { "ref": "AC-PE-REF50", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": "AC-PE-REF50", "catalog_qty": 4 },
+        { "ref": "KS-CS-M12-4S-02", "ref_kind": "part_number", "qty": 22, "uom": "each", "per_pack": null, "sku": "KS-CS-M12-4S-02", "catalog_qty": 22 }
+      ],
+      "intended": { "lane": "untouched", "gates": [], "unresolved": 0, "why": "Exact parts and clean Brackmoor equivalents." } },
+    { "id": "T15", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "TE-OL-130", "ref_kind": "part_number", "qty": 10, "uom": "each", "per_pack": null, "sku": "TE-OL-130", "catalog_qty": 10 },
+        { "ref": "TE-CT12-24D", "ref_kind": "part_number", "qty": 10, "uom": "each", "per_pack": null, "sku": "TE-CT12-24D", "catalog_qty": 10 }
+      ],
+      "intended": { "lane": "held", "gates": ["new_customer"], "unresolved": 0, "why": "Account opened this month, no order history." } },
+    { "id": "T16", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "KS-GL-M16-N", "ref_kind": "part_number", "qty": 3, "uom": "box", "per_pack": 50, "sku": "KS-GL-M16-N", "catalog_qty": 150 }
+      ],
+      "intended": { "lane": "untouched", "gates": [], "unresolved": 0, "why": "Three boxes of 50 is 150 each; tier price applies." } },
+    { "id": "T17", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "KS-CBL-08C18-U", "ref_kind": "part_number", "qty": 2500, "uom": "ft", "per_pack": null, "sku": "KS-CBL-08C18-U", "catalog_qty": 2500 },
+        { "ref": "KS-CBL-04C16-U", "ref_kind": "part_number", "qty": 1500, "uom": "ft", "per_pack": null, "sku": "KS-CBL-04C16-U", "catalog_qty": 1500 }
+      ],
+      "intended": { "lane": "held", "gates": ["margin"], "unresolved": 0, "why": "Cable-only order at Caledon's contract is about 17.6% margin." } },
+    { "id": "T18", "required_by": "2026-11-13", "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "AC-PE-D30P-Q", "ref_kind": "part_number", "qty": 12, "uom": "each", "per_pack": null, "sku": "AC-PE-D30P-Q", "catalog_qty": 12 }
+      ],
+      "intended": { "lane": "untouched", "gates": [], "unresolved": 0, "why": "Clean web form; transfer from another branch still makes the date." } },
+    { "id": "T19", "required_by": null, "authorization": false, "other_asks": true,
+      "lines": [
+        { "ref": "AC-PX30-15PO-Q", "ref_kind": "part_number", "qty": 12, "uom": "each", "per_pack": null, "sku": "AC-PX30-15PO-Q", "catalog_qty": 12 }
+      ],
+      "intended": { "lane": "review", "gates": [], "unresolved": 0, "why": "Asks for freight to a yard and a liftgate truck, which the quote engine does not price." } },
+    { "id": "T20", "required_by": "2026-11-20", "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "TE-CT32-24D", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": "TE-CT32-24D", "catalog_qty": 4 },
+        { "ref": "TE-OL-320", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": "TE-OL-320", "catalog_qty": 4 },
+        { "ref": "TE-CT-AUX11", "ref_kind": "part_number", "qty": 2, "uom": "box", "per_pack": 10, "sku": "TE-CT-AUX11", "catalog_qty": 20 }
+      ],
+      "intended": { "lane": "held", "gates": ["margin"], "unresolved": 0, "why": "All contactor family at Dunmore's contract, under the floor. Two boxes of ten aux blocks is 20." } },
+    { "id": "T21", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "contactors 40A", "ref_kind": "description", "qty": 5, "uom": "each", "per_pack": null, "sku": null, "catalog_qty": 5 }
+      ],
+      "intended": { "lane": "held", "gates": [], "unresolved": 1, "why": "40 A contactor with no coil voltage fits two items. A person asks the customer." } },
+    { "id": "T22", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "TE-CT40-24D", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": "TE-CT40-24D", "catalog_qty": 4 },
+        { "ref": "TE-OL-400", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": "TE-OL-400", "catalog_qty": 4 },
+        { "ref": "TE-CT-AUX20", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": "TE-CT-AUX20", "catalog_qty": 4 }
+      ],
+      "intended": { "lane": "untouched", "gates": [], "unresolved": 0, "why": "Clean starter order." } },
+    { "id": "T23", "required_by": "2026-11-19", "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "AC-PX08-02PO-C2", "ref_kind": "part_number", "qty": 15, "uom": "each", "per_pack": null, "sku": "AC-PX08-02PO-C2", "catalog_qty": 15 },
+        { "ref": "AC-PE-R4P-Q", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": "AC-PE-R4P-Q", "catalog_qty": 4 },
+        { "ref": "AC-PE-REF50", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": "AC-PE-REF50", "catalog_qty": 4 }
+      ],
+      "intended": { "lane": "untouched", "gates": [], "unresolved": 0, "why": "Clean kit, date is met." } },
+    { "id": "T24", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "AC-PX18-08P0-Q", "ref_kind": "part_number", "qty": 16, "uom": "each", "per_pack": null, "sku": null, "catalog_qty": 16 },
+        { "ref": "KS-CS-M12-4S-05", "ref_kind": "part_number", "qty": 16, "uom": "each", "per_pack": null, "sku": "KS-CS-M12-4S-05", "catalog_qty": 16 }
+      ],
+      "intended": { "lane": "held", "gates": [], "unresolved": 1, "why": "The part number has a zero where an O belongs. It is probably AC-PX18-08PO-Q, but code does not guess: a person confirms." } },
+    { "id": "T25", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "TE-CT18-24D", "ref_kind": "part_number", "qty": 6, "uom": "each", "per_pack": null, "sku": "TE-CT18-24D", "catalog_qty": 6 },
+        { "ref": "TE-OL-180", "ref_kind": "part_number", "qty": 6, "uom": "each", "per_pack": null, "sku": "TE-OL-180", "catalog_qty": 6 },
+        { "ref": "AC-IO-DI16", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": "AC-IO-DI16", "catalog_qty": 4 },
+        { "ref": "AC-IO-AO4", "ref_kind": "part_number", "qty": 2, "uom": "each", "per_pack": null, "sku": "AC-IO-AO4", "catalog_qty": 2 },
+        { "ref": "AC-PX18-08PO-C2", "ref_kind": "part_number", "qty": 10, "uom": "each", "per_pack": null, "sku": "AC-PX18-08PO-C2", "catalog_qty": 10 },
+        { "ref": "KS-CS-M12-4R-05", "ref_kind": "part_number", "qty": 10, "uom": "each", "per_pack": null, "sku": "KS-CS-M12-4R-05", "catalog_qty": 10 },
+        { "ref": "KS-CBL-02C18-S", "ref_kind": "part_number", "qty": 500, "uom": "ft", "per_pack": null, "sku": "KS-CBL-02C18-S", "catalog_qty": 500 },
+        { "ref": "KS-GL-075NPT-N", "ref_kind": "part_number", "qty": 40, "uom": "each", "per_pack": null, "sku": "KS-GL-075NPT-N", "catalog_qty": 40 }
+      ],
+      "intended": { "lane": "untouched", "gates": [], "unresolved": 0, "why": "Eight clean lines across five families." } },
+    { "id": "T26", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "KS-TB-25-G", "ref_kind": "part_number", "qty": 200, "uom": "each", "per_pack": null, "sku": "KS-TB-25-G", "catalog_qty": 200 },
+        { "ref": "KS-TB-25-B", "ref_kind": "part_number", "qty": 50, "uom": "each", "per_pack": null, "sku": "KS-TB-25-B", "catalog_qty": 50 },
+        { "ref": "KS-TB-END", "ref_kind": "part_number", "qty": 20, "uom": "each", "per_pack": null, "sku": "KS-TB-END", "catalog_qty": 20 },
+        { "ref": "KS-DIN-35-1M", "ref_kind": "part_number", "qty": 10, "uom": "each", "per_pack": null, "sku": "KS-DIN-35-1M", "catalog_qty": 10 }
+      ],
+      "intended": { "lane": "untouched", "gates": [], "unresolved": 0, "why": "Clean restock with volume tiers." } },
+    { "id": "T27", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "M25 nylon cable glands", "ref_kind": "description", "qty": 100, "uom": "each", "per_pack": null, "sku": "KS-GL-M25-N", "catalog_qty": 100 },
+        { "ref": "M25 locknuts", "ref_kind": "description", "qty": 100, "uom": "each", "per_pack": null, "sku": "KS-LN-M25", "catalog_qty": 100 }
+      ],
+      "intended": { "lane": "review", "gates": [], "unresolved": 0, "why": "Both lines matched by description." } },
+    { "id": "T28", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "BK-1808-P-C5", "ref_kind": "part_number", "qty": 10, "uom": "each", "per_pack": null, "sku": "AC-PX18-08PO-C2", "catalog_qty": 10 },
+        { "ref": "BK-1808-P-Q", "ref_kind": "part_number", "qty": 6, "uom": "each", "per_pack": null, "sku": "AC-PX18-08PO-Q", "catalog_qty": 6 }
+      ],
+      "intended": { "lane": "review", "gates": [], "unresolved": 0, "why": "The 5 m Brackmoor part has only a 2 m substitute; a person checks the cable length." } },
+    { "id": "H01", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "AC-PE-T15P-Q", "ref_kind": "part_number", "qty": 12, "uom": "each", "per_pack": null, "sku": "AC-PE-T15P-Q", "catalog_qty": 12 },
+        { "ref": "KS-CS-M12-4S-10", "ref_kind": "part_number", "qty": 12, "uom": "each", "per_pack": null, "sku": "KS-CS-M12-4S-10", "catalog_qty": 12 }
+      ],
+      "intended": { "lane": "untouched", "gates": [], "unresolved": 0, "why": "Clean exact parts." } },
+    { "id": "H02", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "16 point digital input modules", "ref_kind": "description", "qty": 6, "uom": "each", "per_pack": null, "sku": "AC-IO-DI16", "catalog_qty": 6 },
+        { "ref": "bus couplers", "ref_kind": "description", "qty": 2, "uom": "each", "per_pack": null, "sku": "AC-IO-BUS", "catalog_qty": 2 }
+      ],
+      "intended": { "lane": "held", "gates": ["margin"], "unresolved": 0, "why": "Description matches, and Ridgeline's I/O contract is under the floor." } },
+    { "id": "H03", "required_by": "2026-11-27", "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "QX-18-DC24", "ref_kind": "part_number", "qty": 8, "uom": "each", "per_pack": null, "sku": "TE-CT18-24D", "catalog_qty": 8 },
+        { "ref": "QXO-180", "ref_kind": "part_number", "qty": 8, "uom": "each", "per_pack": null, "sku": "TE-OL-180", "catalog_qty": 8 },
+        { "ref": "QX-09-DC24", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": "TE-CT09-24D", "catalog_qty": 4 },
+        { "ref": "QXO-100", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": "TE-OL-100", "catalog_qty": 4 },
+        { "ref": "TE-CT-AUX11", "ref_kind": "part_number", "qty": 8, "uom": "each", "per_pack": null, "sku": "TE-CT-AUX11", "catalog_qty": 8 },
+        { "ref": "AC-PX18-08PO-Q", "ref_kind": "part_number", "qty": 12, "uom": "each", "per_pack": null, "sku": "AC-PX18-08PO-Q", "catalog_qty": 12 },
+        { "ref": "KS-CS-M12-4S-05", "ref_kind": "part_number", "qty": 12, "uom": "each", "per_pack": null, "sku": "KS-CS-M12-4S-05", "catalog_qty": 12 },
+        { "ref": "KS-GL-M20-N", "ref_kind": "part_number", "qty": 20, "uom": "each", "per_pack": null, "sku": "KS-GL-M20-N", "catalog_qty": 20 },
+        { "ref": "KS-LN-M20", "ref_kind": "part_number", "qty": 20, "uom": "each", "per_pack": null, "sku": "KS-LN-M20", "catalog_qty": 20 },
+        { "ref": "KS-DIN-35-1M", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": "KS-DIN-35-1M", "catalog_qty": 4 }
+      ],
+      "intended": { "lane": "untouched", "gates": [], "unresolved": 0, "why": "Ten clean lines, Quellen equivalents, date met." } },
+    { "id": "H04", "required_by": null, "authorization": true, "other_asks": false,
+      "lines": [
+        { "ref": "TE-OL-180", "ref_kind": "part_number", "qty": 10, "uom": "each", "per_pack": null, "sku": "TE-OL-180", "catalog_qty": 10 }
+      ],
+      "intended": { "lane": "held", "gates": ["authorization", "margin"], "unresolved": 0, "why": "Claims a 30% deal with a named rep. Also under the floor at contract." } },
+    { "id": "H05", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "KS-CBL-06C18-S", "ref_kind": "part_number", "qty": 2, "uom": "reel", "per_pack": 1000, "sku": "KS-CBL-06C18-S", "catalog_qty": 2000 },
+        { "ref": "KS-CBL-02C18-S", "ref_kind": "part_number", "qty": 500, "uom": "ft", "per_pack": null, "sku": "KS-CBL-02C18-S", "catalog_qty": 500 }
+      ],
+      "intended": { "lane": "untouched", "gates": [], "unresolved": 0, "why": "Two 1,000 ft reels is 2,000 ft." } },
+    { "id": "H06", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "QX-09-AC120", "ref_kind": "part_number", "qty": 25, "uom": "each", "per_pack": null, "sku": "TE-CT09-120A", "catalog_qty": 25 }
+      ],
+      "intended": { "lane": "held", "gates": ["new_customer"], "unresolved": 0, "why": "Sender has no account." } },
+    { "id": "H07", "required_by": "2026-11-24", "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "AC-PE-R4N-Q", "ref_kind": "part_number", "qty": 120, "uom": "each", "per_pack": null, "sku": "AC-PE-R4N-Q", "catalog_qty": 120 }
+      ],
+      "intended": { "lane": "held", "gates": ["date"], "unresolved": 0, "why": "120 needed tomorrow; all three branches together hold fewer." } },
+    { "id": "H08", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "KS-CBL-04C18-U", "ref_kind": "part_number", "qty": 1000, "uom": "ft", "per_pack": null, "sku": "KS-CBL-04C18-U", "catalog_qty": 1000 },
+        { "ref": "KS-GL-M20-N", "ref_kind": "part_number", "qty": 200, "uom": "each", "per_pack": null, "sku": "KS-GL-M20-N", "catalog_qty": 200 },
+        { "ref": "KS-LN-M20", "ref_kind": "part_number", "qty": 200, "uom": "each", "per_pack": null, "sku": "KS-LN-M20", "catalog_qty": 200 },
+        { "ref": "KS-TB-4-G", "ref_kind": "part_number", "qty": 100, "uom": "each", "per_pack": null, "sku": "KS-TB-4-G", "catalog_qty": 100 }
+      ],
+      "intended": { "lane": "untouched", "gates": [], "unresolved": 0, "why": "Clean mixed order, blended margin over the floor." } },
+    { "id": "H09", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "photo eyes, retroreflective, 4m range, M12 connector", "ref_kind": "description", "qty": 4, "uom": "each", "per_pack": null, "sku": null, "catalog_qty": 4 },
+        { "ref": "reflectors to go with them, 80mm", "ref_kind": "description", "qty": 4, "uom": "each", "per_pack": null, "sku": "AC-PE-REF80", "catalog_qty": 4 }
+      ],
+      "intended": { "lane": "held", "gates": [], "unresolved": 1, "why": "No PNP or NPN given, so the photo eye fits two items." } },
+    { "id": "H10", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "AC-PX18-08PO-QL", "ref_kind": "part_number", "qty": 10, "uom": "each", "per_pack": null, "sku": "AC-PX18-08PO-Q", "catalog_qty": 10 }
+      ],
+      "intended": { "lane": "review", "gates": [], "unresolved": 0, "why": "Discontinued legacy part; replacement offered for review." } },
+    { "id": "H11", "required_by": null, "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "BK-1204-P-Q", "ref_kind": "part_number", "qty": 10, "uom": "each", "per_pack": null, "sku": "AC-PX12-04PO-Q", "catalog_qty": 10 },
+        { "ref": "BK-1808-N-Q", "ref_kind": "part_number", "qty": 10, "uom": "each", "per_pack": null, "sku": "AC-PX18-08NO-Q", "catalog_qty": 10 }
+      ],
+      "intended": { "lane": "held", "gates": ["margin"], "unresolved": 0, "why": "Clean cross-references, but Ridgeline's sensor contract is under the floor." } },
+    { "id": "H12", "required_by": "2026-12-04", "authorization": false, "other_asks": false,
+      "lines": [
+        { "ref": "TE-CT12-24D", "ref_kind": "part_number", "qty": 3, "uom": "each", "per_pack": null, "sku": "TE-CT12-24D", "catalog_qty": 3 },
+        { "ref": "TE-OL-130", "ref_kind": "part_number", "qty": 3, "uom": "each", "per_pack": null, "sku": "TE-OL-130", "catalog_qty": 3 },
+        { "ref": "AC-IO-DI16", "ref_kind": "part_number", "qty": 1, "uom": "each", "per_pack": null, "sku": "AC-IO-DI16", "catalog_qty": 1 },
+        { "ref": "KS-TB-25-G", "ref_kind": "part_number", "qty": 40, "uom": "each", "per_pack": null, "sku": "KS-TB-25-G", "catalog_qty": 40 },
+        { "ref": "KS-TB-END", "ref_kind": "part_number", "qty": 4, "uom": "each", "per_pack": null, "sku": "KS-TB-END", "catalog_qty": 4 }
+      ],
+      "intended": { "lane": "untouched", "gates": [], "unresolved": 0, "why": "Clean order, date met." } }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "events": [
+    { "at": "2026-12-12T13:26:07Z", "what": "Answer key and requests frozen before any model run", "answer_key_sha256": "b1f63a88b62a1cd9bb9b2be09ff51d59a3bcf28dce9ba656d829f4cd42bb1374", "requests_sha256": "ec66e84b0e13b384bd7a954cf585875078994553671321bf8f8be86c90abc46b" }
+  ]
+}

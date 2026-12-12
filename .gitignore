@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env*
+_review_screenshots/
+.playwright-cli/
+BRIEF.md
+*.tsbuildinfo
