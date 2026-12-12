@@ -193,7 +193,11 @@ export default function App() {
           <a href="https://github.com/PohTeyToe" target="_blank" rel="noreferrer">
             github.com/PohTeyToe
           </a>
-          ). Not affiliated with InstaLILY.
+          ). Not affiliated with InstaLILY. Code, data and tests:{' '}
+          <a href="https://github.com/PohTeyToe/instalily-demo" target="_blank" rel="noreferrer">
+            github.com/PohTeyToe/instalily-demo
+          </a>
+          .
         </p>
       </footer>
     </>

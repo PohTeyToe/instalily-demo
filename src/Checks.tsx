@@ -22,8 +22,6 @@ function Row({ name, h }: { name: string; h: SetHeadline }) {
   )
 }
 
-// The deploy step updates this line once a CI run is green.
-const CI_NOTE = 'it has not run yet, because the repo has not been pushed.'
 
 export function Checks({ onOpen }: { onOpen: (id: string) => void }) {
   const frozen = RUN_LOG.events[0]
@@ -118,8 +116,11 @@ export function Checks({ onOpen }: { onOpen: (id: string) => void }) {
         second price-list implementation in <span className="mono">src/engine/score.ts</span> that never calls the engine. Other tests check that
         the page's in-browser decisions equal <span className="mono">data/decisions.json</span>, that the answer key's own lines land where they
         were designed to, and the engine's matching, pricing and date rules. <span className="mono">npm run build</span> runs the tests first,
-        so a failing check stops the build. <span className="mono">.github/workflows/ci.yml</span> runs that build on every push to the public
-        repo; {CI_NOTE}
+        so a failing check stops the build. <span className="mono">.github/workflows/ci.yml</span> runs that build on every push to the{' '}
+        <a href="https://github.com/PohTeyToe/instalily-demo/actions" target="_blank" rel="noreferrer">
+          public repo
+        </a>
+        ; the first run passed on Dec 12, 2026. Vercel runs the same build, tests first, before each deploy.
       </p>
     </div>
   )

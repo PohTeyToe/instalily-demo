@@ -11,7 +11,7 @@ The six gates and the approval panel's shape come from InstaLILY's public Win an
 The distributor, parts, prices, accounts and requests are made up. This is not InstaLILY's product,
 models or data, and InstaLILY did not ask for it.
 
-Built by Abdallah Safi (github.com/PohTeyToe).
+Built by Abdallah Safi (github.com/PohTeyToe). Live at https://instalily-demo.vercel.app.
 
 ## Run it
 
@@ -112,8 +112,8 @@ The page lists these in one place ("Changed after seeing outputs", under How it 
   switch that swaps one line of T20's real reading for a wrong one, labelled on screen as not model
   output, to show Apply being refused. `tests/invariant.test.ts` checks both: zero wrong at the
   shipped rules, and exactly T20 wrong at a 15% floor with the plant.
-- **CI has not run.** `.github/workflows/ci.yml` runs `npm run build` (tests first) on each push,
-  but the repo has not been pushed yet.
+- **CI is light.** `.github/workflows/ci.yml` runs `npm run build` (tests first) on each push; the
+  first run passed on 2026-12-12. It checks saved model output only and never calls a model.
 - **Browser check is not a committed test.** The desktop and 390px click-through was done with
   `playwright-cli`, not as a Playwright spec in the repo.
 - **Not built:** scans and handwriting, ERP writeback, chasing quiet quotes, built-to-spec

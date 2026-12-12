@@ -42,8 +42,7 @@ below was fixed. None was dismissed.
 - **O2, a dead blog link.** Fixed the URL (missing "ai-"). Every external link returns 200, and the
   quoted line is on the fixed page.
 - **O3, CI described as running.** The page and README say it has not run because the repo has not
-  been pushed. The sentence comes from one constant (`CI_NOTE` in `src/Checks.tsx`) for the deploy
-  step to update.
+  been pushed. Updated at deploy: the repo is public and the first Actions run passed on 2026-12-12.
 - **O4, "the other 12 are priced".** Now: 13 lines priced, one old competitor part it will not
   guess between, and a gland line that cannot make the date.
 - **O5, the red state only appears with the planted misread.** I wrote 8 traps (X01 to X08) aimed at
