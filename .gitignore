@@ -5,3 +5,5 @@ _review_screenshots/
 .playwright-cli/
 BRIEF.md
 *.tsbuildinfo
+
+.vercel
