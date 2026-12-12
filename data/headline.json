@@ -1,0 +1,50 @@
+{
+  "rules": {
+    "marginFloorPct": 18,
+    "orderCap": 25000,
+    "newCustomerGate": true,
+    "substitutePolicy": "review"
+  },
+  "tuning": {
+    "requests": 28,
+    "untouched": 9,
+    "review": 7,
+    "held": 12,
+    "wrongUntouched": 0,
+    "laneAsDesigned": 26,
+    "linesRight": 81,
+    "linesTotal": 81,
+    "extractionLinesRight": 81,
+    "smallAlone": 25,
+    "escalated": 3,
+    "escalationChangedLane": 0
+  },
+  "held_out": {
+    "requests": 12,
+    "untouched": 5,
+    "review": 1,
+    "held": 6,
+    "wrongUntouched": 0,
+    "laneAsDesigned": 11,
+    "linesRight": 30,
+    "linesTotal": 33,
+    "extractionLinesRight": 30,
+    "smallAlone": 9,
+    "escalated": 3,
+    "escalationChangedLane": 1
+  },
+  "all": {
+    "requests": 40,
+    "untouched": 14,
+    "review": 8,
+    "held": 18,
+    "wrongUntouched": 0,
+    "laneAsDesigned": 37,
+    "linesRight": 111,
+    "linesTotal": 114,
+    "extractionLinesRight": 111,
+    "smallAlone": 34,
+    "escalated": 6,
+    "escalationChangedLane": 1
+  }
+}

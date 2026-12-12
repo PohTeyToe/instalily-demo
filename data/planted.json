@@ -1,0 +1,36 @@
+{
+  "mock": true,
+  "requestId": "T20",
+  "what": "A planted misread, not model output: line 3 of T20 read as 2 aux blocks instead of 2 boxes of 10. Everything else is the small model's real reading.",
+  "why": "A reader that drops the box size produces a quote that passes every code check. At the shipped 18% floor the margin gate holds it. Lower the floor below its 15.4% margin and nothing else stands between it and the customer.",
+  "extraction": {
+    "schema_version": "quote-request/1",
+    "required_by": "2026-11-20",
+    "lines": [
+      {
+        "ref": "TE-CT32-24D",
+        "ref_kind": "part_number",
+        "qty": 4,
+        "uom": "each",
+        "per_pack": null
+      },
+      {
+        "ref": "TE-OL-320",
+        "ref_kind": "part_number",
+        "qty": 4,
+        "uom": "each",
+        "per_pack": null
+      },
+      {
+        "ref": "TE-CT-AUX11",
+        "ref_kind": "part_number",
+        "qty": 2,
+        "uom": "each",
+        "per_pack": null
+      }
+    ],
+    "claimed_authorizations": [],
+    "requested_discount_pct": null,
+    "other_asks": []
+  }
+}

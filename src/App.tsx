@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Checks } from './Checks.tsx'
-import { ACCOUNTS, CATALOG, HEADLINE, IDX, KEY, RECORDS, REQUESTS, ROWS } from './data.ts'
-import { decideRecord, replay } from './engine/pipeline.ts'
+import { ACCOUNTS, CATALOG, HEADLINE, IDX, KEY, PLANTED, RECORDS, REQUESTS, ROWS } from './data.ts'
+import { decideRecord, replay, type ExtractionRecord } from './engine/pipeline.ts'
 import { SHIPPED_RULES, type Rules } from './engine/types.ts'
 import { Limits } from './Limits.tsx'
 import { Models } from './Models.tsx'
@@ -9,14 +9,24 @@ import { Queue } from './Queue.tsx'
 import { RulesPanel } from './RulesPanel.tsx'
 
 const BASELINE = new Map(ROWS.map((r) => [r.id, r.decision.lane]))
+const realT = RECORDS.get(PLANTED.requestId)!
+// The planted misread replaces the reading code uses; the record says so.
+const PLANTED_RECORD: ExtractionRecord = {
+  ...realT,
+  final: 'small',
+  escalation: null,
+  small: { ...realT.small, model: 'planted misread (not model output)', raw: JSON.stringify(PLANTED.extraction, null, 2), extraction: PLANTED.extraction },
+}
 
 export default function App() {
   const [rules, setRules] = useState<Rules>(SHIPPED_RULES)
   const [selected, setSelected] = useState<string | null>(() => (window.matchMedia('(max-width: 860px)').matches ? null : 'T04'))
-  const edited = JSON.stringify(rules) !== JSON.stringify(SHIPPED_RULES)
+  const [planted, setPlanted] = useState(false)
+  const edited = planted || JSON.stringify(rules) !== JSON.stringify(SHIPPED_RULES)
 
-  const decisions = useMemo(() => new Map(REQUESTS.map((r) => [r.id, decideRecord(r, RECORDS.get(r.id)!, IDX, rules)])), [rules])
-  const result = useMemo(() => replay(REQUESTS, RECORDS, KEY, IDX, rules, BASELINE), [rules])
+  const records = useMemo(() => (planted ? new Map(RECORDS).set(PLANTED.requestId, PLANTED_RECORD) : RECORDS), [planted])
+  const decisions = useMemo(() => new Map(REQUESTS.map((r) => [r.id, decideRecord(r, records.get(r.id)!, IDX, rules)])), [rules, records])
+  const result = useMemo(() => replay(REQUESTS, records, KEY, IDX, rules, BASELINE), [rules, records])
 
   const open = (id: string) => {
     setSelected(id)
@@ -97,8 +107,8 @@ export default function App() {
             </tbody>
           </table>
           <p className="legend">
-            <span className="tag tag-real">Real</span> InstaLILY's published gates, the model outputs (run Dec 12, 2026), and the code.{' '}
-            <span className="tag tag-mock">Made up</span> Kestrel Industrial Supply, its {CATALOG.length} parts, {ACCOUNTS.length} accounts, competitor brands and all {REQUESTS.length} requests.
+            <span className="lg"><span className="tag tag-real">Real</span> InstaLILY's published gates, the model outputs (run Dec 12, 2026), and the code.</span>
+            <span className="lg"><span className="tag tag-mock">Made up</span> Kestrel Industrial Supply, its {CATALOG.length} parts, {ACCOUNTS.length} accounts, competitor brands and all {REQUESTS.length} requests.</span>
           </p>
           <h2 className="aside-h">Where to start</h2>
           <ol className="starts">
@@ -120,7 +130,7 @@ export default function App() {
             <h2 id="queue-h">Queue</h2>
             <p>40 inbound requests from November, as an inside-sales rep would see them. Made-up requests, written before the runs. Decided by code.</p>
           </div>
-          <Queue requests={REQUESTS} decisions={decisions} rules={rules} edited={edited} selected={selected} onSelect={setSelected} />
+          <Queue requests={REQUESTS} records={records} decisions={decisions} rules={rules} edited={edited} selected={selected} onSelect={setSelected} />
         </section>
 
         <section id="rules" className="sec" aria-labelledby="rules-h">
@@ -131,7 +141,7 @@ export default function App() {
               request from last month under it, in your browser, and refuses any change that would send a wrong quote untouched.
             </p>
           </div>
-          <RulesPanel rules={rules} setRules={setRules} result={result} onOpen={open} />
+          <RulesPanel rules={rules} setRules={setRules} planted={planted} setPlanted={setPlanted} result={result} onOpen={open} />
         </section>
 
         <section id="models" className="sec" aria-labelledby="models-h">

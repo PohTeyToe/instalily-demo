@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
-import { KEY, RECORDS, SKU } from './data.ts'
+import { KEY, PLANTED, SKU } from './data.ts'
+import type { ExtractionRecord } from './engine/pipeline.ts'
 import { wrongSentUntouched } from './engine/score.ts'
 import { GATE_LABEL, type Decision, type LineDecision, type QuoteRequest } from './engine/types.ts'
 import { CHANNEL_LABEL, ChannelIcon, LaneChip, fmtDate, fmtMoney, fmtSecs } from './ui.tsx'
@@ -48,9 +49,8 @@ function highlight(body: string, lines: LineDecision[], active: number | null, s
   return out
 }
 
-export function Detail({ req, d, floor, onBack }: { req: QuoteRequest; d: Decision; floor: number; onBack?: () => void }) {
+export function Detail({ req, rec, d, floor, onBack }: { req: QuoteRequest; rec: ExtractionRecord; d: Decision; floor: number; onBack?: () => void }) {
   const [active, setActive] = useState<number | null>(null)
-  const rec = RECORDS.get(req.id)!
   const key = KEY.get(req.id)!
   const wrong = wrongSentUntouched(d, key)
   const unitOf = (sku: string | null) => (sku ? SKU.get(sku)?.unit ?? 'each' : 'each')
@@ -179,8 +179,9 @@ export function Detail({ req, d, floor, onBack }: { req: QuoteRequest; d: Decisi
             <div className="panel-row">
               <span className="panel-k">Found</span>
               <span>
-                {d.lines.filter((l) => l.extended !== null).length} of {d.lines.length} line(s) priced, {fmtMoney(d.total)}
-                {d.marginPct !== null && <>, margin {d.marginPct.toFixed(1)}%</>}, ready {fmtDate(d.readyBy)}, required by {fmtDate(d.requiredBy)}.
+                {d.lines.filter((l) => l.extended !== null).length} of {d.lines.length} {d.lines.length === 1 ? 'line' : 'lines'} priced, {fmtMoney(d.total)}
+                {d.marginPct !== null && <>, margin {d.marginPct.toFixed(1)}%</>}{d.readyBy && <>, ready {fmtDate(d.readyBy)}</>}.{' '}
+                {d.requiredBy ? <>Customer needs it by {fmtDate(d.requiredBy)}.</> : <>No date asked for.</>}
               </span>
             </div>
             <div className="panel-row">
@@ -221,11 +222,15 @@ export function Detail({ req, d, floor, onBack }: { req: QuoteRequest; d: Decisi
 
           <div className="reader">
             <h4>Who read it</h4>
-            <p>
-              <span className="mono">{rec.small.model}</span> read it first: {fmtSecs(rec.small.ms)}, {rec.small.tokensIn} tokens in,{' '}
-              {rec.small.tokensOut} out{rec.small.valid ? '.' : `, output failed the schema (${rec.small.errors.join('; ')}).`}
-            </p>
-            {rec.escalation ? (
+            {rec.small.model.startsWith('planted') ? (
+              <p className="planted-note">{PLANTED.what} {PLANTED.why}</p>
+            ) : (
+              <p>
+                <span className="mono">{rec.small.model}</span> read it first: {fmtSecs(rec.small.ms)}, {rec.small.tokensIn} tokens in,{' '}
+                {rec.small.tokensOut} out{rec.small.valid ? '.' : `, output failed the schema (${rec.small.errors.join('; ')}).`}
+              </p>
+            )}
+            {rec.small.model.startsWith('planted') ? null : rec.escalation ? (
               <p>
                 Code escalated to <span className="mono">{rec.escalation.call.model}</span> because{' '}
                 {rec.escalation.reason.replace(/^unresolved: /, 'a line was unresolved: ').replace(/^schema: /, 'the output failed the schema: ')}.{' '}

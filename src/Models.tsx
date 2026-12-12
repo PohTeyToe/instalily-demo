@@ -26,7 +26,9 @@ export function Models({ onOpen }: { onOpen: (id: string) => void }) {
       </p>
       <p className="note">
         This mirrors the split InstaLILY describes for its Small Data Center (a large model for hard reasoning, a small one for routine work)
-        at the smallest scale. These are not InstaLILY's models. Real model output, run on Dec 12, 2026.
+        at the smallest scale. These are not InstaLILY's models. Real model output, run on Dec 12, 2026. The mini PC was shared with
+        other jobs: times for T01 to T21 are wall-clock and include waiting in line; the rest are the model's own time as Ollama reports it.
+        Tokens in for the larger model include about 7,000 tokens the Claude Code CLI adds on its own.
       </p>
       <div className="scroll-x">
         <table className="mtable">
@@ -64,9 +66,9 @@ export function Models({ onOpen }: { onOpen: (id: string) => void }) {
                     {r.escalation ? r.escalation.reason.replace(/^unresolved: /, '').replace(/^schema: /, 'schema: ') : <span className="muted">not escalated</span>}
                   </div></td>
                   <td data-label="Larger model" className="num mono"><div className="cell">
-                    {r.escalation ? fmtSecs(r.escalation.call.ms) : ''}
+                    {r.escalation ? fmtSecs(r.escalation.call.ms) : <span className="muted">not called</span>}
                   </div></td>
-                  <td data-label="Small alone"><div className="cell">{row.smallOnly ? <LaneChip lane={row.smallOnly.lane} /> : <span className="muted">same</span>}</div></td>
+                  <td data-label="Small alone"><div className="cell">{row.smallOnly ? <LaneChip lane={row.smallOnly.lane} /> : <span className="muted">same as final</span>}</div></td>
                   <td data-label="Final"><div className="cell">
                     <LaneChip lane={row.decision.lane} />
                     {changed && <span className="changed">changed</span>}

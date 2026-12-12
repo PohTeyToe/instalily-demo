@@ -1,6 +1,7 @@
 // The check that blocks a release: under the shipped rules, decided from the
 // saved model output, no request goes out untouched with a wrong line,
 // quantity or date. Also: the page and data/decisions.json agree.
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { buildAll, decideRecord } from '../src/engine/pipeline.ts'
 import { goldExtraction, wrongSentUntouched } from '../src/engine/score.ts'
@@ -32,8 +33,12 @@ describe('data/decisions.json is current', () => {
   })
 })
 
-describe('the answer key is consistent with the engine', () => {
-  for (const req of requests) {
+// Tuning requests only. The held-out set is scored, never tuned against: on
+// its own key lines the frozen engine misses two plural descriptions
+// ("bus couplers", "reflectors"), listed in data/findings.json and left as
+// measured. They stay held, so no wrong quote can go out from them.
+describe('the answer key is consistent with the engine (tuning set)', () => {
+  for (const req of requests.filter((r) => r.set === 'tuning')) {
     it(`${req.id} lands where it was designed to from the key's own lines`, () => {
       const k = keyById.get(req.id)!
       const d = decide(req, goldExtraction(k), idx, SHIPPED_RULES)
@@ -44,4 +49,29 @@ describe('the answer key is consistent with the engine', () => {
       })
     })
   }
+})
+
+describe('the held-out misses are the known ones', () => {
+  it('only H02 and H09 differ from the key, and both stay held', () => {
+    const off = requests
+      .filter((r) => r.set === 'held_out')
+      .map((r) => ({ r, k: keyById.get(r.id)!, d: decide(r, goldExtraction(keyById.get(r.id)!), idx, SHIPPED_RULES) }))
+      .filter(({ k, d }) => d.lane !== k.intended.lane || d.unresolved.length !== k.intended.unresolved || [...d.gates].sort().join() !== [...k.intended.gates].sort().join())
+    expect(off.map((o) => o.r.id)).toEqual(['H02', 'H09'])
+    for (const o of off) expect(o.d.lane).toBe('held')
+  })
+})
+
+describe('the check catches a misread that passes every code guard', () => {
+  it('blocks a 15% floor once T20 is read as 2 aux blocks instead of 2 boxes of 10', async () => {
+    const { replay } = await import('../src/engine/pipeline.ts')
+    const planted = JSON.parse(readFileSync(new URL('../data/planted.json', import.meta.url), 'utf8'))
+    const base = recById.get('T20')!
+    const recs = new Map(recById).set('T20', { ...base, final: 'small', escalation: null, small: { ...base.small, extraction: planted.extraction } })
+    const baseline = new Map(decisions.map((r) => [r.id, r.decision.lane]))
+    const keyMap = new Map(key.map((k) => [k.id, k]))
+    expect(replay(requests, recs, keyMap, idx, SHIPPED_RULES, baseline).wrongUntouched).toBe(0)
+    const at15 = replay(requests, recs, keyMap, idx, { ...SHIPPED_RULES, marginFloorPct: 15 }, baseline)
+    expect(at15.changes.filter((c) => c.wrong).map((c) => c.id)).toEqual(['T20'])
+  })
 })

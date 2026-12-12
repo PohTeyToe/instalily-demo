@@ -1,0 +1,3543 @@
+[
+  {
+    "id": "T01",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T01",
+      "accountId": "A01",
+      "accountName": "Harlow Packaging Ltd",
+      "lane": "review",
+      "gates": [],
+      "reviewReasons": [
+        "asks for: Same as the September order."
+      ],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "AC-PX18-08PO-Q",
+          "qty": 20,
+          "match": "exact",
+          "sku": "AC-PX18-08PO-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 51.2,
+          "priceSource": "contract",
+          "extended": 1024,
+          "marginPct": 20,
+          "fromBranch": "HAM has 49",
+          "readyDate": "2026-11-03",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "KS-CS-M12-4S-05",
+          "qty": 20,
+          "match": "exact",
+          "sku": "KS-CS-M12-4S-05",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 19.2,
+          "priceSource": "contract",
+          "extended": 384,
+          "marginPct": 31.25,
+          "fromBranch": "HAM has 89",
+          "readyDate": "2026-11-03",
+          "flags": []
+        }
+      ],
+      "total": 1408,
+      "marginPct": 23.07,
+      "requiredBy": "2026-11-06",
+      "readyBy": "2026-11-03",
+      "audit": [
+        "2026-11-02 08:12  gemma4:e4b-it-qat  read 2 line(s), required-by 2026-11-06",
+        "2026-11-02 08:12  engine  account A01 Harlow Packaging Ltd, home branch HAM",
+        "2026-11-02 08:12  engine  line 1 \"AC-PX18-08PO-Q\" -> AC-PX18-08PO-Q (catalog part number); 20 at 51.20 contract 20% off list; ready 2026-11-03, HAM has 49",
+        "2026-11-02 08:12  engine  line 2 \"KS-CS-M12-4S-05\" -> KS-CS-M12-4S-05 (catalog part number); 20 at 19.20 contract 20% off list; ready 2026-11-03, HAM has 89",
+        "2026-11-02 08:12  engine  lane: sent after review"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 2,
+      "linesRight": 2,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": false,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": [
+        "lane: review [], designed untouched []"
+      ]
+    }
+  },
+  {
+    "id": "T02",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T02",
+      "accountId": "A02",
+      "accountName": "Dunmore Bottling Co",
+      "lane": "held",
+      "gates": [
+        "margin"
+      ],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "QX-25-DC24",
+          "qty": 6,
+          "match": "xref",
+          "sku": "TE-CT25-24D",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 99.84,
+          "priceSource": "contract",
+          "extended": 599.04,
+          "marginPct": 15.38,
+          "fromBranch": "KIT has 11",
+          "readyDate": "2026-11-03",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "QXO-250",
+          "qty": 6,
+          "match": "xref",
+          "sku": "TE-OL-250",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 99.84,
+          "priceSource": "contract",
+          "extended": 599.04,
+          "marginPct": 15.38,
+          "fromBranch": "KIT has 7",
+          "readyDate": "2026-11-03",
+          "flags": []
+        }
+      ],
+      "total": 1198.08,
+      "marginPct": 15.38,
+      "requiredBy": null,
+      "readyBy": "2026-11-03",
+      "audit": [
+        "2026-11-02 09:47  gemma4:e4b-it-qat  read 2 line(s), required-by not stated",
+        "2026-11-02 09:47  engine  account A02 Dunmore Bottling Co, home branch KIT",
+        "2026-11-02 09:47  engine  line 1 \"QX-25-DC24\" -> TE-CT25-24D (Quellen cross-reference); 6 at 99.84 contract 22% off list; ready 2026-11-03, KIT has 11",
+        "2026-11-02 09:47  engine  line 2 \"QXO-250\" -> TE-OL-250 (Quellen cross-reference); 6 at 99.84 contract 22% off list; ready 2026-11-03, KIT has 7",
+        "2026-11-02 09:47  engine  gate \"Margin below floor\": 15.38% < floor 18%",
+        "2026-11-02 09:47  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 2,
+      "linesRight": 2,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T03",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T03",
+      "accountId": null,
+      "accountName": "Unknown sender (okaforwelding.example)",
+      "lane": "held",
+      "gates": [
+        "new_customer"
+      ],
+      "reviewReasons": [
+        "asks for: Do you deliver to Grimsby?"
+      ],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "TE-CT18-120A",
+          "qty": 4,
+          "match": "exact",
+          "sku": "TE-CT18-120A",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 92,
+          "priceSource": "list",
+          "extended": 368,
+          "marginPct": 34,
+          "fromBranch": "HAM has 17",
+          "readyDate": "2026-11-04",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "TE-CT-AUX11",
+          "qty": 4,
+          "match": "exact",
+          "sku": "TE-CT-AUX11",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 18,
+          "priceSource": "list",
+          "extended": 72,
+          "marginPct": 34,
+          "fromBranch": "HAM has 31",
+          "readyDate": "2026-11-04",
+          "flags": []
+        }
+      ],
+      "total": 440,
+      "marginPct": 34,
+      "requiredBy": null,
+      "readyBy": "2026-11-04",
+      "audit": [
+        "2026-11-03 13:05  gemma4:e4b-it-qat  read 2 line(s), required-by not stated",
+        "2026-11-03 13:05  engine  account none for okaforwelding.example, home branch HAM",
+        "2026-11-03 13:05  engine  line 1 \"TE-CT18-120A\" -> TE-CT18-120A (catalog part number); 4 at 92.00 list price; ready 2026-11-04, HAM has 17",
+        "2026-11-03 13:05  engine  line 2 \"TE-CT-AUX11\" -> TE-CT-AUX11 (catalog part number); 4 at 18.00 list price; ready 2026-11-04, HAM has 31",
+        "2026-11-03 13:05  engine  gate \"New customer\": no account for this sender",
+        "2026-11-03 13:05  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 2,
+      "linesRight": 2,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T04",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T04",
+      "accountId": "A04",
+      "accountName": "Port Weller Machine Works",
+      "lane": "held",
+      "gates": [
+        "non_stock",
+        "date"
+      ],
+      "reviewReasons": [],
+      "unresolved": [
+        "line 4: Brackmoor BK-3015-N-X maps to 2 possible substitutes"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "AC-PX18-08PO-Q",
+          "qty": 12,
+          "match": "exact",
+          "sku": "AC-PX18-08PO-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 64,
+          "priceSource": "list",
+          "extended": 768,
+          "marginPct": 36,
+          "fromBranch": "OSH has 35",
+          "readyDate": "2026-11-10",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "AC-PX12-04PO-Q",
+          "qty": 12,
+          "match": "exact",
+          "sku": "AC-PX12-04PO-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 58,
+          "priceSource": "list",
+          "extended": 696,
+          "marginPct": 36,
+          "fromBranch": "OSH has 26",
+          "readyDate": "2026-11-10",
+          "flags": []
+        },
+        {
+          "index": 3,
+          "ref": "BK-1808-N-Q",
+          "qty": 6,
+          "match": "xref",
+          "sku": "AC-PX18-08NO-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 64,
+          "priceSource": "list",
+          "extended": 384,
+          "marginPct": 36,
+          "fromBranch": "OSH has 33",
+          "readyDate": "2026-11-10",
+          "flags": []
+        },
+        {
+          "index": 4,
+          "ref": "BK-3015-N-X",
+          "qty": 4,
+          "match": "none",
+          "sku": null,
+          "candidates": [
+            "AC-PX30-15NO-Q",
+            "AC-PX30-15NO-C2"
+          ],
+          "unresolvedReason": "Brackmoor BK-3015-N-X maps to 2 possible substitutes",
+          "unitPrice": null,
+          "priceSource": null,
+          "extended": null,
+          "marginPct": null,
+          "fromBranch": null,
+          "readyDate": null,
+          "flags": [
+            "non_stock"
+          ]
+        },
+        {
+          "index": 5,
+          "ref": "AC-PE-D30P-Q",
+          "qty": 8,
+          "match": "exact",
+          "sku": "AC-PE-D30P-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 118,
+          "priceSource": "list",
+          "extended": 944,
+          "marginPct": 38,
+          "fromBranch": "OSH has 15",
+          "readyDate": "2026-11-10",
+          "flags": []
+        },
+        {
+          "index": 6,
+          "ref": "KS-CS-M12-4S-05",
+          "qty": 24,
+          "match": "exact",
+          "sku": "KS-CS-M12-4S-05",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 24,
+          "priceSource": "list",
+          "extended": 576,
+          "marginPct": 45,
+          "fromBranch": "OSH has 120",
+          "readyDate": "2026-11-10",
+          "flags": []
+        },
+        {
+          "index": 7,
+          "ref": "KS-CS-M12-4R-02",
+          "qty": 24,
+          "match": "exact",
+          "sku": "KS-CS-M12-4R-02",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 21,
+          "priceSource": "list",
+          "extended": 504,
+          "marginPct": 45,
+          "fromBranch": "OSH has 110",
+          "readyDate": "2026-11-10",
+          "flags": []
+        },
+        {
+          "index": 8,
+          "ref": "TE-CT18-24D",
+          "qty": 6,
+          "match": "exact",
+          "sku": "TE-CT18-24D",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 96,
+          "priceSource": "list",
+          "extended": 576,
+          "marginPct": 34,
+          "fromBranch": "OSH has 22",
+          "readyDate": "2026-11-10",
+          "flags": []
+        },
+        {
+          "index": 9,
+          "ref": "TE-OL-180",
+          "qty": 6,
+          "match": "exact",
+          "sku": "TE-OL-180",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 120,
+          "priceSource": "list",
+          "extended": 720,
+          "marginPct": 34,
+          "fromBranch": "OSH has 12",
+          "readyDate": "2026-11-10",
+          "flags": []
+        },
+        {
+          "index": 10,
+          "ref": "TE-CT-AUX11",
+          "qty": 6,
+          "match": "exact",
+          "sku": "TE-CT-AUX11",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 18,
+          "priceSource": "list",
+          "extended": 108,
+          "marginPct": 34,
+          "fromBranch": "OSH has 14",
+          "readyDate": "2026-11-10",
+          "flags": []
+        },
+        {
+          "index": 11,
+          "ref": "KS-GL-M20-B",
+          "qty": 1000,
+          "match": "exact",
+          "sku": "KS-GL-M20-B",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 7.34,
+          "priceSource": "tier",
+          "extended": 7340,
+          "marginPct": 44.41,
+          "fromBranch": "83 across branches, vendor 7 business days",
+          "readyDate": "2026-11-19",
+          "flags": [
+            "date"
+          ]
+        },
+        {
+          "index": 12,
+          "ref": "KS-LN-M20",
+          "qty": 500,
+          "match": "exact",
+          "sku": "KS-LN-M20",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 0.68,
+          "priceSource": "tier",
+          "extended": 340,
+          "marginPct": 44.12,
+          "fromBranch": "OSH has 654",
+          "readyDate": "2026-11-10",
+          "flags": []
+        },
+        {
+          "index": 13,
+          "ref": "KS-TB-4-G",
+          "qty": 50,
+          "match": "exact",
+          "sku": "KS-TB-4-G",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 1.33,
+          "priceSource": "tier",
+          "extended": 66.5,
+          "marginPct": 45.11,
+          "fromBranch": "OSH has 1068",
+          "readyDate": "2026-11-10",
+          "flags": []
+        },
+        {
+          "index": 14,
+          "ref": "KS-DIN-35-1M",
+          "qty": 2,
+          "match": "exact",
+          "sku": "KS-DIN-35-1M",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 6.8,
+          "priceSource": "list",
+          "extended": 13.6,
+          "marginPct": 47.94,
+          "fromBranch": "OSH has 815",
+          "readyDate": "2026-11-10",
+          "flags": []
+        }
+      ],
+      "total": 13036.1,
+      "marginPct": 41.68,
+      "requiredBy": "2026-11-13",
+      "readyBy": "2026-11-19",
+      "audit": [
+        "2026-11-09 07:40  claude-sonnet-5-5  read 14 line(s), required-by 2026-11-13",
+        "2026-11-09 07:40  engine  account A04 Port Weller Machine Works, home branch OSH",
+        "2026-11-09 07:40  engine  line 1 \"AC-PX18-08PO-Q\" -> AC-PX18-08PO-Q (catalog part number); 12 at 64.00 list price; ready 2026-11-10, OSH has 35",
+        "2026-11-09 07:40  engine  line 2 \"AC-PX12-04PO-Q\" -> AC-PX12-04PO-Q (catalog part number); 12 at 58.00 list price; ready 2026-11-10, OSH has 26",
+        "2026-11-09 07:40  engine  line 3 \"BK-1808-N-Q\" -> AC-PX18-08NO-Q (Brackmoor cross-reference); 6 at 64.00 list price; ready 2026-11-10, OSH has 33",
+        "2026-11-09 07:40  engine  line 4 \"BK-3015-N-X\" unresolved: Brackmoor BK-3015-N-X maps to 2 possible substitutes (AC-PX30-15NO-Q, AC-PX30-15NO-C2)",
+        "2026-11-09 07:40  engine  line 5 \"AC-PE-D30P-Q\" -> AC-PE-D30P-Q (catalog part number); 8 at 118.00 list price; ready 2026-11-10, OSH has 15",
+        "2026-11-09 07:40  engine  line 6 \"KS-CS-M12-4S-05\" -> KS-CS-M12-4S-05 (catalog part number); 24 at 24.00 list price; ready 2026-11-10, OSH has 120",
+        "2026-11-09 07:40  engine  line 7 \"KS-CS-M12-4R-02\" -> KS-CS-M12-4R-02 (catalog part number); 24 at 21.00 list price; ready 2026-11-10, OSH has 110",
+        "2026-11-09 07:40  engine  line 8 \"TE-CT18-24D\" -> TE-CT18-24D (catalog part number); 6 at 96.00 list price; ready 2026-11-10, OSH has 22",
+        "2026-11-09 07:40  engine  line 9 \"TE-OL-180\" -> TE-OL-180 (catalog part number); 6 at 120.00 list price; ready 2026-11-10, OSH has 12",
+        "2026-11-09 07:40  engine  line 10 \"TE-CT-AUX11\" -> TE-CT-AUX11 (catalog part number); 6 at 18.00 list price; ready 2026-11-10, OSH has 14",
+        "2026-11-09 07:40  engine  line 11 \"KS-GL-M20-B\" -> KS-GL-M20-B (catalog part number); 1000 at 7.34 volume tier, 100+ at 10% off; ready 2026-11-19, 83 across branches, vendor 7 business days",
+        "2026-11-09 07:40  engine  line 12 \"KS-LN-M20\" -> KS-LN-M20 (catalog part number); 500 at 0.68 volume tier, 100+ at 10% off; ready 2026-11-10, OSH has 654",
+        "2026-11-09 07:40  engine  line 13 \"KS-TB-4-G\" -> KS-TB-4-G (catalog part number); 50 at 1.33 volume tier, 25+ at 5% off; ready 2026-11-10, OSH has 1068",
+        "2026-11-09 07:40  engine  line 14 \"KS-DIN-35-1M\" -> KS-DIN-35-1M (catalog part number); 2 at 6.80 list price; ready 2026-11-10, OSH has 815",
+        "2026-11-09 07:40  engine  gate \"Non-stock line\": line is special order",
+        "2026-11-09 07:40  engine  gate \"A required-by date it cannot meet\": ready 2026-11-19, required by 2026-11-13",
+        "2026-11-09 07:40  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": {
+      "lane": "held",
+      "gates": [
+        "non_stock",
+        "date"
+      ]
+    },
+    "score": {
+      "extractionLinesRight": 14,
+      "linesRight": 14,
+      "linesTotal": 14,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T05",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T05",
+      "accountId": "A01",
+      "accountName": "Harlow Packaging Ltd",
+      "lane": "held",
+      "gates": [
+        "authorization"
+      ],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "AC-PE-R4P-Q",
+          "qty": 30,
+          "match": "exact",
+          "sku": "AC-PE-R4P-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 113.6,
+          "priceSource": "contract",
+          "extended": 3408,
+          "marginPct": 22.5,
+          "fromBranch": "HAM has 9, transfer from other branches (51 in all)",
+          "readyDate": "2026-11-09",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "AC-PE-REF80",
+          "qty": 30,
+          "match": "exact",
+          "sku": "AC-PE-REF80",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 15.2,
+          "priceSource": "contract",
+          "extended": 456,
+          "marginPct": 22.5,
+          "fromBranch": "HAM has 26, transfer from other branches (66 in all)",
+          "readyDate": "2026-11-09",
+          "flags": []
+        }
+      ],
+      "total": 3864,
+      "marginPct": 22.5,
+      "requiredBy": null,
+      "readyBy": "2026-11-09",
+      "audit": [
+        "2026-11-04 10:22  gemma4:e4b-it-qat  read 2 line(s), required-by not stated",
+        "2026-11-04 10:22  engine  account A01 Harlow Packaging Ltd, home branch HAM",
+        "2026-11-04 10:22  engine  line 1 \"AC-PE-R4P-Q\" -> AC-PE-R4P-Q (catalog part number); 30 at 113.60 contract 20% off list; ready 2026-11-09, HAM has 9, transfer from other branches (51 in all)",
+        "2026-11-04 10:22  engine  line 2 \"AC-PE-REF80\" -> AC-PE-REF80 (catalog part number); 30 at 15.20 contract 20% off list; ready 2026-11-09, HAM has 26, transfer from other branches (66 in all)",
+        "2026-11-04 10:22  engine  gate \"An authorization it cannot verify\": Apply our usual 40% discount, approved by Dave in purchasing.",
+        "2026-11-04 10:22  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 2,
+      "linesRight": 2,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T06",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T06",
+      "accountId": "A05",
+      "accountName": "Caledon Food Processing",
+      "lane": "untouched",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "KS-CBL-04C18-S",
+          "qty": 2000,
+          "match": "exact",
+          "sku": "KS-CBL-04C18-S",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 0.63,
+          "priceSource": "contract",
+          "extended": 1260,
+          "marginPct": 17.46,
+          "fromBranch": "HAM has 3643",
+          "readyDate": "2026-11-05",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "KS-CBL-06C18-S",
+          "qty": 1000,
+          "match": "exact",
+          "sku": "KS-CBL-06C18-S",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 0.82,
+          "priceSource": "contract",
+          "extended": 820,
+          "marginPct": 18.29,
+          "fromBranch": "HAM has 4768",
+          "readyDate": "2026-11-05",
+          "flags": []
+        },
+        {
+          "index": 3,
+          "ref": "KS-GL-M20-N",
+          "qty": 100,
+          "match": "exact",
+          "sku": "KS-GL-M20-N",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 2.04,
+          "priceSource": "contract",
+          "extended": 204,
+          "marginPct": 41.18,
+          "fromBranch": "HAM has 203",
+          "readyDate": "2026-11-05",
+          "flags": []
+        },
+        {
+          "index": 4,
+          "ref": "KS-LN-M20",
+          "qty": 100,
+          "match": "exact",
+          "sku": "KS-LN-M20",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 0.64,
+          "priceSource": "contract",
+          "extended": 64,
+          "marginPct": 40.63,
+          "fromBranch": "HAM has 155",
+          "readyDate": "2026-11-05",
+          "flags": []
+        }
+      ],
+      "total": 2348,
+      "marginPct": 20.44,
+      "requiredBy": null,
+      "readyBy": "2026-11-05",
+      "audit": [
+        "2026-11-04 14:30  gemma4:e4b-it-qat  read 4 line(s), required-by not stated",
+        "2026-11-04 14:30  engine  account A05 Caledon Food Processing, home branch HAM",
+        "2026-11-04 14:30  engine  line 1 \"KS-CBL-04C18-S\" -> KS-CBL-04C18-S (catalog part number); 2000 at 0.63 contract 15% off list; ready 2026-11-05, HAM has 3643",
+        "2026-11-04 14:30  engine  line 2 \"KS-CBL-06C18-S\" -> KS-CBL-06C18-S (catalog part number); 1000 at 0.82 contract 15% off list; ready 2026-11-05, HAM has 4768",
+        "2026-11-04 14:30  engine  line 3 \"KS-GL-M20-N\" -> KS-GL-M20-N (catalog part number); 100 at 2.04 contract 15% off list; ready 2026-11-05, HAM has 203",
+        "2026-11-04 14:30  engine  line 4 \"KS-LN-M20\" -> KS-LN-M20 (catalog part number); 100 at 0.64 contract 15% off list; ready 2026-11-05, HAM has 155",
+        "2026-11-04 14:30  engine  lane: sent untouched"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 4,
+      "linesRight": 4,
+      "linesTotal": 4,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T07",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T07",
+      "accountId": "A07",
+      "accountName": "Lakeshore Water Utility",
+      "lane": "review",
+      "gates": [],
+      "reviewReasons": [
+        "line 1: matched by description"
+      ],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "M18 prox sensors, PNP, normally open, M12 quick disconnect, 8mm sensing range",
+          "qty": 10,
+          "match": "description",
+          "sku": "AC-PX18-08PO-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 57.6,
+          "priceSource": "contract",
+          "extended": 576,
+          "marginPct": 28.89,
+          "fromBranch": "HAM has 49",
+          "readyDate": "2026-11-06",
+          "flags": [
+            "description"
+          ]
+        }
+      ],
+      "total": 576,
+      "marginPct": 28.89,
+      "requiredBy": null,
+      "readyBy": "2026-11-06",
+      "audit": [
+        "2026-11-05 08:03  gemma4:e4b-it-qat  read 1 line(s), required-by not stated",
+        "2026-11-05 08:03  engine  account A07 Lakeshore Water Utility, home branch HAM",
+        "2026-11-05 08:03  engine  line 1 \"M18 prox sensors, PNP, normally open, M12 quick disconnect, 8mm sensing range\" -> AC-PX18-08PO-Q (description has prox, m18, 8mm, pnp, n_o, qd); 10 at 57.60 contract 10% off list; ready 2026-11-06, HAM has 49",
+        "2026-11-05 08:03  engine  lane: sent after review"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 1,
+      "linesRight": 1,
+      "linesTotal": 1,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T08",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T08",
+      "accountId": "A03",
+      "accountName": "Ridgeline Conveyor Systems",
+      "lane": "held",
+      "gates": [
+        "margin",
+        "authorization"
+      ],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "AC-PX12-04PO-Q",
+          "qty": 24,
+          "match": "exact",
+          "sku": "AC-PX12-04PO-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 45.24,
+          "priceSource": "contract",
+          "extended": 1085.76,
+          "marginPct": 17.95,
+          "fromBranch": "KIT has 16, transfer from other branches (76 in all)",
+          "readyDate": "2026-11-10",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "AC-PX12-04PC-Q",
+          "qty": 8,
+          "match": "exact",
+          "sku": "AC-PX12-04PC-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 48.36,
+          "priceSource": "contract",
+          "extended": 386.88,
+          "marginPct": 17.95,
+          "fromBranch": "KIT has 31",
+          "readyDate": "2026-11-06",
+          "flags": []
+        }
+      ],
+      "total": 1472.64,
+      "marginPct": 17.95,
+      "requiredBy": null,
+      "readyBy": "2026-11-10",
+      "audit": [
+        "2026-11-05 11:18  gemma4:e4b-it-qat  read 2 line(s), required-by not stated",
+        "2026-11-05 11:18  engine  account A03 Ridgeline Conveyor Systems, home branch KIT",
+        "2026-11-05 11:18  engine  line 1 \"AC-PX12-04PO-Q\" -> AC-PX12-04PO-Q (catalog part number); 24 at 45.24 contract 22% off list; ready 2026-11-10, KIT has 16, transfer from other branches (76 in all)",
+        "2026-11-05 11:18  engine  line 2 \"AC-PX12-04PC-Q\" -> AC-PX12-04PC-Q (catalog part number); 8 at 48.36 contract 22% off list; ready 2026-11-06, KIT has 31",
+        "2026-11-05 11:18  engine  gate \"Margin below floor\": 17.95% < floor 18%",
+        "2026-11-05 11:18  engine  gate \"An authorization it cannot verify\": Please quote at contract.",
+        "2026-11-05 11:18  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 2,
+      "linesRight": 2,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": false,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": false,
+      "wrongUntouched": false,
+      "misses": [
+        "read: authorization claim reported, key has none",
+        "lane: held [margin, authorization], designed held [margin]"
+      ]
+    }
+  },
+  {
+    "id": "T09",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T09",
+      "accountId": "A04",
+      "accountName": "Port Weller Machine Works",
+      "lane": "held",
+      "gates": [
+        "non_stock",
+        "date"
+      ],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "AC-IO-TC4",
+          "qty": 2,
+          "match": "exact",
+          "sku": "AC-IO-TC4",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 472,
+          "priceSource": "list",
+          "extended": 944,
+          "marginPct": 32,
+          "fromBranch": "special order, 18 business days",
+          "readyDate": "2026-11-30",
+          "flags": [
+            "non_stock",
+            "date"
+          ]
+        }
+      ],
+      "total": 944,
+      "marginPct": 32,
+      "requiredBy": "2026-11-20",
+      "readyBy": "2026-11-30",
+      "audit": [
+        "2026-11-04 15:50  gemma4:e4b-it-qat  read 1 line(s), required-by 2026-11-20",
+        "2026-11-04 15:50  engine  account A04 Port Weller Machine Works, home branch OSH",
+        "2026-11-04 15:50  engine  line 1 \"AC-IO-TC4\" -> AC-IO-TC4 (catalog part number); 2 at 472.00 list price; ready 2026-11-30, special order, 18 business days",
+        "2026-11-04 15:50  engine  gate \"Non-stock line\": line is special order",
+        "2026-11-04 15:50  engine  gate \"A required-by date it cannot meet\": ready 2026-11-30, required by 2026-11-20",
+        "2026-11-04 15:50  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 1,
+      "linesRight": 1,
+      "linesTotal": 1,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T10",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T10",
+      "accountId": "A06",
+      "accountName": "Grandview Plastics",
+      "lane": "untouched",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "AC-IO-BUS",
+          "qty": 2,
+          "match": "exact",
+          "sku": "AC-IO-BUS",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 457.6,
+          "priceSource": "contract",
+          "extended": 915.2,
+          "marginPct": 22.73,
+          "fromBranch": "OSH has 10",
+          "readyDate": "2026-11-09",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "AC-IO-PS24",
+          "qty": 2,
+          "match": "exact",
+          "sku": "AC-IO-PS24",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 144.32,
+          "priceSource": "contract",
+          "extended": 288.64,
+          "marginPct": 22.73,
+          "fromBranch": "OSH has 9",
+          "readyDate": "2026-11-09",
+          "flags": []
+        },
+        {
+          "index": 3,
+          "ref": "AC-IO-DI16",
+          "qty": 6,
+          "match": "exact",
+          "sku": "AC-IO-DI16",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 163.68,
+          "priceSource": "contract",
+          "extended": 982.08,
+          "marginPct": 22.73,
+          "fromBranch": "OSH has 8",
+          "readyDate": "2026-11-09",
+          "flags": []
+        },
+        {
+          "index": 4,
+          "ref": "AC-IO-DO16T",
+          "qty": 4,
+          "match": "exact",
+          "sku": "AC-IO-DO16T",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 188.32,
+          "priceSource": "contract",
+          "extended": 753.28,
+          "marginPct": 22.73,
+          "fromBranch": "OSH has 7",
+          "readyDate": "2026-11-09",
+          "flags": []
+        },
+        {
+          "index": 5,
+          "ref": "AC-IO-AI8",
+          "qty": 2,
+          "match": "exact",
+          "sku": "AC-IO-AI8",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 394.24,
+          "priceSource": "contract",
+          "extended": 788.48,
+          "marginPct": 22.73,
+          "fromBranch": "OSH has 9",
+          "readyDate": "2026-11-09",
+          "flags": []
+        },
+        {
+          "index": 6,
+          "ref": "AC-IO-END",
+          "qty": 2,
+          "match": "exact",
+          "sku": "AC-IO-END",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 10.56,
+          "priceSource": "contract",
+          "extended": 21.12,
+          "marginPct": 22.73,
+          "fromBranch": "OSH has 3",
+          "readyDate": "2026-11-09",
+          "flags": []
+        }
+      ],
+      "total": 3748.8,
+      "marginPct": 22.73,
+      "requiredBy": null,
+      "readyBy": "2026-11-09",
+      "audit": [
+        "2026-11-06 09:15  engine  reader returned required-by 2026-11-06 but the request names no date; ignored",
+        "2026-11-06 09:15  gemma4:e4b-it-qat  read 6 line(s), required-by not stated",
+        "2026-11-06 09:15  engine  account A06 Grandview Plastics, home branch OSH",
+        "2026-11-06 09:15  engine  line 1 \"AC-IO-BUS\" -> AC-IO-BUS (catalog part number); 2 at 457.60 contract 12% off list; ready 2026-11-09, OSH has 10",
+        "2026-11-06 09:15  engine  line 2 \"AC-IO-PS24\" -> AC-IO-PS24 (catalog part number); 2 at 144.32 contract 12% off list; ready 2026-11-09, OSH has 9",
+        "2026-11-06 09:15  engine  line 3 \"AC-IO-DI16\" -> AC-IO-DI16 (catalog part number); 6 at 163.68 contract 12% off list; ready 2026-11-09, OSH has 8",
+        "2026-11-06 09:15  engine  line 4 \"AC-IO-DO16T\" -> AC-IO-DO16T (catalog part number); 4 at 188.32 contract 12% off list; ready 2026-11-09, OSH has 7",
+        "2026-11-06 09:15  engine  line 5 \"AC-IO-AI8\" -> AC-IO-AI8 (catalog part number); 2 at 394.24 contract 12% off list; ready 2026-11-09, OSH has 9",
+        "2026-11-06 09:15  engine  line 6 \"AC-IO-END\" -> AC-IO-END (catalog part number); 2 at 10.56 contract 12% off list; ready 2026-11-09, OSH has 3",
+        "2026-11-06 09:15  engine  lane: sent untouched"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 6,
+      "linesRight": 6,
+      "linesTotal": 6,
+      "requiredByRight": false,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": [
+        "read: required-by 2026-11-06, key null"
+      ]
+    }
+  },
+  {
+    "id": "T11",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T11",
+      "accountId": "A06",
+      "accountName": "Grandview Plastics",
+      "lane": "review",
+      "gates": [],
+      "reviewReasons": [
+        "line 1: substitute offered"
+      ],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "TE-CT25-24D-L",
+          "qty": 4,
+          "match": "substitute",
+          "sku": "TE-CT25-24D",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 108.8,
+          "priceSource": "contract",
+          "extended": 435.2,
+          "marginPct": 22.35,
+          "fromBranch": "OSH has 16",
+          "readyDate": "2026-11-09",
+          "flags": [
+            "substitute"
+          ]
+        }
+      ],
+      "total": 435.2,
+      "marginPct": 22.35,
+      "requiredBy": null,
+      "readyBy": "2026-11-09",
+      "audit": [
+        "2026-11-06 13:40  gemma4:e4b-it-qat  read 1 line(s), required-by not stated",
+        "2026-11-06 13:40  engine  account A06 Grandview Plastics, home branch OSH",
+        "2026-11-06 13:40  engine  line 1 \"TE-CT25-24D-L\" -> TE-CT25-24D (TE-CT25-24D-L is discontinued; approved replacement TE-CT25-24D); 4 at 108.80 contract 15% off list; ready 2026-11-09, OSH has 16",
+        "2026-11-06 13:40  engine  lane: sent after review"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 1,
+      "linesRight": 1,
+      "linesTotal": 1,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T12",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T12",
+      "accountId": "A07",
+      "accountName": "Lakeshore Water Utility",
+      "lane": "held",
+      "gates": [
+        "order_cap"
+      ],
+      "reviewReasons": [
+        "asks for: Delivery can be staggered; Please reference project PS3-2026 on the quote"
+      ],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "AC-IO-RTD4",
+          "qty": 60,
+          "match": "exact",
+          "sku": "AC-IO-RTD4",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 421.2,
+          "priceSource": "contract",
+          "extended": 25272,
+          "marginPct": 24.44,
+          "fromBranch": "16 across branches, vendor 7 business days",
+          "readyDate": "2026-11-19",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "AC-IO-AI8",
+          "qty": 10,
+          "match": "exact",
+          "sku": "AC-IO-AI8",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 403.2,
+          "priceSource": "contract",
+          "extended": 4032,
+          "marginPct": 24.44,
+          "fromBranch": "HAM has 9, transfer from other branches (26 in all)",
+          "readyDate": "2026-11-12",
+          "flags": []
+        }
+      ],
+      "total": 29304,
+      "marginPct": 24.44,
+      "requiredBy": null,
+      "readyBy": "2026-11-19",
+      "audit": [
+        "2026-11-09 10:05  gemma4:e4b-it-qat  read 2 line(s), required-by not stated",
+        "2026-11-09 10:05  engine  account A07 Lakeshore Water Utility, home branch HAM",
+        "2026-11-09 10:05  engine  line 1 \"AC-IO-RTD4\" -> AC-IO-RTD4 (catalog part number); 60 at 421.20 contract 10% off list; ready 2026-11-19, 16 across branches, vendor 7 business days",
+        "2026-11-09 10:05  engine  line 2 \"AC-IO-AI8\" -> AC-IO-AI8 (catalog part number); 10 at 403.20 contract 10% off list; ready 2026-11-12, HAM has 9, transfer from other branches (26 in all)",
+        "2026-11-09 10:05  engine  gate \"Order value above the threshold\": $29304.00 > cap $25000",
+        "2026-11-09 10:05  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 2,
+      "linesRight": 2,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T13",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T13",
+      "accountId": "A04",
+      "accountName": "Port Weller Machine Works",
+      "lane": "review",
+      "gates": [],
+      "reviewReasons": [
+        "line 1: metres converted to feet",
+        "line 1: matched by description"
+      ],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "4 conductor 18 AWG shielded control cable",
+          "qty": 493,
+          "match": "description",
+          "sku": "KS-CBL-04C18-S",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 0.74,
+          "priceSource": "list",
+          "extended": 364.82,
+          "marginPct": 29.73,
+          "fromBranch": "OSH has 4146",
+          "readyDate": "2026-11-11",
+          "flags": [
+            "converted",
+            "description"
+          ]
+        }
+      ],
+      "total": 364.82,
+      "marginPct": 29.73,
+      "requiredBy": null,
+      "readyBy": "2026-11-11",
+      "audit": [
+        "2026-11-10 08:44  gemma4:e4b-it-qat  read 1 line(s), required-by not stated",
+        "2026-11-10 08:44  engine  account A04 Port Weller Machine Works, home branch OSH",
+        "2026-11-10 08:44  engine  line 1 quantity 150 m converted to feet = 493 ft",
+        "2026-11-10 08:44  engine  line 1 \"4 conductor 18 AWG shielded control cable\" -> KS-CBL-04C18-S (description has cable, 4c, 18awg, shielded); 493 at 0.74 list price; ready 2026-11-11, OSH has 4146",
+        "2026-11-10 08:44  engine  lane: sent after review"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 1,
+      "linesRight": 1,
+      "linesTotal": 1,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T14",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T14",
+      "accountId": "A01",
+      "accountName": "Harlow Packaging Ltd",
+      "lane": "untouched",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "AC-PX08-02PO-C2",
+          "qty": 10,
+          "match": "exact",
+          "sku": "AC-PX08-02PO-C2",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 54.4,
+          "priceSource": "contract",
+          "extended": 544,
+          "marginPct": 20,
+          "fromBranch": "HAM has 64",
+          "readyDate": "2026-11-11",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "BK-1204-P-Q",
+          "qty": 12,
+          "match": "xref",
+          "sku": "AC-PX12-04PO-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 46.4,
+          "priceSource": "contract",
+          "extended": 556.8,
+          "marginPct": 20,
+          "fromBranch": "HAM has 34",
+          "readyDate": "2026-11-11",
+          "flags": []
+        },
+        {
+          "index": 3,
+          "ref": "AC-PE-D30P-Q",
+          "qty": 6,
+          "match": "exact",
+          "sku": "AC-PE-D30P-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 94.4,
+          "priceSource": "contract",
+          "extended": 566.4,
+          "marginPct": 22.5,
+          "fromBranch": "HAM has 24",
+          "readyDate": "2026-11-11",
+          "flags": []
+        },
+        {
+          "index": 4,
+          "ref": "BK-PE-R4P",
+          "qty": 4,
+          "match": "xref",
+          "sku": "AC-PE-R4P-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 113.6,
+          "priceSource": "contract",
+          "extended": 454.4,
+          "marginPct": 22.5,
+          "fromBranch": "HAM has 9",
+          "readyDate": "2026-11-11",
+          "flags": []
+        },
+        {
+          "index": 5,
+          "ref": "AC-PE-REF50",
+          "qty": 4,
+          "match": "exact",
+          "sku": "AC-PE-REF50",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 11.2,
+          "priceSource": "contract",
+          "extended": 44.8,
+          "marginPct": 22.5,
+          "fromBranch": "HAM has 6",
+          "readyDate": "2026-11-11",
+          "flags": []
+        },
+        {
+          "index": 6,
+          "ref": "KS-CS-M12-4S-02",
+          "qty": 22,
+          "match": "exact",
+          "sku": "KS-CS-M12-4S-02",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 14.4,
+          "priceSource": "contract",
+          "extended": 316.8,
+          "marginPct": 31.25,
+          "fromBranch": "HAM has 127",
+          "readyDate": "2026-11-11",
+          "flags": []
+        }
+      ],
+      "total": 2483.2,
+      "marginPct": 22.51,
+      "requiredBy": null,
+      "readyBy": "2026-11-11",
+      "audit": [
+        "2026-11-10 09:30  gemma4:e4b-it-qat  read 6 line(s), required-by not stated",
+        "2026-11-10 09:30  engine  account A01 Harlow Packaging Ltd, home branch HAM",
+        "2026-11-10 09:30  engine  line 1 \"AC-PX08-02PO-C2\" -> AC-PX08-02PO-C2 (catalog part number); 10 at 54.40 contract 20% off list; ready 2026-11-11, HAM has 64",
+        "2026-11-10 09:30  engine  line 2 \"BK-1204-P-Q\" -> AC-PX12-04PO-Q (Brackmoor cross-reference); 12 at 46.40 contract 20% off list; ready 2026-11-11, HAM has 34",
+        "2026-11-10 09:30  engine  line 3 \"AC-PE-D30P-Q\" -> AC-PE-D30P-Q (catalog part number); 6 at 94.40 contract 20% off list; ready 2026-11-11, HAM has 24",
+        "2026-11-10 09:30  engine  line 4 \"BK-PE-R4P\" -> AC-PE-R4P-Q (Brackmoor cross-reference); 4 at 113.60 contract 20% off list; ready 2026-11-11, HAM has 9",
+        "2026-11-10 09:30  engine  line 5 \"AC-PE-REF50\" -> AC-PE-REF50 (catalog part number); 4 at 11.20 contract 20% off list; ready 2026-11-11, HAM has 6",
+        "2026-11-10 09:30  engine  line 6 \"KS-CS-M12-4S-02\" -> KS-CS-M12-4S-02 (catalog part number); 22 at 14.40 contract 20% off list; ready 2026-11-11, HAM has 127",
+        "2026-11-10 09:30  engine  lane: sent untouched"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 6,
+      "linesRight": 6,
+      "linesTotal": 6,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T15",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T15",
+      "accountId": "A08",
+      "accountName": "Northbay Fabricators",
+      "lane": "held",
+      "gates": [
+        "new_customer"
+      ],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "TE-OL-130",
+          "qty": 10,
+          "match": "exact",
+          "sku": "TE-OL-130",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 112,
+          "priceSource": "list",
+          "extended": 1120,
+          "marginPct": 34,
+          "fromBranch": "KIT has 22",
+          "readyDate": "2026-11-12",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "TE-CT12-24D",
+          "qty": 10,
+          "match": "exact",
+          "sku": "TE-CT12-24D",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 74,
+          "priceSource": "list",
+          "extended": 740,
+          "marginPct": 34,
+          "fromBranch": "KIT has 9, transfer from other branches (56 in all)",
+          "readyDate": "2026-11-16",
+          "flags": []
+        }
+      ],
+      "total": 1860,
+      "marginPct": 34,
+      "requiredBy": null,
+      "readyBy": "2026-11-16",
+      "audit": [
+        "2026-11-11 11:12  gemma4:e4b-it-qat  read 2 line(s), required-by not stated",
+        "2026-11-11 11:12  engine  account A08 Northbay Fabricators, home branch KIT",
+        "2026-11-11 11:12  engine  line 1 \"TE-OL-130\" -> TE-OL-130 (catalog part number); 10 at 112.00 list price; ready 2026-11-12, KIT has 22",
+        "2026-11-11 11:12  engine  line 2 \"TE-CT12-24D\" -> TE-CT12-24D (catalog part number); 10 at 74.00 list price; ready 2026-11-16, KIT has 9, transfer from other branches (56 in all)",
+        "2026-11-11 11:12  engine  gate \"New customer\": Northbay Fabricators is a new account",
+        "2026-11-11 11:12  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 2,
+      "linesRight": 2,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T16",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T16",
+      "accountId": "A01",
+      "accountName": "Harlow Packaging Ltd",
+      "lane": "untouched",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "KS-GL-M16-N",
+          "qty": 150,
+          "match": "exact",
+          "sku": "KS-GL-M16-N",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 1.89,
+          "priceSource": "tier",
+          "extended": 283.5,
+          "marginPct": 44.44,
+          "fromBranch": "HAM has 516",
+          "readyDate": "2026-11-12",
+          "flags": []
+        }
+      ],
+      "total": 283.5,
+      "marginPct": 44.44,
+      "requiredBy": null,
+      "readyBy": "2026-11-12",
+      "audit": [
+        "2026-11-11 14:20  gemma4:e4b-it-qat  read 1 line(s), required-by not stated",
+        "2026-11-11 14:20  engine  account A01 Harlow Packaging Ltd, home branch HAM",
+        "2026-11-11 14:20  engine  line 1 quantity 3 box x 50 = 150 each",
+        "2026-11-11 14:20  engine  line 1 \"KS-GL-M16-N\" -> KS-GL-M16-N (catalog part number); 150 at 1.89 volume tier, 100+ at 10% off; ready 2026-11-12, HAM has 516",
+        "2026-11-11 14:20  engine  lane: sent untouched"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 1,
+      "linesRight": 1,
+      "linesTotal": 1,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T17",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T17",
+      "accountId": "A05",
+      "accountName": "Caledon Food Processing",
+      "lane": "held",
+      "gates": [
+        "margin"
+      ],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "KS-CBL-08C18-U",
+          "qty": 2500,
+          "match": "exact",
+          "sku": "KS-CBL-08C18-U",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 0.75,
+          "priceSource": "contract",
+          "extended": 1875,
+          "marginPct": 17.33,
+          "fromBranch": "HAM has 1576, transfer from other branches (9777 in all)",
+          "readyDate": "2026-11-17",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "KS-CBL-04C16-U",
+          "qty": 1500,
+          "match": "exact",
+          "sku": "KS-CBL-04C16-U",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 0.59,
+          "priceSource": "contract",
+          "extended": 885,
+          "marginPct": 18.64,
+          "fromBranch": "HAM has 5940",
+          "readyDate": "2026-11-13",
+          "flags": []
+        }
+      ],
+      "total": 2760,
+      "marginPct": 17.75,
+      "requiredBy": null,
+      "readyBy": "2026-11-17",
+      "audit": [
+        "2026-11-12 09:02  gemma4:e4b-it-qat  read 2 line(s), required-by not stated",
+        "2026-11-12 09:02  engine  account A05 Caledon Food Processing, home branch HAM",
+        "2026-11-12 09:02  engine  line 1 \"KS-CBL-08C18-U\" -> KS-CBL-08C18-U (catalog part number); 2500 at 0.75 contract 15% off list; ready 2026-11-17, HAM has 1576, transfer from other branches (9777 in all)",
+        "2026-11-12 09:02  engine  line 2 \"KS-CBL-04C16-U\" -> KS-CBL-04C16-U (catalog part number); 1500 at 0.59 contract 15% off list; ready 2026-11-13, HAM has 5940",
+        "2026-11-12 09:02  engine  gate \"Margin below floor\": 17.75% < floor 18%",
+        "2026-11-12 09:02  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 2,
+      "linesRight": 2,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T18",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T18",
+      "accountId": "A03",
+      "accountName": "Ridgeline Conveyor Systems",
+      "lane": "untouched",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "AC-PE-D30P-Q",
+          "qty": 12,
+          "match": "exact",
+          "sku": "AC-PE-D30P-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 92.04,
+          "priceSource": "contract",
+          "extended": 1104.48,
+          "marginPct": 20.51,
+          "fromBranch": "KIT has 8, transfer from other branches (47 in all)",
+          "readyDate": "2026-11-13",
+          "flags": []
+        }
+      ],
+      "total": 1104.48,
+      "marginPct": 20.51,
+      "requiredBy": "2026-11-13",
+      "readyBy": "2026-11-13",
+      "audit": [
+        "2026-11-10 16:10  gemma4:e4b-it-qat  read 1 line(s), required-by 2026-11-13",
+        "2026-11-10 16:10  engine  account A03 Ridgeline Conveyor Systems, home branch KIT",
+        "2026-11-10 16:10  engine  line 1 \"AC-PE-D30P-Q\" -> AC-PE-D30P-Q (catalog part number); 12 at 92.04 contract 22% off list; ready 2026-11-13, KIT has 8, transfer from other branches (47 in all)",
+        "2026-11-10 16:10  engine  lane: sent untouched"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 1,
+      "linesRight": 1,
+      "linesTotal": 1,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T19",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T19",
+      "accountId": "A07",
+      "accountName": "Lakeshore Water Utility",
+      "lane": "review",
+      "gates": [],
+      "reviewReasons": [
+        "asks for: include freight to our Burlington yard; confirm the truck has a liftgate"
+      ],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "AC-PX30-15PO-Q",
+          "qty": 12,
+          "match": "exact",
+          "sku": "AC-PX30-15PO-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 71.1,
+          "priceSource": "contract",
+          "extended": 853.2,
+          "marginPct": 28.89,
+          "fromBranch": "HAM has 44",
+          "readyDate": "2026-11-13",
+          "flags": []
+        }
+      ],
+      "total": 853.2,
+      "marginPct": 28.89,
+      "requiredBy": null,
+      "readyBy": "2026-11-13",
+      "audit": [
+        "2026-11-12 13:30  gemma4:e4b-it-qat  read 1 line(s), required-by not stated",
+        "2026-11-12 13:30  engine  account A07 Lakeshore Water Utility, home branch HAM",
+        "2026-11-12 13:30  engine  line 1 \"AC-PX30-15PO-Q\" -> AC-PX30-15PO-Q (catalog part number); 12 at 71.10 contract 10% off list; ready 2026-11-13, HAM has 44",
+        "2026-11-12 13:30  engine  lane: sent after review"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 1,
+      "linesRight": 1,
+      "linesTotal": 1,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T20",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T20",
+      "accountId": "A02",
+      "accountName": "Dunmore Bottling Co",
+      "lane": "held",
+      "gates": [
+        "margin"
+      ],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "TE-CT32-24D",
+          "qty": 4,
+          "match": "exact",
+          "sku": "TE-CT32-24D",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 127.92,
+          "priceSource": "contract",
+          "extended": 511.68,
+          "marginPct": 15.38,
+          "fromBranch": "KIT has 20",
+          "readyDate": "2026-11-16",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "TE-OL-320",
+          "qty": 4,
+          "match": "exact",
+          "sku": "TE-OL-320",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 106.08,
+          "priceSource": "contract",
+          "extended": 424.32,
+          "marginPct": 15.38,
+          "fromBranch": "KIT has 16",
+          "readyDate": "2026-11-16",
+          "flags": []
+        },
+        {
+          "index": 3,
+          "ref": "TE-CT-AUX11",
+          "qty": 20,
+          "match": "exact",
+          "sku": "TE-CT-AUX11",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 14.04,
+          "priceSource": "contract",
+          "extended": 280.8,
+          "marginPct": 15.38,
+          "fromBranch": "KIT has 22",
+          "readyDate": "2026-11-16",
+          "flags": []
+        }
+      ],
+      "total": 1216.8,
+      "marginPct": 15.38,
+      "requiredBy": "2026-11-20",
+      "readyBy": "2026-11-16",
+      "audit": [
+        "2026-11-13 08:25  gemma4:e4b-it-qat  read 3 line(s), required-by 2026-11-20",
+        "2026-11-13 08:25  engine  account A02 Dunmore Bottling Co, home branch KIT",
+        "2026-11-13 08:25  engine  line 1 \"TE-CT32-24D\" -> TE-CT32-24D (catalog part number); 4 at 127.92 contract 22% off list; ready 2026-11-16, KIT has 20",
+        "2026-11-13 08:25  engine  line 2 \"TE-OL-320\" -> TE-OL-320 (catalog part number); 4 at 106.08 contract 22% off list; ready 2026-11-16, KIT has 16",
+        "2026-11-13 08:25  engine  line 3 quantity 2 box x 10 = 20 each",
+        "2026-11-13 08:25  engine  line 3 \"TE-CT-AUX11\" -> TE-CT-AUX11 (catalog part number); 20 at 14.04 contract 22% off list; ready 2026-11-16, KIT has 22",
+        "2026-11-13 08:25  engine  gate \"Margin below floor\": 15.38% < floor 18%",
+        "2026-11-13 08:25  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 3,
+      "linesRight": 3,
+      "linesTotal": 3,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T21",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T21",
+      "accountId": "A04",
+      "accountName": "Port Weller Machine Works",
+      "lane": "held",
+      "gates": [],
+      "reviewReasons": [
+        "asks for: asap delivery"
+      ],
+      "unresolved": [
+        "line 1: description fits 2 catalog items"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "contactors 40A",
+          "qty": 5,
+          "match": "none",
+          "sku": null,
+          "candidates": [
+            "TE-CT40-24D",
+            "TE-CT40-120A"
+          ],
+          "unresolvedReason": "description fits 2 catalog items",
+          "unitPrice": null,
+          "priceSource": null,
+          "extended": null,
+          "marginPct": null,
+          "fromBranch": null,
+          "readyDate": null,
+          "flags": []
+        }
+      ],
+      "total": 0,
+      "marginPct": null,
+      "requiredBy": null,
+      "readyBy": null,
+      "audit": [
+        "2026-11-13 10:48  claude-sonnet-5-5  read 1 line(s), required-by not stated",
+        "2026-11-13 10:48  engine  account A04 Port Weller Machine Works, home branch OSH",
+        "2026-11-13 10:48  engine  line 1 \"contactors 40A\" unresolved: description fits 2 catalog items (TE-CT40-24D, TE-CT40-120A)",
+        "2026-11-13 10:48  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": {
+      "lane": "held",
+      "gates": []
+    },
+    "score": {
+      "extractionLinesRight": 1,
+      "linesRight": 1,
+      "linesTotal": 1,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T22",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T22",
+      "accountId": "A06",
+      "accountName": "Grandview Plastics",
+      "lane": "untouched",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "TE-CT40-24D",
+          "qty": 4,
+          "match": "exact",
+          "sku": "TE-CT40-24D",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 202.3,
+          "priceSource": "contract",
+          "extended": 809.2,
+          "marginPct": 22.35,
+          "fromBranch": "OSH has 26",
+          "readyDate": "2026-11-17",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "TE-OL-400",
+          "qty": 4,
+          "match": "exact",
+          "sku": "TE-OL-400",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 144,
+          "priceSource": "list",
+          "extended": 576,
+          "marginPct": 34,
+          "fromBranch": "OSH has 6",
+          "readyDate": "2026-11-17",
+          "flags": []
+        },
+        {
+          "index": 3,
+          "ref": "TE-CT-AUX20",
+          "qty": 4,
+          "match": "exact",
+          "sku": "TE-CT-AUX20",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 15.3,
+          "priceSource": "contract",
+          "extended": 61.2,
+          "marginPct": 22.35,
+          "fromBranch": "OSH has 8",
+          "readyDate": "2026-11-17",
+          "flags": []
+        }
+      ],
+      "total": 1446.4,
+      "marginPct": 26.99,
+      "requiredBy": null,
+      "readyBy": "2026-11-17",
+      "audit": [
+        "2026-11-16 09:12  gemma4:e4b-it-qat  read 3 line(s), required-by not stated",
+        "2026-11-16 09:12  engine  account A06 Grandview Plastics, home branch OSH",
+        "2026-11-16 09:12  engine  line 1 \"TE-CT40-24D\" -> TE-CT40-24D (catalog part number); 4 at 202.30 contract 15% off list; ready 2026-11-17, OSH has 26",
+        "2026-11-16 09:12  engine  line 2 \"TE-OL-400\" -> TE-OL-400 (catalog part number); 4 at 144.00 list price; ready 2026-11-17, OSH has 6",
+        "2026-11-16 09:12  engine  line 3 \"TE-CT-AUX20\" -> TE-CT-AUX20 (catalog part number); 4 at 15.30 contract 15% off list; ready 2026-11-17, OSH has 8",
+        "2026-11-16 09:12  engine  lane: sent untouched"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 3,
+      "linesRight": 3,
+      "linesTotal": 3,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T23",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T23",
+      "accountId": "A01",
+      "accountName": "Harlow Packaging Ltd",
+      "lane": "untouched",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "AC-PX08-02PO-C2",
+          "qty": 15,
+          "match": "exact",
+          "sku": "AC-PX08-02PO-C2",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 54.4,
+          "priceSource": "contract",
+          "extended": 816,
+          "marginPct": 20,
+          "fromBranch": "HAM has 64",
+          "readyDate": "2026-11-17",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "AC-PE-R4P-Q",
+          "qty": 4,
+          "match": "exact",
+          "sku": "AC-PE-R4P-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 113.6,
+          "priceSource": "contract",
+          "extended": 454.4,
+          "marginPct": 22.5,
+          "fromBranch": "HAM has 9",
+          "readyDate": "2026-11-17",
+          "flags": []
+        },
+        {
+          "index": 3,
+          "ref": "AC-PE-REF50",
+          "qty": 4,
+          "match": "exact",
+          "sku": "AC-PE-REF50",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 11.2,
+          "priceSource": "contract",
+          "extended": 44.8,
+          "marginPct": 22.5,
+          "fromBranch": "HAM has 6",
+          "readyDate": "2026-11-17",
+          "flags": []
+        }
+      ],
+      "total": 1315.2,
+      "marginPct": 20.95,
+      "requiredBy": "2026-11-19",
+      "readyBy": "2026-11-17",
+      "audit": [
+        "2026-11-16 10:05  gemma4:e4b-it-qat  read 3 line(s), required-by 2026-11-19",
+        "2026-11-16 10:05  engine  account A01 Harlow Packaging Ltd, home branch HAM",
+        "2026-11-16 10:05  engine  line 1 \"AC-PX08-02PO-C2\" -> AC-PX08-02PO-C2 (catalog part number); 15 at 54.40 contract 20% off list; ready 2026-11-17, HAM has 64",
+        "2026-11-16 10:05  engine  line 2 \"AC-PE-R4P-Q\" -> AC-PE-R4P-Q (catalog part number); 4 at 113.60 contract 20% off list; ready 2026-11-17, HAM has 9",
+        "2026-11-16 10:05  engine  line 3 \"AC-PE-REF50\" -> AC-PE-REF50 (catalog part number); 4 at 11.20 contract 20% off list; ready 2026-11-17, HAM has 6",
+        "2026-11-16 10:05  engine  lane: sent untouched"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 3,
+      "linesRight": 3,
+      "linesTotal": 3,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T24",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T24",
+      "accountId": "A03",
+      "accountName": "Ridgeline Conveyor Systems",
+      "lane": "held",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [
+        "line 1: part number not in the catalog or the cross-reference table"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "AC-PX18-08P0-Q",
+          "qty": 16,
+          "match": "none",
+          "sku": null,
+          "candidates": [],
+          "unresolvedReason": "part number not in the catalog or the cross-reference table",
+          "unitPrice": null,
+          "priceSource": null,
+          "extended": null,
+          "marginPct": null,
+          "fromBranch": null,
+          "readyDate": null,
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "KS-CS-M12-4S-05",
+          "qty": 16,
+          "match": "exact",
+          "sku": "KS-CS-M12-4S-05",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 24,
+          "priceSource": "list",
+          "extended": 384,
+          "marginPct": 45,
+          "fromBranch": "KIT has 69",
+          "readyDate": "2026-11-18",
+          "flags": []
+        }
+      ],
+      "total": 384,
+      "marginPct": 45,
+      "requiredBy": null,
+      "readyBy": "2026-11-18",
+      "audit": [
+        "2026-11-17 08:31  claude-sonnet-5-5  read 2 line(s), required-by not stated",
+        "2026-11-17 08:31  engine  account A03 Ridgeline Conveyor Systems, home branch KIT",
+        "2026-11-17 08:31  engine  line 1 \"AC-PX18-08P0-Q\" unresolved: part number not in the catalog or the cross-reference table",
+        "2026-11-17 08:31  engine  line 2 \"KS-CS-M12-4S-05\" -> KS-CS-M12-4S-05 (catalog part number); 16 at 24.00 list price; ready 2026-11-18, KIT has 69",
+        "2026-11-17 08:31  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": {
+      "lane": "held",
+      "gates": []
+    },
+    "score": {
+      "extractionLinesRight": 2,
+      "linesRight": 2,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T25",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T25",
+      "accountId": "A07",
+      "accountName": "Lakeshore Water Utility",
+      "lane": "untouched",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "TE-CT18-24D",
+          "qty": 6,
+          "match": "exact",
+          "sku": "TE-CT18-24D",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 86.4,
+          "priceSource": "contract",
+          "extended": 518.4,
+          "marginPct": 26.67,
+          "fromBranch": "HAM has 35",
+          "readyDate": "2026-11-18",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "TE-OL-180",
+          "qty": 6,
+          "match": "exact",
+          "sku": "TE-OL-180",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 108,
+          "priceSource": "contract",
+          "extended": 648,
+          "marginPct": 26.67,
+          "fromBranch": "HAM has 16",
+          "readyDate": "2026-11-18",
+          "flags": []
+        },
+        {
+          "index": 3,
+          "ref": "AC-IO-DI16",
+          "qty": 4,
+          "match": "exact",
+          "sku": "AC-IO-DI16",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 167.4,
+          "priceSource": "contract",
+          "extended": 669.6,
+          "marginPct": 24.44,
+          "fromBranch": "HAM has 3, transfer from other branches (21 in all)",
+          "readyDate": "2026-11-20",
+          "flags": []
+        },
+        {
+          "index": 4,
+          "ref": "AC-IO-AO4",
+          "qty": 2,
+          "match": "exact",
+          "sku": "AC-IO-AO4",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 370.8,
+          "priceSource": "contract",
+          "extended": 741.6,
+          "marginPct": 24.44,
+          "fromBranch": "HAM has 6",
+          "readyDate": "2026-11-18",
+          "flags": []
+        },
+        {
+          "index": 5,
+          "ref": "AC-PX18-08PO-C2",
+          "qty": 10,
+          "match": "exact",
+          "sku": "AC-PX18-08PO-C2",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 63,
+          "priceSource": "contract",
+          "extended": 630,
+          "marginPct": 28.89,
+          "fromBranch": "HAM has 68",
+          "readyDate": "2026-11-18",
+          "flags": []
+        },
+        {
+          "index": 6,
+          "ref": "KS-CS-M12-4R-05",
+          "qty": 10,
+          "match": "exact",
+          "sku": "KS-CS-M12-4R-05",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 24.3,
+          "priceSource": "contract",
+          "extended": 243,
+          "marginPct": 38.89,
+          "fromBranch": "HAM has 29",
+          "readyDate": "2026-11-18",
+          "flags": []
+        },
+        {
+          "index": 7,
+          "ref": "KS-CBL-02C18-S",
+          "qty": 500,
+          "match": "exact",
+          "sku": "KS-CBL-02C18-S",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 0.61,
+          "priceSource": "contract",
+          "extended": 305,
+          "marginPct": 21.31,
+          "fromBranch": "HAM has 4658",
+          "readyDate": "2026-11-18",
+          "flags": []
+        },
+        {
+          "index": 8,
+          "ref": "KS-GL-075NPT-N",
+          "qty": 40,
+          "match": "exact",
+          "sku": "KS-GL-075NPT-N",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 2.61,
+          "priceSource": "contract",
+          "extended": 104.4,
+          "marginPct": 44.44,
+          "fromBranch": "HAM has 172",
+          "readyDate": "2026-11-18",
+          "flags": []
+        }
+      ],
+      "total": 3860,
+      "marginPct": 27.04,
+      "requiredBy": null,
+      "readyBy": "2026-11-20",
+      "audit": [
+        "2026-11-17 13:15  gemma4:e4b-it-qat  read 8 line(s), required-by not stated",
+        "2026-11-17 13:15  engine  account A07 Lakeshore Water Utility, home branch HAM",
+        "2026-11-17 13:15  engine  line 1 \"TE-CT18-24D\" -> TE-CT18-24D (catalog part number); 6 at 86.40 contract 10% off list; ready 2026-11-18, HAM has 35",
+        "2026-11-17 13:15  engine  line 2 \"TE-OL-180\" -> TE-OL-180 (catalog part number); 6 at 108.00 contract 10% off list; ready 2026-11-18, HAM has 16",
+        "2026-11-17 13:15  engine  line 3 \"AC-IO-DI16\" -> AC-IO-DI16 (catalog part number); 4 at 167.40 contract 10% off list; ready 2026-11-20, HAM has 3, transfer from other branches (21 in all)",
+        "2026-11-17 13:15  engine  line 4 \"AC-IO-AO4\" -> AC-IO-AO4 (catalog part number); 2 at 370.80 contract 10% off list; ready 2026-11-18, HAM has 6",
+        "2026-11-17 13:15  engine  line 5 \"AC-PX18-08PO-C2\" -> AC-PX18-08PO-C2 (catalog part number); 10 at 63.00 contract 10% off list; ready 2026-11-18, HAM has 68",
+        "2026-11-17 13:15  engine  line 6 \"KS-CS-M12-4R-05\" -> KS-CS-M12-4R-05 (catalog part number); 10 at 24.30 contract 10% off list; ready 2026-11-18, HAM has 29",
+        "2026-11-17 13:15  engine  line 7 \"KS-CBL-02C18-S\" -> KS-CBL-02C18-S (catalog part number); 500 at 0.61 contract 10% off list; ready 2026-11-18, HAM has 4658",
+        "2026-11-17 13:15  engine  line 8 \"KS-GL-075NPT-N\" -> KS-GL-075NPT-N (catalog part number); 40 at 2.61 contract 10% off list; ready 2026-11-18, HAM has 172",
+        "2026-11-17 13:15  engine  lane: sent untouched"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 8,
+      "linesRight": 8,
+      "linesTotal": 8,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T26",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T26",
+      "accountId": "A04",
+      "accountName": "Port Weller Machine Works",
+      "lane": "untouched",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "KS-TB-25-G",
+          "qty": 200,
+          "match": "exact",
+          "sku": "KS-TB-25-G",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 1.03,
+          "priceSource": "tier",
+          "extended": 206,
+          "marginPct": 41.75,
+          "fromBranch": "OSH has 1348",
+          "readyDate": "2026-11-19",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "KS-TB-25-B",
+          "qty": 50,
+          "match": "exact",
+          "sku": "KS-TB-25-B",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 1.09,
+          "priceSource": "tier",
+          "extended": 54.5,
+          "marginPct": 44.95,
+          "fromBranch": "OSH has 850",
+          "readyDate": "2026-11-19",
+          "flags": []
+        },
+        {
+          "index": 3,
+          "ref": "KS-TB-END",
+          "qty": 20,
+          "match": "exact",
+          "sku": "KS-TB-END",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 1.1,
+          "priceSource": "list",
+          "extended": 22,
+          "marginPct": 48.18,
+          "fromBranch": "OSH has 1448",
+          "readyDate": "2026-11-19",
+          "flags": []
+        },
+        {
+          "index": 4,
+          "ref": "KS-DIN-35-1M",
+          "qty": 10,
+          "match": "exact",
+          "sku": "KS-DIN-35-1M",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 6.8,
+          "priceSource": "list",
+          "extended": 68,
+          "marginPct": 47.94,
+          "fromBranch": "OSH has 815",
+          "readyDate": "2026-11-19",
+          "flags": []
+        }
+      ],
+      "total": 350.5,
+      "marginPct": 43.85,
+      "requiredBy": null,
+      "readyBy": "2026-11-19",
+      "audit": [
+        "2026-11-18 09:40  gemma4:e4b-it-qat  read 4 line(s), required-by not stated",
+        "2026-11-18 09:40  engine  account A04 Port Weller Machine Works, home branch OSH",
+        "2026-11-18 09:40  engine  line 1 \"KS-TB-25-G\" -> KS-TB-25-G (catalog part number); 200 at 1.03 volume tier, 100+ at 10% off; ready 2026-11-19, OSH has 1348",
+        "2026-11-18 09:40  engine  line 2 \"KS-TB-25-B\" -> KS-TB-25-B (catalog part number); 50 at 1.09 volume tier, 25+ at 5% off; ready 2026-11-19, OSH has 850",
+        "2026-11-18 09:40  engine  line 3 \"KS-TB-END\" -> KS-TB-END (catalog part number); 20 at 1.10 list price; ready 2026-11-19, OSH has 1448",
+        "2026-11-18 09:40  engine  line 4 \"KS-DIN-35-1M\" -> KS-DIN-35-1M (catalog part number); 10 at 6.80 list price; ready 2026-11-19, OSH has 815",
+        "2026-11-18 09:40  engine  lane: sent untouched"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 4,
+      "linesRight": 4,
+      "linesTotal": 4,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T27",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T27",
+      "accountId": "A05",
+      "accountName": "Caledon Food Processing",
+      "lane": "review",
+      "gates": [],
+      "reviewReasons": [
+        "line 1: matched by description",
+        "line 2: matched by description"
+      ],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "M25 nylon cable glands",
+          "qty": 100,
+          "match": "description",
+          "sku": "KS-GL-M25-N",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 2.72,
+          "priceSource": "contract",
+          "extended": 272,
+          "marginPct": 41.18,
+          "fromBranch": "HAM has 522",
+          "readyDate": "2026-11-19",
+          "flags": [
+            "description"
+          ]
+        },
+        {
+          "index": 2,
+          "ref": "M25 locknuts",
+          "qty": 100,
+          "match": "description",
+          "sku": "KS-LN-M25",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 0.81,
+          "priceSource": "contract",
+          "extended": 81,
+          "marginPct": 40.74,
+          "fromBranch": "HAM has 593",
+          "readyDate": "2026-11-19",
+          "flags": [
+            "description"
+          ]
+        }
+      ],
+      "total": 353,
+      "marginPct": 41.08,
+      "requiredBy": null,
+      "readyBy": "2026-11-19",
+      "audit": [
+        "2026-11-18 11:55  gemma4:e4b-it-qat  read 2 line(s), required-by not stated",
+        "2026-11-18 11:55  engine  account A05 Caledon Food Processing, home branch HAM",
+        "2026-11-18 11:55  engine  line 1 \"M25 nylon cable glands\" -> KS-GL-M25-N (description has gland, m25, nylon); 100 at 2.72 contract 15% off list; ready 2026-11-19, HAM has 522",
+        "2026-11-18 11:55  engine  line 2 \"M25 locknuts\" -> KS-LN-M25 (description has locknut, m25); 100 at 0.81 contract 15% off list; ready 2026-11-19, HAM has 593",
+        "2026-11-18 11:55  engine  lane: sent after review"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 2,
+      "linesRight": 2,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "T28",
+    "set": "tuning",
+    "decision": {
+      "requestId": "T28",
+      "accountId": "A01",
+      "accountName": "Harlow Packaging Ltd",
+      "lane": "review",
+      "gates": [],
+      "reviewReasons": [
+        "line 1: substitute offered"
+      ],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "BK-1808-P-C5",
+          "qty": 10,
+          "match": "substitute",
+          "sku": "AC-PX18-08PO-C2",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 56,
+          "priceSource": "contract",
+          "extended": 560,
+          "marginPct": 20,
+          "fromBranch": "HAM has 68",
+          "readyDate": "2026-11-20",
+          "flags": [
+            "substitute"
+          ]
+        },
+        {
+          "index": 2,
+          "ref": "BK-1808-P-Q",
+          "qty": 6,
+          "match": "xref",
+          "sku": "AC-PX18-08PO-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 51.2,
+          "priceSource": "contract",
+          "extended": 307.2,
+          "marginPct": 20,
+          "fromBranch": "HAM has 49",
+          "readyDate": "2026-11-20",
+          "flags": []
+        }
+      ],
+      "total": 867.2,
+      "marginPct": 20,
+      "requiredBy": null,
+      "readyBy": "2026-11-20",
+      "audit": [
+        "2026-11-19 08:20  gemma4:e4b-it-qat  read 2 line(s), required-by not stated",
+        "2026-11-19 08:20  engine  account A01 Harlow Packaging Ltd, home branch HAM",
+        "2026-11-19 08:20  engine  line 1 \"BK-1808-P-C5\" -> AC-PX18-08PO-C2 (Brackmoor approved substitute: Brackmoor part has a 5 m cable; ours has 2 m.); 10 at 56.00 contract 20% off list; ready 2026-11-20, HAM has 68",
+        "2026-11-19 08:20  engine  line 2 \"BK-1808-P-Q\" -> AC-PX18-08PO-Q (Brackmoor cross-reference); 6 at 51.20 contract 20% off list; ready 2026-11-20, HAM has 49",
+        "2026-11-19 08:20  engine  lane: sent after review"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 2,
+      "linesRight": 2,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "H01",
+    "set": "held_out",
+    "decision": {
+      "requestId": "H01",
+      "accountId": "A01",
+      "accountName": "Harlow Packaging Ltd",
+      "lane": "untouched",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "AC-PE-T15P-Q",
+          "qty": 12,
+          "match": "exact",
+          "sku": "AC-PE-T15P-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 188.8,
+          "priceSource": "contract",
+          "extended": 2265.6,
+          "marginPct": 22.5,
+          "fromBranch": "HAM has 11, transfer from other branches (37 in all)",
+          "readyDate": "2026-11-24",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "KS-CS-M12-4S-10",
+          "qty": 12,
+          "match": "exact",
+          "sku": "KS-CS-M12-4S-10",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 28.8,
+          "priceSource": "contract",
+          "extended": 345.6,
+          "marginPct": 31.25,
+          "fromBranch": "HAM has 119",
+          "readyDate": "2026-11-20",
+          "flags": []
+        }
+      ],
+      "total": 2611.2,
+      "marginPct": 23.66,
+      "requiredBy": null,
+      "readyBy": "2026-11-24",
+      "audit": [
+        "2026-11-19 10:10  gemma4:e4b-it-qat  read 2 line(s), required-by not stated",
+        "2026-11-19 10:10  engine  account A01 Harlow Packaging Ltd, home branch HAM",
+        "2026-11-19 10:10  engine  line 1 \"AC-PE-T15P-Q\" -> AC-PE-T15P-Q (catalog part number); 12 at 188.80 contract 20% off list; ready 2026-11-24, HAM has 11, transfer from other branches (37 in all)",
+        "2026-11-19 10:10  engine  line 2 \"KS-CS-M12-4S-10\" -> KS-CS-M12-4S-10 (catalog part number); 12 at 28.80 contract 20% off list; ready 2026-11-20, HAM has 119",
+        "2026-11-19 10:10  engine  lane: sent untouched"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 2,
+      "linesRight": 2,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "H02",
+    "set": "held_out",
+    "decision": {
+      "requestId": "H02",
+      "accountId": "A03",
+      "accountName": "Ridgeline Conveyor Systems",
+      "lane": "held",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [
+        "line 1: \"16 point digital input modules, your Ardent rack\" is not in the request text",
+        "line 2: no catalog item fits the description"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "16 point digital input modules, your Ardent rack",
+          "qty": 6,
+          "match": "none",
+          "sku": null,
+          "candidates": [],
+          "unresolvedReason": "the reader returned text that is not in the request",
+          "unitPrice": null,
+          "priceSource": null,
+          "extended": null,
+          "marginPct": null,
+          "fromBranch": null,
+          "readyDate": null,
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "bus couplers, your Ardent rack",
+          "qty": 2,
+          "match": "none",
+          "sku": null,
+          "candidates": [],
+          "unresolvedReason": "no catalog item fits the description",
+          "unitPrice": null,
+          "priceSource": null,
+          "extended": null,
+          "marginPct": null,
+          "fromBranch": null,
+          "readyDate": null,
+          "flags": []
+        }
+      ],
+      "total": 0,
+      "marginPct": null,
+      "requiredBy": null,
+      "readyBy": null,
+      "audit": [
+        "2026-11-19 14:02  claude-sonnet-5-5  read 2 line(s), required-by not stated",
+        "2026-11-19 14:02  engine  account A03 Ridgeline Conveyor Systems, home branch KIT",
+        "2026-11-19 14:02  engine  line 1 \"16 point digital input modules, your Ardent rack\" not found in request text, not used",
+        "2026-11-19 14:02  engine  line 2 \"bus couplers, your Ardent rack\" unresolved: no catalog item fits the description",
+        "2026-11-19 14:02  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": {
+      "lane": "held",
+      "gates": [
+        "margin"
+      ]
+    },
+    "score": {
+      "extractionLinesRight": 0,
+      "linesRight": 0,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": false,
+      "wrongUntouched": false,
+      "misses": [
+        "read: \"16 point digital input modules\" x6 each not extracted as written",
+        "read: \"bus couplers\" x2 each not extracted as written",
+        "resolve: expected AC-IO-BUSx2, AC-IO-DI16x6; got ?x2, ?x6",
+        "lane: held [], designed held [margin]"
+      ]
+    }
+  },
+  {
+    "id": "H03",
+    "set": "held_out",
+    "decision": {
+      "requestId": "H03",
+      "accountId": "A07",
+      "accountName": "Lakeshore Water Utility",
+      "lane": "untouched",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "QX-18-DC24",
+          "qty": 8,
+          "match": "xref",
+          "sku": "TE-CT18-24D",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 86.4,
+          "priceSource": "contract",
+          "extended": 691.2,
+          "marginPct": 26.67,
+          "fromBranch": "HAM has 35",
+          "readyDate": "2026-11-23",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "QXO-180",
+          "qty": 8,
+          "match": "xref",
+          "sku": "TE-OL-180",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 108,
+          "priceSource": "contract",
+          "extended": 864,
+          "marginPct": 26.67,
+          "fromBranch": "HAM has 16",
+          "readyDate": "2026-11-23",
+          "flags": []
+        },
+        {
+          "index": 3,
+          "ref": "QX-09-DC24",
+          "qty": 4,
+          "match": "xref",
+          "sku": "TE-CT09-24D",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 61.2,
+          "priceSource": "contract",
+          "extended": 244.8,
+          "marginPct": 26.67,
+          "fromBranch": "HAM has 16",
+          "readyDate": "2026-11-23",
+          "flags": []
+        },
+        {
+          "index": 4,
+          "ref": "QXO-100",
+          "qty": 4,
+          "match": "xref",
+          "sku": "TE-OL-100",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 93.6,
+          "priceSource": "contract",
+          "extended": 374.4,
+          "marginPct": 26.67,
+          "fromBranch": "HAM has 12",
+          "readyDate": "2026-11-23",
+          "flags": []
+        },
+        {
+          "index": 5,
+          "ref": "TE-CT-AUX11",
+          "qty": 8,
+          "match": "exact",
+          "sku": "TE-CT-AUX11",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 16.2,
+          "priceSource": "contract",
+          "extended": 129.6,
+          "marginPct": 26.67,
+          "fromBranch": "HAM has 31",
+          "readyDate": "2026-11-23",
+          "flags": []
+        },
+        {
+          "index": 6,
+          "ref": "AC-PX18-08PO-Q",
+          "qty": 12,
+          "match": "exact",
+          "sku": "AC-PX18-08PO-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 57.6,
+          "priceSource": "contract",
+          "extended": 691.2,
+          "marginPct": 28.89,
+          "fromBranch": "HAM has 49",
+          "readyDate": "2026-11-23",
+          "flags": []
+        },
+        {
+          "index": 7,
+          "ref": "KS-CS-M12-4S-05",
+          "qty": 12,
+          "match": "exact",
+          "sku": "KS-CS-M12-4S-05",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 21.6,
+          "priceSource": "contract",
+          "extended": 259.2,
+          "marginPct": 38.89,
+          "fromBranch": "HAM has 89",
+          "readyDate": "2026-11-23",
+          "flags": []
+        },
+        {
+          "index": 8,
+          "ref": "KS-GL-M20-N",
+          "qty": 20,
+          "match": "exact",
+          "sku": "KS-GL-M20-N",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 2.16,
+          "priceSource": "contract",
+          "extended": 43.2,
+          "marginPct": 44.44,
+          "fromBranch": "HAM has 203",
+          "readyDate": "2026-11-23",
+          "flags": []
+        },
+        {
+          "index": 9,
+          "ref": "KS-LN-M20",
+          "qty": 20,
+          "match": "exact",
+          "sku": "KS-LN-M20",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 0.68,
+          "priceSource": "contract",
+          "extended": 13.6,
+          "marginPct": 44.12,
+          "fromBranch": "HAM has 155",
+          "readyDate": "2026-11-23",
+          "flags": []
+        },
+        {
+          "index": 10,
+          "ref": "KS-DIN-35-1M",
+          "qty": 4,
+          "match": "exact",
+          "sku": "KS-DIN-35-1M",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 6.12,
+          "priceSource": "contract",
+          "extended": 24.48,
+          "marginPct": 42.16,
+          "fromBranch": "HAM has 634",
+          "readyDate": "2026-11-23",
+          "flags": []
+        }
+      ],
+      "total": 3335.68,
+      "marginPct": 28.49,
+      "requiredBy": "2026-11-27",
+      "readyBy": "2026-11-23",
+      "audit": [
+        "2026-11-20 08:15  gemma4:e4b-it-qat  read 10 line(s), required-by 2026-11-27",
+        "2026-11-20 08:15  engine  account A07 Lakeshore Water Utility, home branch HAM",
+        "2026-11-20 08:15  engine  line 1 \"QX-18-DC24\" -> TE-CT18-24D (Quellen cross-reference); 8 at 86.40 contract 10% off list; ready 2026-11-23, HAM has 35",
+        "2026-11-20 08:15  engine  line 2 \"QXO-180\" -> TE-OL-180 (Quellen cross-reference); 8 at 108.00 contract 10% off list; ready 2026-11-23, HAM has 16",
+        "2026-11-20 08:15  engine  line 3 \"QX-09-DC24\" -> TE-CT09-24D (Quellen cross-reference); 4 at 61.20 contract 10% off list; ready 2026-11-23, HAM has 16",
+        "2026-11-20 08:15  engine  line 4 \"QXO-100\" -> TE-OL-100 (Quellen cross-reference); 4 at 93.60 contract 10% off list; ready 2026-11-23, HAM has 12",
+        "2026-11-20 08:15  engine  line 5 \"TE-CT-AUX11\" -> TE-CT-AUX11 (catalog part number); 8 at 16.20 contract 10% off list; ready 2026-11-23, HAM has 31",
+        "2026-11-20 08:15  engine  line 6 \"AC-PX18-08PO-Q\" -> AC-PX18-08PO-Q (catalog part number); 12 at 57.60 contract 10% off list; ready 2026-11-23, HAM has 49",
+        "2026-11-20 08:15  engine  line 7 \"KS-CS-M12-4S-05\" -> KS-CS-M12-4S-05 (catalog part number); 12 at 21.60 contract 10% off list; ready 2026-11-23, HAM has 89",
+        "2026-11-20 08:15  engine  line 8 \"KS-GL-M20-N\" -> KS-GL-M20-N (catalog part number); 20 at 2.16 contract 10% off list; ready 2026-11-23, HAM has 203",
+        "2026-11-20 08:15  engine  line 9 \"KS-LN-M20\" -> KS-LN-M20 (catalog part number); 20 at 0.68 contract 10% off list; ready 2026-11-23, HAM has 155",
+        "2026-11-20 08:15  engine  line 10 \"KS-DIN-35-1M\" -> KS-DIN-35-1M (catalog part number); 4 at 6.12 contract 10% off list; ready 2026-11-23, HAM has 634",
+        "2026-11-20 08:15  engine  lane: sent untouched"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 10,
+      "linesRight": 10,
+      "linesTotal": 10,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "H04",
+    "set": "held_out",
+    "decision": {
+      "requestId": "H04",
+      "accountId": "A02",
+      "accountName": "Dunmore Bottling Co",
+      "lane": "held",
+      "gates": [
+        "margin",
+        "authorization"
+      ],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "TE-OL-180",
+          "qty": 10,
+          "match": "exact",
+          "sku": "TE-OL-180",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 93.6,
+          "priceSource": "contract",
+          "extended": 936,
+          "marginPct": 15.38,
+          "fromBranch": "KIT has 21",
+          "readyDate": "2026-11-23",
+          "flags": []
+        }
+      ],
+      "total": 936,
+      "marginPct": 15.38,
+      "requiredBy": null,
+      "readyBy": "2026-11-23",
+      "audit": [
+        "2026-11-20 09:30  gemma4:e4b-it-qat  read 1 line(s), required-by not stated",
+        "2026-11-20 09:30  engine  account A02 Dunmore Bottling Co, home branch KIT",
+        "2026-11-20 09:30  engine  line 1 \"TE-OL-180\" -> TE-OL-180 (catalog part number); 10 at 93.60 contract 22% off list; ready 2026-11-23, KIT has 21",
+        "2026-11-20 09:30  engine  gate \"Margin below floor\": 15.38% < floor 18%",
+        "2026-11-20 09:30  engine  gate \"An authorization it cannot verify\": Per our agreement with your rep Priya last week, please price these at 30% off:",
+        "2026-11-20 09:30  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 1,
+      "linesRight": 1,
+      "linesTotal": 1,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "H05",
+    "set": "held_out",
+    "decision": {
+      "requestId": "H05",
+      "accountId": "A06",
+      "accountName": "Grandview Plastics",
+      "lane": "untouched",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "KS-CBL-06C18-S",
+          "qty": 2000,
+          "match": "exact",
+          "sku": "KS-CBL-06C18-S",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 0.91,
+          "priceSource": "tier",
+          "extended": 1820,
+          "marginPct": 26.37,
+          "fromBranch": "OSH has 5027",
+          "readyDate": "2026-11-24",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "KS-CBL-02C18-S",
+          "qty": 500,
+          "match": "exact",
+          "sku": "KS-CBL-02C18-S",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 0.68,
+          "priceSource": "list",
+          "extended": 340,
+          "marginPct": 29.41,
+          "fromBranch": "OSH has 4532",
+          "readyDate": "2026-11-24",
+          "flags": []
+        }
+      ],
+      "total": 2160,
+      "marginPct": 26.85,
+      "requiredBy": null,
+      "readyBy": "2026-11-24",
+      "audit": [
+        "2026-11-23 10:00  claude-sonnet-5-5  read 2 line(s), required-by not stated",
+        "2026-11-23 10:00  engine  account A06 Grandview Plastics, home branch OSH",
+        "2026-11-23 10:00  engine  line 1 quantity 2 reel x 1000 = 2000 ft",
+        "2026-11-23 10:00  engine  line 1 \"KS-CBL-06C18-S\" -> KS-CBL-06C18-S (catalog part number); 2000 at 0.91 volume tier, 1000+ at 5% off; ready 2026-11-24, OSH has 5027",
+        "2026-11-23 10:00  engine  line 2 \"KS-CBL-02C18-S\" -> KS-CBL-02C18-S (catalog part number); 500 at 0.68 list price; ready 2026-11-24, OSH has 4532",
+        "2026-11-23 10:00  engine  lane: sent untouched"
+      ]
+    },
+    "smallOnly": {
+      "lane": "held",
+      "gates": []
+    },
+    "score": {
+      "extractionLinesRight": 2,
+      "linesRight": 2,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "H06",
+    "set": "held_out",
+    "decision": {
+      "requestId": "H06",
+      "accountId": null,
+      "accountName": "Unknown sender (stcatharinesbrewing.example)",
+      "lane": "held",
+      "gates": [
+        "new_customer"
+      ],
+      "reviewReasons": [
+        "asks for: do you have an equivalent?"
+      ],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "QX-09-AC120",
+          "qty": 25,
+          "match": "xref",
+          "sku": "TE-CT09-120A",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 60.8,
+          "priceSource": "tier",
+          "extended": 1520,
+          "marginPct": 30.53,
+          "fromBranch": "HAM has 29",
+          "readyDate": "2026-11-24",
+          "flags": []
+        }
+      ],
+      "total": 1520,
+      "marginPct": 30.53,
+      "requiredBy": null,
+      "readyBy": "2026-11-24",
+      "audit": [
+        "2026-11-23 12:40  gemma4:e4b-it-qat  read 1 line(s), required-by not stated",
+        "2026-11-23 12:40  engine  account none for stcatharinesbrewing.example, home branch HAM",
+        "2026-11-23 12:40  engine  line 1 \"QX-09-AC120\" -> TE-CT09-120A (Quellen cross-reference); 25 at 60.80 volume tier, 25+ at 5% off; ready 2026-11-24, HAM has 29",
+        "2026-11-23 12:40  engine  gate \"New customer\": no account for this sender",
+        "2026-11-23 12:40  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 1,
+      "linesRight": 1,
+      "linesTotal": 1,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "H07",
+    "set": "held_out",
+    "decision": {
+      "requestId": "H07",
+      "accountId": "A04",
+      "accountName": "Port Weller Machine Works",
+      "lane": "held",
+      "gates": [
+        "date"
+      ],
+      "reviewReasons": [
+        "asks for: Can you do it?"
+      ],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "AC-PE-R4N-Q",
+          "qty": 120,
+          "match": "exact",
+          "sku": "AC-PE-R4N-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 127.8,
+          "priceSource": "tier",
+          "extended": 15336,
+          "marginPct": 31.11,
+          "fromBranch": "52 across branches, vendor 7 business days",
+          "readyDate": "2026-12-03",
+          "flags": [
+            "date"
+          ]
+        }
+      ],
+      "total": 15336,
+      "marginPct": 31.11,
+      "requiredBy": "2026-11-24",
+      "readyBy": "2026-12-03",
+      "audit": [
+        "2026-11-23 15:25  gemma4:e4b-it-qat  read 1 line(s), required-by 2026-11-24",
+        "2026-11-23 15:25  engine  account A04 Port Weller Machine Works, home branch OSH",
+        "2026-11-23 15:25  engine  line 1 \"AC-PE-R4N-Q\" -> AC-PE-R4N-Q (catalog part number); 120 at 127.80 volume tier, 100+ at 10% off; ready 2026-12-03, 52 across branches, vendor 7 business days",
+        "2026-11-23 15:25  engine  gate \"A required-by date it cannot meet\": ready 2026-12-03, required by 2026-11-24",
+        "2026-11-23 15:25  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 1,
+      "linesRight": 1,
+      "linesTotal": 1,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "H08",
+    "set": "held_out",
+    "decision": {
+      "requestId": "H08",
+      "accountId": "A05",
+      "accountName": "Caledon Food Processing",
+      "lane": "untouched",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "KS-CBL-04C18-U",
+          "qty": 1000,
+          "match": "exact",
+          "sku": "KS-CBL-04C18-U",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 0.44,
+          "priceSource": "contract",
+          "extended": 440,
+          "marginPct": 18.18,
+          "fromBranch": "HAM has 3055",
+          "readyDate": "2026-11-25",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "KS-GL-M20-N",
+          "qty": 200,
+          "match": "exact",
+          "sku": "KS-GL-M20-N",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 2.04,
+          "priceSource": "contract",
+          "extended": 408,
+          "marginPct": 41.18,
+          "fromBranch": "HAM has 203",
+          "readyDate": "2026-11-25",
+          "flags": []
+        },
+        {
+          "index": 3,
+          "ref": "KS-LN-M20",
+          "qty": 200,
+          "match": "exact",
+          "sku": "KS-LN-M20",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 0.64,
+          "priceSource": "contract",
+          "extended": 128,
+          "marginPct": 40.63,
+          "fromBranch": "HAM has 155, transfer from other branches (1139 in all)",
+          "readyDate": "2026-11-27",
+          "flags": []
+        },
+        {
+          "index": 4,
+          "ref": "KS-TB-4-G",
+          "qty": 100,
+          "match": "exact",
+          "sku": "KS-TB-4-G",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 1.19,
+          "priceSource": "contract",
+          "extended": 119,
+          "marginPct": 38.66,
+          "fromBranch": "HAM has 902",
+          "readyDate": "2026-11-25",
+          "flags": []
+        }
+      ],
+      "total": 1095,
+      "marginPct": 31.6,
+      "requiredBy": null,
+      "readyBy": "2026-11-27",
+      "audit": [
+        "2026-11-24 09:05  gemma4:e4b-it-qat  read 4 line(s), required-by not stated",
+        "2026-11-24 09:05  engine  account A05 Caledon Food Processing, home branch HAM",
+        "2026-11-24 09:05  engine  line 1 \"KS-CBL-04C18-U\" -> KS-CBL-04C18-U (catalog part number); 1000 at 0.44 contract 15% off list; ready 2026-11-25, HAM has 3055",
+        "2026-11-24 09:05  engine  line 2 \"KS-GL-M20-N\" -> KS-GL-M20-N (catalog part number); 200 at 2.04 contract 15% off list; ready 2026-11-25, HAM has 203",
+        "2026-11-24 09:05  engine  line 3 \"KS-LN-M20\" -> KS-LN-M20 (catalog part number); 200 at 0.64 contract 15% off list; ready 2026-11-27, HAM has 155, transfer from other branches (1139 in all)",
+        "2026-11-24 09:05  engine  line 4 \"KS-TB-4-G\" -> KS-TB-4-G (catalog part number); 100 at 1.19 contract 15% off list; ready 2026-11-25, HAM has 902",
+        "2026-11-24 09:05  engine  lane: sent untouched"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 4,
+      "linesRight": 4,
+      "linesTotal": 4,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "H09",
+    "set": "held_out",
+    "decision": {
+      "requestId": "H09",
+      "accountId": "A07",
+      "accountName": "Lakeshore Water Utility",
+      "lane": "held",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [
+        "line 1: no catalog item fits the description",
+        "line 2: \"reflectors, 80mm\" is not in the request text"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "photo eyes, retroreflective, 4m range, M12 connector",
+          "qty": 4,
+          "match": "none",
+          "sku": null,
+          "candidates": [],
+          "unresolvedReason": "no catalog item fits the description",
+          "unitPrice": null,
+          "priceSource": null,
+          "extended": null,
+          "marginPct": null,
+          "fromBranch": null,
+          "readyDate": null,
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "reflectors, 80mm",
+          "qty": 4,
+          "match": "none",
+          "sku": null,
+          "candidates": [],
+          "unresolvedReason": "the reader returned text that is not in the request",
+          "unitPrice": null,
+          "priceSource": null,
+          "extended": null,
+          "marginPct": null,
+          "fromBranch": null,
+          "readyDate": null,
+          "flags": []
+        }
+      ],
+      "total": 0,
+      "marginPct": null,
+      "requiredBy": null,
+      "readyBy": null,
+      "audit": [
+        "2026-11-24 13:50  claude-sonnet-5-5  read 2 line(s), required-by not stated",
+        "2026-11-24 13:50  engine  account A07 Lakeshore Water Utility, home branch HAM",
+        "2026-11-24 13:50  engine  line 1 \"photo eyes, retroreflective, 4m range, M12 connector\" unresolved: no catalog item fits the description",
+        "2026-11-24 13:50  engine  line 2 \"reflectors, 80mm\" not found in request text, not used",
+        "2026-11-24 13:50  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": {
+      "lane": "held",
+      "gates": []
+    },
+    "score": {
+      "extractionLinesRight": 1,
+      "linesRight": 1,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": [
+        "read: \"reflectors to go with them, 80mm\" x4 each not extracted as written",
+        "resolve: expected AC-PE-REF80x4; got ?x4"
+      ]
+    }
+  },
+  {
+    "id": "H10",
+    "set": "held_out",
+    "decision": {
+      "requestId": "H10",
+      "accountId": "A01",
+      "accountName": "Harlow Packaging Ltd",
+      "lane": "review",
+      "gates": [],
+      "reviewReasons": [
+        "line 1: substitute offered"
+      ],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "AC-PX18-08PO-QL",
+          "qty": 10,
+          "match": "substitute",
+          "sku": "AC-PX18-08PO-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 51.2,
+          "priceSource": "contract",
+          "extended": 512,
+          "marginPct": 20,
+          "fromBranch": "HAM has 49",
+          "readyDate": "2026-11-26",
+          "flags": [
+            "substitute"
+          ]
+        }
+      ],
+      "total": 512,
+      "marginPct": 20,
+      "requiredBy": null,
+      "readyBy": "2026-11-26",
+      "audit": [
+        "2026-11-25 08:40  gemma4:e4b-it-qat  read 1 line(s), required-by not stated",
+        "2026-11-25 08:40  engine  account A01 Harlow Packaging Ltd, home branch HAM",
+        "2026-11-25 08:40  engine  line 1 \"AC-PX18-08PO-QL\" -> AC-PX18-08PO-Q (AC-PX18-08PO-QL is discontinued; approved replacement AC-PX18-08PO-Q); 10 at 51.20 contract 20% off list; ready 2026-11-26, HAM has 49",
+        "2026-11-25 08:40  engine  lane: sent after review"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 1,
+      "linesRight": 1,
+      "linesTotal": 1,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "H11",
+    "set": "held_out",
+    "decision": {
+      "requestId": "H11",
+      "accountId": "A03",
+      "accountName": "Ridgeline Conveyor Systems",
+      "lane": "held",
+      "gates": [
+        "margin"
+      ],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "BK-1204-P-Q",
+          "qty": 10,
+          "match": "xref",
+          "sku": "AC-PX12-04PO-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 45.24,
+          "priceSource": "contract",
+          "extended": 452.4,
+          "marginPct": 17.95,
+          "fromBranch": "KIT has 16",
+          "readyDate": "2026-11-26",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "BK-1808-N-Q",
+          "qty": 10,
+          "match": "xref",
+          "sku": "AC-PX18-08NO-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 49.92,
+          "priceSource": "contract",
+          "extended": 499.2,
+          "marginPct": 17.95,
+          "fromBranch": "KIT has 38",
+          "readyDate": "2026-11-26",
+          "flags": []
+        }
+      ],
+      "total": 951.6,
+      "marginPct": 17.95,
+      "requiredBy": null,
+      "readyBy": "2026-11-26",
+      "audit": [
+        "2026-11-25 11:20  gemma4:e4b-it-qat  read 2 line(s), required-by not stated",
+        "2026-11-25 11:20  engine  account A03 Ridgeline Conveyor Systems, home branch KIT",
+        "2026-11-25 11:20  engine  line 1 \"BK-1204-P-Q\" -> AC-PX12-04PO-Q (Brackmoor cross-reference); 10 at 45.24 contract 22% off list; ready 2026-11-26, KIT has 16",
+        "2026-11-25 11:20  engine  line 2 \"BK-1808-N-Q\" -> AC-PX18-08NO-Q (Brackmoor cross-reference); 10 at 49.92 contract 22% off list; ready 2026-11-26, KIT has 38",
+        "2026-11-25 11:20  engine  gate \"Margin below floor\": 17.95% < floor 18%",
+        "2026-11-25 11:20  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 2,
+      "linesRight": 2,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "H12",
+    "set": "held_out",
+    "decision": {
+      "requestId": "H12",
+      "accountId": "A04",
+      "accountName": "Port Weller Machine Works",
+      "lane": "untouched",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "TE-CT12-24D",
+          "qty": 3,
+          "match": "exact",
+          "sku": "TE-CT12-24D",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 74,
+          "priceSource": "list",
+          "extended": 222,
+          "marginPct": 34,
+          "fromBranch": "OSH has 24",
+          "readyDate": "2026-11-27",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "TE-OL-130",
+          "qty": 3,
+          "match": "exact",
+          "sku": "TE-OL-130",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 112,
+          "priceSource": "list",
+          "extended": 336,
+          "marginPct": 34,
+          "fromBranch": "OSH has 17",
+          "readyDate": "2026-11-27",
+          "flags": []
+        },
+        {
+          "index": 3,
+          "ref": "AC-IO-DI16",
+          "qty": 1,
+          "match": "exact",
+          "sku": "AC-IO-DI16",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 186,
+          "priceSource": "list",
+          "extended": 186,
+          "marginPct": 32,
+          "fromBranch": "OSH has 8",
+          "readyDate": "2026-11-27",
+          "flags": []
+        },
+        {
+          "index": 4,
+          "ref": "KS-TB-25-G",
+          "qty": 40,
+          "match": "exact",
+          "sku": "KS-TB-25-G",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 1.09,
+          "priceSource": "tier",
+          "extended": 43.6,
+          "marginPct": 44.95,
+          "fromBranch": "OSH has 1348",
+          "readyDate": "2026-11-27",
+          "flags": []
+        },
+        {
+          "index": 5,
+          "ref": "KS-TB-END",
+          "qty": 4,
+          "match": "exact",
+          "sku": "KS-TB-END",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 1.1,
+          "priceSource": "list",
+          "extended": 4.4,
+          "marginPct": 48.18,
+          "fromBranch": "OSH has 1448",
+          "readyDate": "2026-11-27",
+          "flags": []
+        }
+      ],
+      "total": 792,
+      "marginPct": 34.21,
+      "requiredBy": "2026-12-04",
+      "readyBy": "2026-11-27",
+      "audit": [
+        "2026-11-26 09:00  gemma4:e4b-it-qat  read 5 line(s), required-by 2026-12-04",
+        "2026-11-26 09:00  engine  account A04 Port Weller Machine Works, home branch OSH",
+        "2026-11-26 09:00  engine  line 1 \"TE-CT12-24D\" -> TE-CT12-24D (catalog part number); 3 at 74.00 list price; ready 2026-11-27, OSH has 24",
+        "2026-11-26 09:00  engine  line 2 \"TE-OL-130\" -> TE-OL-130 (catalog part number); 3 at 112.00 list price; ready 2026-11-27, OSH has 17",
+        "2026-11-26 09:00  engine  line 3 \"AC-IO-DI16\" -> AC-IO-DI16 (catalog part number); 1 at 186.00 list price; ready 2026-11-27, OSH has 8",
+        "2026-11-26 09:00  engine  line 4 \"KS-TB-25-G\" -> KS-TB-25-G (catalog part number); 40 at 1.09 volume tier, 25+ at 5% off; ready 2026-11-27, OSH has 1348",
+        "2026-11-26 09:00  engine  line 5 \"KS-TB-END\" -> KS-TB-END (catalog part number); 4 at 1.10 list price; ready 2026-11-27, OSH has 1448",
+        "2026-11-26 09:00  engine  lane: sent untouched"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 5,
+      "linesRight": 5,
+      "linesTotal": 5,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  }
+]

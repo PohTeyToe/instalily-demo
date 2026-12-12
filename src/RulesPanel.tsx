@@ -1,4 +1,4 @@
-import { ROW_BY_ID } from './data.ts'
+import { PLANTED, ROW_BY_ID } from './data.ts'
 import type { ReplayChange } from './engine/pipeline.ts'
 import { SHIPPED_RULES, type Rules, type SubstitutePolicy } from './engine/types.ts'
 import { GATE_SHORT, LaneChip, fmtMoney } from './ui.tsx'
@@ -6,15 +6,20 @@ import { GATE_SHORT, LaneChip, fmtMoney } from './ui.tsx'
 export function RulesPanel({
   rules,
   setRules,
+  planted,
+  setPlanted,
   result,
   onOpen,
 }: {
   rules: Rules
   setRules: (r: Rules) => void
+  planted: boolean
+  setPlanted: (p: boolean) => void
   result: { changes: ReplayChange[]; lanes: Record<'untouched' | 'review' | 'held', number>; wrongUntouched: number }
   onOpen: (id: string) => void
 }) {
-  const edited = JSON.stringify(rules) !== JSON.stringify(SHIPPED_RULES)
+  const rulesEdited = JSON.stringify(rules) !== JSON.stringify(SHIPPED_RULES)
+  const edited = rulesEdited || planted
   const set = <K extends keyof Rules>(k: K, v: Rules[K]) => setRules({ ...rules, [k]: v })
 
   return (
@@ -53,9 +58,16 @@ export function RulesPanel({
             ))}
           </div>
         </fieldset>
-        <button type="button" className="reset" disabled={!edited} onClick={() => setRules(SHIPPED_RULES)}>
+        <button type="button" className="reset" disabled={!rulesEdited} onClick={() => setRules(SHIPPED_RULES)}>
           Reset to shipped rules
         </button>
+        <label className="ctl ctl-check plant">
+          <input type="checkbox" checked={planted} onChange={(e) => setPlanted(e.target.checked)} />
+          <span>
+            Plant a misread to test the check
+            <span className="ctl-note">{PLANTED.what}</span>
+          </span>
+        </label>
       </form>
 
       <div className="replay" aria-live="polite">
@@ -65,10 +77,10 @@ export function RulesPanel({
         </p>
         {result.wrongUntouched > 0 ? (
           <p className="blocked" role="alert">
-            This rule change would be blocked. It sends {result.wrongUntouched} quote{result.wrongUntouched === 1 ? '' : 's'} out untouched that the answer key says are wrong.
+            This rule change would be blocked. It sends {result.wrongUntouched} quote{result.wrongUntouched === 1 ? '' : 's'} out untouched that the answer key says {result.wrongUntouched === 1 ? 'is' : 'are'} wrong.
           </p>
         ) : edited ? (
-          <p className="safe">No request would go out untouched with a wrong line, price or date under these rules.</p>
+          <p className="safe">No request would go out untouched with a wrong line, price or date{planted ? ' under these rules, even with the planted misread' : ' under these rules'}.</p>
         ) : null}
 
         {!edited ? (

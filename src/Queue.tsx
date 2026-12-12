@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Detail } from './Detail.tsx'
 import { KEY } from './data.ts'
 import { wrongSentUntouched } from './engine/score.ts'
+import type { ExtractionRecord } from './engine/pipeline.ts'
 import type { Decision, Lane, QuoteRequest, Rules } from './engine/types.ts'
 import { ChannelIcon, LaneChip, firedLabel } from './ui.tsx'
 
@@ -24,6 +25,7 @@ function useNarrow() {
 
 export function Queue({
   requests,
+  records,
   decisions,
   rules,
   edited,
@@ -31,6 +33,7 @@ export function Queue({
   onSelect,
 }: {
   requests: QuoteRequest[]
+  records: Map<string, ExtractionRecord>
   decisions: Map<string, Decision>
   rules: Rules
   edited: boolean
@@ -60,7 +63,7 @@ export function Queue({
     <div className="queue" ref={topRef}>
       {edited && (
         <p className="edited-note" role="status">
-          The queue is showing your edited rules from the rule panel below.
+          The queue is showing your edits from the rule panel below.
         </p>
       )}
       {showList && (
@@ -118,7 +121,7 @@ export function Queue({
         )}
         {showDetail &&
           (current ? (
-            <Detail req={current} d={decisions.get(current.id)!} floor={rules.marginFloorPct} onBack={narrow ? () => onSelect(null) : undefined} />
+            <Detail req={current} rec={records.get(current.id)!} d={decisions.get(current.id)!} floor={rules.marginFloorPct} onBack={narrow ? () => onSelect(null) : undefined} />
           ) : (
             <div className="detail detail-empty">
               <p>Pick a request on the left. T04 is the bid list held for two lines; T05 tries to set its own price.</p>

@@ -27,6 +27,7 @@ Used only as quoted rules and wording on the page. No InstaLILY code, data or mo
 | `xref.json` | Cross-references from two made-up competitor brands, "Brackmoor" and "Quellen", including approved substitutes and one part that maps to two substitutes | Same script |
 | `requests.json` | 40 inbound requests from November 2026 (28 tuning, 12 held-out) across email, bid lists, spreadsheets and web forms | Written by hand before any model run |
 | `answer_key.json` | For each request: the lines a careful reader should extract, the right part and quantity, and the lane it was designed to land in | Written by hand before any model run; SHA-256 logged in `run_log.json` and committed before the first run |
+| `planted.json` | One planted misread: T20's real small-model reading with line 3 changed from 2 boxes of 10 to 2 single aux blocks. Off by default; labelled "not model output" wherever it shows | Written by hand after the runs, because no real misread got past a gate |
 
 ## Real model output
 

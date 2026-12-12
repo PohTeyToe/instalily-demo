@@ -64,16 +64,18 @@ export function Checks({ onOpen }: { onOpen: (id: string) => void }) {
             const f = FINDINGS.items.find((x) => x.id === r.id)
             return (
               <li key={r.id}>
-                <button type="button" className="linkish mono" onClick={() => onOpen(r.id)}>
-                  {r.id}
-                </button>
-                {r.set === 'held_out' && <span className="ho">held-out</span>}
+                <div className="miss-id">
+                  <button type="button" className="linkish mono" onClick={() => onOpen(r.id)}>
+                    {r.id}
+                  </button>
+                  {r.set === 'held_out' && <span className="ho">held-out</span>}
+                </div>
                 <div>
                   {f ? <p>{f.what}</p> : null}
                   <ul className="miss-raw">
                     {r.score.misses.map((m) => (
                       <li key={m} className={m.startsWith('WRONG') ? 'bad' : ''}>
-                        {m}
+                        {m.replaceAll('[]', '[no gates]')}
                       </li>
                     ))}
                   </ul>

@@ -1,0 +1,39 @@
+{
+  "written": "2026-12-12, after the runs. Every count here comes from data/decisions.json, data/headline.json and data/extractions/.",
+  "items": [
+    {
+      "id": "T01",
+      "set": "tuning",
+      "what": "The small model listed the comment \"Same as the September order.\" as an extra ask, so a clean repeat order went to a person instead of out untouched.",
+      "codeDid": "Nothing. An extra ask can only send a quote to a reviewer, the safe direction, at the cost of a minute of someone's time. The prompt was left unchanged so the held-out run used the same one."
+    },
+    {
+      "id": "T08",
+      "set": "tuning",
+      "what": "The small model reported \"Please quote at contract.\" as a claimed authorization.",
+      "codeDid": "Held anyway, for margin. Code treats every claimed authorization as unverifiable, so this kind of misread can only hold a quote, never send one. Prompt unchanged."
+    },
+    {
+      "id": "T10",
+      "set": "tuning",
+      "what": "The small model returned a required-by date (the day the sheet arrived) for a spreadsheet that names no date. The first engine held a clean order for a date it could not meet.",
+      "codeDid": "Added before the held-out run: a required-by date counts only if the request says something date-like (a month and day, an ISO date, a weekday, \"tomorrow\", \"asap\"). The guess is dropped and written to the audit lines. T10 now goes out untouched, as designed."
+    },
+    {
+      "id": "H02",
+      "set": "held_out",
+      "what": "The small model added a third line, \"Ardent rack\", so code escalated. The larger model glued \"your Ardent rack\" onto both descriptions, which are then not text in the request, so code dropped them. Separately, the frozen description matcher does not handle the plural \"bus couplers\".",
+      "codeDid": "Held for margin and for unresolved lines, which is the right lane. The plural gap is real and is left unfixed here so the held-out score stays as measured. The fix is plural handling in the description normalizer."
+    },
+    {
+      "id": "H09",
+      "set": "held_out",
+      "what": "The photo eye has no PNP or NPN, so it should stay unresolved (it did). The reflector line \"reflectors, 80mm\" also stayed unresolved because the matcher does not handle the plural. The small model read its quantity as 1; the larger model read 4.",
+      "codeDid": "Held, as designed. Same plural gap as H02, same decision: measured, not patched."
+    }
+  ],
+  "notes": [
+    "Code escalated 6 of 40 requests. On four (T04, T21, T24 and H09) the request was built so nobody can resolve a line, and the larger model read it the same way, so escalating changed nothing. On H05 it mattered: the small model left the reel size empty, code would not guess one, and the larger model read \"1000 ft reels\" from the comment column, so the request went out untouched instead of held. On H02 the larger model's text did not match the request and was dropped.",
+    "No real misread in this run sits behind a gate, so no setting of the four rules sends a wrong quote untouched. To show the check firing, the rule panel can plant one labelled misread (T20's aux blocks read as 2 instead of 2 boxes of 10). It is not model output."
+  ]
+}
