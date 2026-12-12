@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
-import { KEY, PLANTED, SKU } from './data.ts'
+import { BOOK, KEY, PLANTED, SET_LABEL, SKU } from './data.ts'
 import type { ExtractionRecord } from './engine/pipeline.ts'
-import { wrongSentUntouched } from './engine/score.ts'
+import { whyWrongUntouched } from './engine/score.ts'
 import { GATE_LABEL, type Decision, type LineDecision, type QuoteRequest } from './engine/types.ts'
 import { CHANNEL_LABEL, ChannelIcon, LaneChip, fmtDate, fmtMoney, fmtSecs } from './ui.tsx'
 
@@ -52,7 +52,8 @@ function highlight(body: string, lines: LineDecision[], active: number | null, s
 export function Detail({ req, rec, d, floor, onBack }: { req: QuoteRequest; rec: ExtractionRecord; d: Decision; floor: number; onBack?: () => void }) {
   const [active, setActive] = useState<number | null>(null)
   const key = KEY.get(req.id)!
-  const wrong = wrongSentUntouched(d, key)
+  const wrongWhy = whyWrongUntouched(d, key, req.from, BOOK)
+  const wrong = wrongWhy !== null
   const unitOf = (sku: string | null) => (sku ? SKU.get(sku)?.unit ?? 'each' : 'each')
 
   const erp = {
@@ -86,12 +87,12 @@ export function Detail({ req, rec, d, floor, onBack }: { req: QuoteRequest; rec:
         </div>
         <p className="meta">
           {CHANNEL_LABEL[req.channel]} from <span className="mono">{req.from}</span>, {fmtDate(req.received)}{' '}
-          {req.received.slice(11, 16)} · {req.set === 'tuning' ? 'Tuning set' : 'Held-out set'} · "{req.subject}"
+          {req.received.slice(11, 16)} · {SET_LABEL[req.set]} set · "{req.subject}"
         </p>
         {d.lane !== 'untouched' && (
           <p className="why-line">
             {d.lane === 'held' ? 'Held for ' : 'Goes to a person for '}
-            {[...d.gates.map((g) => GATE_LABEL[g].toLowerCase()), ...(d.unresolved.length ? [`${d.unresolved.length} unresolved line${d.unresolved.length > 1 ? 's' : ''}`] : []), ...(d.gates.length || d.unresolved.length ? [] : d.reviewReasons)].join('; ')}.
+            {[...d.gates.map((g) => GATE_LABEL[g].toLowerCase()), ...(d.unresolved.length ? [`${d.unresolved.length} unresolved item${d.unresolved.length > 1 ? 's' : ''}`] : []), ...(d.gates.length || d.unresolved.length ? [] : d.reviewReasons)].join('; ')}.
           </p>
         )}
       </header>
@@ -203,7 +204,7 @@ export function Detail({ req, rec, d, floor, onBack }: { req: QuoteRequest; rec:
                     ))}
                   </ul>
                 )}
-                {d.gates.length === 0 && d.unresolved.length > 0 && 'A line could not be resolved. It escalates instead of guessing.'}
+                {d.gates.length === 0 && d.unresolved.length > 0 && 'Something could not be resolved. It escalates instead of guessing.'}
                 {d.reviewReasons.length > 0 && (
                   <span className="review-why">
                     {d.lane === 'review' ? 'A person checks before it goes: ' : 'Also for the reviewer: '}
@@ -215,7 +216,7 @@ export function Detail({ req, rec, d, floor, onBack }: { req: QuoteRequest; rec:
             {wrong && (
               <div className="panel-row wrong-row">
                 <span className="panel-k">Would send wrong</span>
-                <span>This quote would go out untouched and does not match the answer key.</span>
+                <span>This quote would go out untouched and the answer key disagrees: {wrongWhy}.</span>
               </div>
             )}
           </div>

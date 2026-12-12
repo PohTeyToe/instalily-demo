@@ -3,7 +3,7 @@ import { ACCOUNTS, CATALOG, HEADLINE, RECORDS, REQUESTS } from './data.ts'
 const SOURCES = [
   ['InstaLILY, Lily for Sales: Win', 'https://www.instalily.ai/lily-for-sales/win', 'the six gates, the line "It escalates. It doesn\'t guess", the approval panel (found, could not resolve, why; approve, reject or change the rule), the rollout order and the first-month measures'],
   ['InstaLILY, How it works: Control', 'https://www.instalily.ai/how-it-works/control', 'the policy outcomes Allow, Redact, Block and Route, and "Fails closed"'],
-  ['InstaLILY blog, Dec 1 2026', 'https://www.instalily.ai/blog/how-to-protect-data-and-ip-when-an-agent-gets-crm-and-erp-access', 'the line "Policy is configuration, not a release"'],
+  ['InstaLILY blog, Dec 1 2026', 'https://www.instalily.ai/blog/how-to-protect-data-and-ip-when-an-ai-agent-gets-crm-and-erp-access', 'the line "Policy is configuration, not a release"'],
   ['InstaLILY blog, Dec 10 2026', 'https://www.instalily.ai/blog/how-distributors-fix-slow-quotes-and-dropped-follow-ups', 'the rollout order and the channel mix this demo loosely follows'],
   ['InstaLILY blog, May 28 2026 (Small Data Center)', 'https://www.instalily.ai/blog/instalily-launches-the-small-data-center-extending-autonomous-ai-to-the-physical-economy', 'large model for hard reasoning, small model for routine work'],
   ['Google DeepMind x InstaLILY Toronto Hackathon', 'https://toronto26.instalily.ai', 'scoring "weighted to fixes that survive tests you have not seen", the reason for a held-out set'],
@@ -18,8 +18,9 @@ export function Limits() {
       <dl className="facts">
         <dt>Requests</dt>
         <dd>
-          {REQUESTS.length}: {HEADLINE.tuning.requests} tuning, {HEADLINE.held_out.requests} held-out. {ch.email} emails, {ch.bid_list} bid lists, {ch.spreadsheet}{' '}
-          spreadsheets, {ch.web_form} web forms. Made up, written before the runs.
+          {REQUESTS.length}: {HEADLINE.tuning.requests} tuning, {HEADLINE.held_out.requests} held-out, {HEADLINE.traps.requests} traps. {ch.email} emails,{' '}
+          {ch.bid_list} bid lists, {ch.spreadsheet} spreadsheets, {ch.web_form} web forms. Made up. Each set and its key were written before
+          the model saw it; the traps were written after the first runs.
         </dd>
         <dt>Distributor</dt>
         <dd>
@@ -45,7 +46,7 @@ export function Limits() {
         </dd>
         <dt>Not claimed</dt>
         <dd>
-          Nothing here says how InstaLILY's product performs. A share of untouched quotes from 40 made-up requests says nothing about a real
+          Nothing here says how InstaLILY's product performs. A share of untouched quotes from {REQUESTS.length} made-up requests says nothing about a real
           distributor's month; their own page says nobody should promise one before seeing the data.
         </dd>
       </dl>

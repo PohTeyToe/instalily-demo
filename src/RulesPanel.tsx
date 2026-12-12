@@ -3,28 +3,46 @@ import type { ReplayChange } from './engine/pipeline.ts'
 import { SHIPPED_RULES, type Rules, type SubstitutePolicy } from './engine/types.ts'
 import { GATE_SHORT, LaneChip, fmtMoney } from './ui.tsx'
 
+const same = (a: Rules, b: Rules) => JSON.stringify(a) === JSON.stringify(b)
+
+function describe(r: Rules) {
+  const sub = r.substitutePolicy === 'review' ? 'substitutes reviewed' : r.substitutePolicy === 'hold' ? 'substitutes held' : 'substitutes sent'
+  return `floor ${r.marginFloorPct}%, cap ${fmtMoney(r.orderCap).replace('.00', '')}, new customers ${r.newCustomerGate ? 'held' : 'not held'}, ${sub}`
+}
+
 export function RulesPanel({
-  rules,
-  setRules,
+  draft,
+  setDraft,
+  applied,
+  onApply,
+  onReset,
   planted,
   setPlanted,
   result,
+  appliedWrong,
+  total,
   onOpen,
 }: {
-  rules: Rules
-  setRules: (r: Rules) => void
+  draft: Rules
+  setDraft: (r: Rules) => void
+  applied: Rules
+  onApply: () => void
+  onReset: () => void
   planted: boolean
   setPlanted: (p: boolean) => void
   result: { changes: ReplayChange[]; lanes: Record<'untouched' | 'review' | 'held', number>; wrongUntouched: number }
+  appliedWrong: number
+  total: number
   onOpen: (id: string) => void
 }) {
-  const rulesEdited = JSON.stringify(rules) !== JSON.stringify(SHIPPED_RULES)
-  const edited = rulesEdited || planted
-  const set = <K extends keyof Rules>(k: K, v: Rules[K]) => setRules({ ...rules, [k]: v })
+  const rules = draft
+  const proposing = !same(draft, applied)
+  const refused = proposing && result.wrongUntouched > 0
+  const set = <K extends keyof Rules>(k: K, v: Rules[K]) => setDraft({ ...rules, [k]: v })
 
   return (
     <div className="rules">
-      <form className="controls" onSubmit={(e) => e.preventDefault()} aria-label="Rules">
+      <form className="controls" onSubmit={(e) => e.preventDefault()} aria-label="Proposed rules">
         <label className="ctl">
           <span className="ctl-top">
             <span>Margin floor</span>
@@ -58,9 +76,14 @@ export function RulesPanel({
             ))}
           </div>
         </fieldset>
-        <button type="button" className="reset" disabled={!rulesEdited} onClick={() => setRules(SHIPPED_RULES)}>
-          Reset to shipped rules
-        </button>
+        <div className="rule-actions">
+          <button type="button" className="apply" disabled={!proposing || refused} onClick={onApply}>
+            {refused ? 'Refused' : 'Apply to the queue'}
+          </button>
+          <button type="button" className="reset" disabled={same(draft, SHIPPED_RULES) && same(applied, SHIPPED_RULES)} onClick={onReset}>
+            Reset to shipped rules
+          </button>
+        </div>
         <label className="ctl ctl-check plant">
           <input type="checkbox" checked={planted} onChange={(e) => setPlanted(e.target.checked)} />
           <span>
@@ -71,30 +94,38 @@ export function RulesPanel({
       </form>
 
       <div className="replay" aria-live="polite">
+        <p className="in-effect">
+          In effect: {describe(applied)}{same(applied, SHIPPED_RULES) ? ' (as shipped)' : ''}.
+        </p>
+        {appliedWrong > 0 && (
+          <p className="blocked" role="alert">
+            With the planted misread, the rules in effect already send {appliedWrong} wrong quote{appliedWrong === 1 ? '' : 's'} untouched. A new misread can do this to a live rule.
+          </p>
+        )}
         <p className="replay-sum">
-          <strong>{result.lanes.untouched}</strong> sent untouched, <strong>{result.lanes.review}</strong> after review, <strong>{result.lanes.held}</strong> held.{' '}
+          Proposed: <strong>{result.lanes.untouched}</strong> sent untouched, <strong>{result.lanes.review}</strong> after review, <strong>{result.lanes.held}</strong> held.{' '}
           Wrong quotes sent untouched: <strong className={result.wrongUntouched ? 'bad' : ''}>{result.wrongUntouched}</strong>.
         </p>
-        {result.wrongUntouched > 0 ? (
+        {refused ? (
           <p className="blocked" role="alert">
-            This rule change would be blocked. It sends {result.wrongUntouched} quote{result.wrongUntouched === 1 ? '' : 's'} out untouched that the answer key says {result.wrongUntouched === 1 ? 'is' : 'are'} wrong.
+            Refused. This change would send {result.wrongUntouched} quote{result.wrongUntouched === 1 ? '' : 's'} out untouched that the answer key says {result.wrongUntouched === 1 ? 'is' : 'are'} wrong. The queue keeps the rules in effect.
           </p>
-        ) : edited ? (
-          <p className="safe">No request would go out untouched with a wrong line, price or date{planted ? ' under these rules, even with the planted misread' : ' under these rules'}.</p>
+        ) : proposing ? (
+          <p className="safe">Safe to apply: no request would go out untouched with a wrong line, quantity, price or date.</p>
         ) : null}
 
-        {!edited ? (
-          <p className="replay-empty">These are the shipped rules. Move one and all 40 requests replay here from their saved extractions, with no model call.</p>
+        {!proposing ? (
+          <p className="replay-empty">Move a rule and all {total} requests replay here from their saved extractions, with no model call. Nothing reaches the queue until you apply it, and a change that sends a wrong quote cannot be applied.</p>
         ) : result.changes.length === 0 ? (
-          <p className="replay-empty">No request changes lane under these rules.</p>
+          <p className="replay-empty">No request changes lane under the proposed rules.</p>
         ) : (
           <table className="changes">
             <thead>
               <tr>
                 <th>Request</th>
-                <th>Before</th>
-                <th>Now</th>
-                <th>Gates now</th>
+                <th>In effect</th>
+                <th>Proposed</th>
+                <th>Gates</th>
               </tr>
             </thead>
             <tbody>
@@ -105,9 +136,9 @@ export function RulesPanel({
                       <span className="mono">{c.id}</span> {ROW_BY_ID.get(c.id)?.decision.accountName}
                     </button>
                   </div></td>
-                  <td data-label="Before"><div className="cell"><LaneChip lane={c.from} /></div></td>
-                  <td data-label="Now"><div className="cell"><LaneChip lane={c.to} wrong={c.wrong} /></div></td>
-                  <td data-label="Gates now"><div className="cell">{c.gates.map((g) => GATE_SHORT[g]).join(', ') || 'none'}</div></td>
+                  <td data-label="In effect"><div className="cell"><LaneChip lane={c.from} /></div></td>
+                  <td data-label="Proposed"><div className="cell"><LaneChip lane={c.to} wrong={c.wrong} /></div></td>
+                  <td data-label="Gates"><div className="cell">{c.gates.map((g) => GATE_SHORT[g]).join(', ') || 'none'}</div></td>
                 </tr>
               ))}
             </tbody>

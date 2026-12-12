@@ -12,7 +12,7 @@ Used only as quoted rules and wording on the page. No InstaLILY code, data or mo
 |-|-|
 | https://www.instalily.ai/lily-for-sales/win | The six gates that hold a quote (margin below floor, new customer, non-stock line, order value above a threshold, an authorization it cannot verify, a required-by date it cannot meet); "It escalates. It doesn't guess."; the approval panel (gate crossed, what it found, what it could not resolve and why; approve, reject or change the rule); rollout order; first-month measures (quotes created, sent untouched, sent after review, converted) |
 | https://www.instalily.ai/how-it-works/control | Policy outcomes Allow, Redact, Block, Route; "Fails closed." |
-| https://www.instalily.ai/blog/how-to-protect-data-and-ip-when-an-agent-gets-crm-and-erp-access | "Policy is configuration, not a release." (Dec 1 2026) |
+| https://www.instalily.ai/blog/how-to-protect-data-and-ip-when-an-ai-agent-gets-crm-and-erp-access | "Policy is configuration, not a release." (Dec 1 2026) |
 | https://www.instalily.ai/blog/how-distributors-fix-slow-quotes-and-dropped-follow-ups | Rollout order and the illustrative channel mix (email most, then bid lists, spreadsheets, portals), which the 40 requests loosely follow (Dec 10 2026) |
 | https://www.instalily.ai/blog/instalily-launches-the-small-data-center-extending-autonomous-ai-to-the-physical-economy | Large model for hard reasoning, small model for routine work (May 28 2026) |
 | https://toronto26.instalily.ai | "fixes that survive tests you have not seen", the reason for a held-out set |
@@ -26,7 +26,8 @@ Used only as quoted rules and wording on the page. No InstaLILY code, data or mo
 | `accounts.json` | 8 customer accounts with contract discounts by product family; one opened this month. Domains use the reserved `.example` suffix | Same script |
 | `xref.json` | Cross-references from two made-up competitor brands, "Brackmoor" and "Quellen", including approved substitutes and one part that maps to two substitutes | Same script |
 | `requests.json` | 40 inbound requests from November 2026 (28 tuning, 12 held-out) across email, bid lists, spreadsheets and web forms | Written by hand before any model run |
-| `answer_key.json` | For each request: the lines a careful reader should extract, the right part and quantity, and the lane it was designed to land in | Written by hand before any model run; SHA-256 logged in `run_log.json` and committed before the first run |
+| `answer_key.json` | For each request: the lines a careful reader should extract, the right part and quantity, and the lane it was designed to land in | Written by hand before any model run; SHA-256 logged in `run_log.json` and committed before the first run. One later edit, logged with both hashes: T04's free-text reason |
+| `traps.json`, `traps_key.json` | 8 trap requests (X01 to X08) and their key: a correction later in an email, last month's quantity quoted as history, a per-line multiplier, reels with a length, a day-first date, boxes of 10 in a comment, a declined part number, "two dozen" | Written by hand on 2026-12-12 after the first runs and review round 1, then frozen (SHA-256 in `run_log.json`, own commit) before any model saw them. Not a blind set: they target misreads I expected |
 | `planted.json` | One planted misread: T20's real small-model reading with line 3 changed from 2 boxes of 10 to 2 single aux blocks. Off by default; labelled "not model output" wherever it shows | Written by hand after the runs, because no real misread got past a gate |
 
 ## Real model output

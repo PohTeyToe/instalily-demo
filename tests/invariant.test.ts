@@ -1,13 +1,13 @@
 // The check that blocks a release: under the shipped rules, decided from the
 // saved model output, no request goes out untouched with a wrong line,
-// quantity or date. Also: the page and data/decisions.json agree.
+// quantity, price or date. Also: the page and data/decisions.json agree.
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { buildAll, decideRecord } from '../src/engine/pipeline.ts'
-import { goldExtraction, wrongSentUntouched } from '../src/engine/score.ts'
+import { goldExtraction, whyWrongUntouched } from '../src/engine/score.ts'
 import { decide } from '../src/engine/decide.ts'
 import { SHIPPED_RULES } from '../src/engine/types.ts'
-import { idx, key, keyById, readDecisions, readRecords, recMap, requests } from './load.ts'
+import { book, idx, key, keyById, readDecisions, readRecords, recMap, requests } from './load.ts'
 
 const records = readRecords()
 const recById = recMap()
@@ -21,7 +21,7 @@ describe('no wrong quote is sent untouched', () => {
   for (const req of requests) {
     it(`${req.id}`, () => {
       const d = decideRecord(req, recById.get(req.id)!, idx, SHIPPED_RULES)
-      expect(wrongSentUntouched(d, keyById.get(req.id)!)).toBe(false)
+      expect(whyWrongUntouched(d, keyById.get(req.id)!, req.from, book)).toBeNull()
     })
   }
 })
@@ -33,12 +33,12 @@ describe('data/decisions.json is current', () => {
   })
 })
 
-// Tuning requests only. The held-out set is scored, never tuned against: on
-// its own key lines the frozen engine misses two plural descriptions
-// ("bus couplers", "reflectors"), listed in data/findings.json and left as
-// measured. They stay held, so no wrong quote can go out from them.
-describe('the answer key is consistent with the engine (tuning set)', () => {
-  for (const req of requests.filter((r) => r.set === 'tuning')) {
+// Tuning and trap requests. The held-out set is scored, never tuned against:
+// on its own key lines the engine misses two plural descriptions ("bus
+// couplers", "reflectors to go with them"), left as measured. They stay held,
+// so no wrong quote can go out from them.
+describe('the answer key is consistent with the engine (tuning and trap sets)', () => {
+  for (const req of requests.filter((r) => r.set !== 'held_out')) {
     it(`${req.id} lands where it was designed to from the key's own lines`, () => {
       const k = keyById.get(req.id)!
       const d = decide(req, goldExtraction(k), idx, SHIPPED_RULES)

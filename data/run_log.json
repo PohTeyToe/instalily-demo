@@ -86,6 +86,28 @@
       "what": "Review round 1. Trap set (X01 to X08) and its key written and frozen before any model saw them. Written after the first runs, so not blind. Engine change made before this run: the reader's required-by date is now checked against dates code reads from the text (day-first dates like 23 Nov 2026 included); a mismatch is held instead of dropped. Prompt unchanged (p1).",
       "traps_sha256": "23839c3caebe9d019a2bc68adf5a8084f4639d45494bdc80667d5e0044e17807",
       "traps_key_sha256": "f125722ca27e658eb1ee9408ad58a585ded41e5e337aa5370d16ee9fcd2d6d4d"
+    },
+    {
+      "at": "2026-12-12T14:48:33Z",
+      "what": "Review round 1: answer key amended after the runs. Only T04's free-text 'why' changed (it said 12 lines resolve; 13 do, one stays unresolved, one priced line misses the date). No line, lane, gate or count changed.",
+      "answer_key_sha256_before": "b1f63a88b62a1cd9bb9b2be09ff51d59a3bcf28dce9ba656d829f4cd42bb1374",
+      "answer_key_sha256_after": "623da78c0039813c57a5ca0cf70218867be7815b286cda7dc92343a06b70554d"
+    },
+    {
+      "at": "2026-12-12T14:50:58.919Z",
+      "what": "Model run on traps, prompt p1",
+      "requests": [
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "X05",
+        "X06",
+        "X07",
+        "X08"
+      ],
+      "small": "gemma4:e4b-it-qat",
+      "large": "claude-sonnet-5-5"
     }
   ]
 }

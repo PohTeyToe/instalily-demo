@@ -9,23 +9,28 @@ import planted from '../data/planted.json'
 import requests from '../data/requests.json'
 import runLog from '../data/run_log.json'
 import stock from '../data/stock.json'
+import traps from '../data/traps.json'
+import trapsKey from '../data/traps_key.json'
 import xref from '../data/xref.json'
 import { indexWorld } from './engine/decide.ts'
+import { bookOf } from './engine/pipeline.ts'
 import type { ExtractionRecord, Row, SetHeadline } from './engine/pipeline.ts'
 import type { KeyEntry } from './engine/score.ts'
-import type { Account, CatalogItem, Extraction, QuoteRequest, Rules, StockRow, XrefRow } from './engine/types.ts'
+import type { Account, CatalogItem, Extraction, QuoteRequest, Rules, SetId, StockRow, XrefRow } from './engine/types.ts'
 
 const recFiles = import.meta.glob<ExtractionRecord>('../data/extractions/*.json', { eager: true, import: 'default' })
 
-export const REQUESTS = requests as QuoteRequest[]
+// The first 40 (tuning and held-out) plus the trap set written after review.
+export const REQUESTS = [...requests, ...traps] as QuoteRequest[]
 export const CATALOG = catalog as CatalogItem[]
 export const ACCOUNTS = accounts as Account[]
 export const IDX = indexWorld({ catalog: CATALOG, stock: stock as StockRow[], accounts: ACCOUNTS, xref: xref as XrefRow[] })
 export const RECORDS = new Map(Object.values(recFiles).map((r) => [r.requestId, r]))
-export const KEY = new Map((answerKey.entries as KeyEntry[]).map((e) => [e.id, e]))
+export const KEY = new Map([...answerKey.entries, ...trapsKey.entries].map((e) => [e.id, e as KeyEntry]))
+export const BOOK = bookOf(IDX)
 export const ROWS = decisions as unknown as Row[]
 export const ROW_BY_ID = new Map(ROWS.map((r) => [r.id, r]))
-export const HEADLINE = headline as unknown as { rules: Rules; tuning: SetHeadline; held_out: SetHeadline; all: SetHeadline }
+export const HEADLINE = headline as unknown as { rules: Rules; tuning: SetHeadline; held_out: SetHeadline; traps: SetHeadline; first40: SetHeadline; all: SetHeadline }
 export const RUN_LOG = runLog as { events: { at: string; what: string; [k: string]: unknown }[] }
 export const FINDINGS = findings as Findings
 export const PLANTED = planted as { mock: true; requestId: string; what: string; why: string; extraction: Extraction }
@@ -34,6 +39,9 @@ export const STOCK = new Map((stock as StockRow[]).map((s) => [s.sku, s]))
 
 export interface Findings {
   written: string
-  items: { id: string; set: 'tuning' | 'held_out'; what: string; codeDid: string }[]
+  items: { id: string; what: string; codeDid: string }[]
+  changedAfter: string[]
   notes: string[]
 }
+
+export const SET_LABEL: Record<SetId, string> = { tuning: 'Tuning', held_out: 'Held-out', traps: 'Traps' }

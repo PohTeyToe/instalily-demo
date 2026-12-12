@@ -1,17 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Detail } from './Detail.tsx'
-import { KEY } from './data.ts'
+import { BOOK, KEY, SET_LABEL } from './data.ts'
 import { wrongSentUntouched } from './engine/score.ts'
 import type { ExtractionRecord } from './engine/pipeline.ts'
-import type { Decision, Lane, QuoteRequest, Rules } from './engine/types.ts'
+import type { Decision, Lane, QuoteRequest, Rules, SetId } from './engine/types.ts'
 import { ChannelIcon, LaneChip, firedLabel } from './ui.tsx'
 
 const SHORT: Record<Lane, string> = { untouched: 'Untouched', review: 'After review', held: 'Held' }
 
 type LaneFilter = 'all' | Lane
-type SetFilter = 'all' | 'tuning' | 'held_out'
+type SetFilter = 'all' | SetId
 
-function useNarrow() {
+export function useNarrow() {
   const q = '(max-width: 860px)'
   const [narrow, setNarrow] = useState(() => window.matchMedia(q).matches)
   useEffect(() => {
@@ -76,9 +76,9 @@ export function Queue({
             ))}
           </div>
           <div className="seg" role="radiogroup" aria-label="Set">
-            {(['all', 'tuning', 'held_out'] as SetFilter[]).map((s) => (
+            {(['all', 'tuning', 'held_out', 'traps'] as SetFilter[]).map((s) => (
               <button key={s} type="button" role="radio" aria-checked={set === s} className={set === s ? 'on' : ''} onClick={() => setSet(s)}>
-                {s === 'all' ? 'Both sets' : s === 'tuning' ? 'Tuning' : 'Held-out'}
+                {s === 'all' ? 'All sets' : SET_LABEL[s]}
               </button>
             ))}
           </div>
@@ -89,7 +89,7 @@ export function Queue({
           <ul className="qlist" aria-label="Requests">
             {visible.map((r) => {
               const d = decisions.get(r.id)!
-              const wrong = wrongSentUntouched(d, KEY.get(r.id)!)
+              const wrong = wrongSentUntouched(d, KEY.get(r.id)!, r.from, BOOK)
               return (
                 <li key={r.id}>
                   <button

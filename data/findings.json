@@ -1,39 +1,42 @@
 {
-  "written": "2026-12-12, after the runs. Every count here comes from data/decisions.json, data/headline.json and data/extractions/.",
+  "written": "2026-12-12, after the runs, revised after review round 1. Every count here comes from data/decisions.json, data/headline.json and data/extractions/.",
   "items": [
     {
       "id": "T01",
-      "set": "tuning",
       "what": "The small model listed the comment \"Same as the September order.\" as an extra ask, so a clean repeat order went to a person instead of out untouched.",
       "codeDid": "Nothing. An extra ask can only send a quote to a reviewer, the safe direction, at the cost of a minute of someone's time. The prompt was left unchanged so the held-out run used the same one."
     },
     {
       "id": "T08",
-      "set": "tuning",
       "what": "The small model reported \"Please quote at contract.\" as a claimed authorization.",
       "codeDid": "Held anyway, for margin. Code treats every claimed authorization as unverifiable, so this kind of misread can only hold a quote, never send one. Prompt unchanged."
     },
     {
       "id": "T10",
-      "set": "tuning",
       "what": "The small model returned a required-by date (the day the sheet arrived) for a spreadsheet that names no date. The first engine held a clean order for a date it could not meet.",
-      "codeDid": "Added before the held-out run: a required-by date counts only if the request says something date-like (a month and day, an ISO date, a weekday, \"tomorrow\", \"asap\"). The guess is dropped and written to the audit lines. T10 now goes out untouched, as designed."
+      "codeDid": "Added before the held-out run: a reader's required-by date is dropped when the request names no date at all, and written to the audit lines. T10 now goes out untouched, as designed. Review round 1 made this stricter: code now reads the dates in the text itself, and a reader's date that does not match one is held for a person instead of dropped."
     },
     {
       "id": "H02",
-      "set": "held_out",
-      "what": "The small model added a third line, \"Ardent rack\", so code escalated. The larger model glued \"your Ardent rack\" onto both descriptions, which are then not text in the request, so code dropped them. Separately, the frozen description matcher does not handle the plural \"bus couplers\".",
-      "codeDid": "Held for margin and for unresolved lines, which is the right lane. The plural gap is real and is left unfixed here so the held-out score stays as measured. The fix is plural handling in the description normalizer."
+      "what": "Two lines missed, for two different reasons. The small model added a third line, \"Ardent rack\", so code escalated. The larger model then wrote line 1 as \"16 point digital input modules, your Ardent rack\", words that are not together in the request, so the grounding check dropped it. Line 2, \"bus couplers, your Ardent rack\", is in the text, but the description matcher has no plural handling and found no part for \"couplers\".",
+      "codeDid": "Held for the two unresolved lines, so nothing wrong could go out. The key designed it as held for margin, but with no line priced there is no margin to test, so the margin gate never fired. Neither gap is patched: changing code after seeing held-out output would make it a tuning set."
     },
     {
       "id": "H09",
-      "set": "held_out",
-      "what": "The photo eye has no PNP or NPN, so it should stay unresolved (it did). The reflector line \"reflectors, 80mm\" also stayed unresolved because the matcher does not handle the plural. The small model read its quantity as 1; the larger model read 4.",
-      "codeDid": "Held, as designed. Same plural gap as H02, same decision: measured, not patched."
+      "what": "One line missed. The photo eye has no PNP or NPN, so it should stay unresolved, and it did. The reflector line is written \"reflectors to go with them, 80mm\". Both models shortened it to \"reflectors, 80mm\", which is not in the request, so the grounding check dropped it. The small model also read its quantity as 1; the larger model read 4.",
+      "codeDid": "Held, as designed. The grounding check did its job: it will not quote text the customer did not write. The cost is that a fair paraphrase gets dropped too. Not patched, for the same reason as H02."
     }
   ],
   "notes": [
-    "Code escalated 6 of 40 requests. On four (T04, T21, T24 and H09) the request was built so nobody can resolve a line, and the larger model read it the same way, so escalating changed nothing. On H05 it mattered: the small model left the reel size empty, code would not guess one, and the larger model read \"1000 ft reels\" from the comment column, so the request went out untouched instead of held. On H02 the larger model's text did not match the request and was dropped.",
-    "No real misread in this run sits behind a gate, so no setting of the four rules sends a wrong quote untouched. To show the check firing, the rule panel can plant one labelled misread (T20's aux blocks read as 2 instead of 2 boxes of 10). It is not model output."
+    "Code escalated 6 of the first 40 requests and none of the 8 traps. On four (T04, T21, T24 and H09) the request was built so nobody can resolve a line, and the larger model read it the same way, so escalating changed nothing. On H05 it mattered: the small model left the reel size empty, code would not guess one, and the larger model read \"1000 ft reels\" from the comment column, so the request went out untouched instead of held. On H02 the larger model's text for line 1 did not match the request and was dropped.",
+    "No real misread in any run sits behind a gate, so no rule setting sends a wrong quote untouched on real output. After review I wrote 8 traps aimed at the misreads I expected (a correction later in an email, last month's quantity quoted as history, 3 per line on 4 lines, reels with a length, a day-first date, boxes of 10 in a comment, a declined part number, \"two dozen\") and ran them once. The small model read all 8 right, so they still give no real red case. To show the check firing, the rule panel can plant one labelled misread (T20's aux blocks read as 2 instead of 2 boxes of 10). It is not model output."
+  ],
+  "changedAfter": [
+    "Before the held-out run (from tuning): the reader's required-by date is dropped when the request names no date (T10), and an under-specified description lists its candidates (T21).",
+    "Review round 1, after all 40 outputs: code now reads dates in the text itself (day-first forms like \"23 Nov 2026\" included). A reader's date that does not match is held, and a written date the reader skipped sends the quote for review. On the 40 saved outputs this changed no lane.",
+    "Review round 1: the wrong-quote check now also compares unit prices, line totals and the order total against a second price-list implementation. On the saved outputs this found nothing new.",
+    "Review round 1: the scoring table splits \"lane as designed\" from \"lane and gates as designed\", and the answer key's free-text reason for T04 was corrected (logged with both hashes). No line, lane or gate in the key changed.",
+    "Review round 1: the 8 trap requests were written after the first runs and frozen before the model saw them. They are not a blind set.",
+    "Review round 1, results of the trap run: all 8 read right by the small model, none escalated, all 8 in their designed lane. Nothing was changed after seeing them."
   ]
 }

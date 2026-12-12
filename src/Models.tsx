@@ -1,4 +1,6 @@
-import { HEADLINE, RECORDS, REQUESTS, ROW_BY_ID } from './data.ts'
+import { useState } from 'react'
+import { HEADLINE, RECORDS, REQUESTS, ROW_BY_ID, SET_LABEL } from './data.ts'
+import { useNarrow } from './Queue.tsx'
 import { PROMPT_VERSION, SYSTEM_PROMPT } from './engine/prompt.ts'
 import { LaneChip, fmtSecs } from './ui.tsx'
 
@@ -15,6 +17,10 @@ export function Models({ onOpen }: { onOpen: (id: string) => void }) {
   const large = recs.filter((r) => r.escalation).map((r) => r.escalation!.call)
   const smallModel = small[0]?.model ?? ''
   const largeModel = large[0]?.model ?? 'none'
+  // On a phone, 48 cards is a long scroll; show the escalated ones first.
+  const narrow = useNarrow()
+  const [showAll, setShowAll] = useState(false)
+  const rows = narrow && !showAll ? recs.filter((r) => r.escalation) : recs
 
   return (
     <div className="models">
@@ -28,6 +34,7 @@ export function Models({ onOpen }: { onOpen: (id: string) => void }) {
         This mirrors the split InstaLILY describes for its Small Data Center (a large model for hard reasoning, a small one for routine work)
         at the smallest scale. These are not InstaLILY's models. Real model output, run on Dec 12, 2026. The mini PC was shared with
         other jobs: times for T01 to T21 are wall-clock and include waiting in line; the rest are the model's own time as Ollama reports it.
+        The trap set ran later the same day with the same model and prompt.
         Tokens in for the larger model include about 7,000 tokens the Claude Code CLI adds on its own.
       </p>
       <div className="scroll-x">
@@ -44,7 +51,7 @@ export function Models({ onOpen }: { onOpen: (id: string) => void }) {
             </tr>
           </thead>
           <tbody>
-            {recs.map((r) => {
+            {rows.map((r) => {
               const row = ROW_BY_ID.get(r.requestId)!
               const changed = row.smallOnly && row.smallOnly.lane !== row.decision.lane
               return (
@@ -53,7 +60,7 @@ export function Models({ onOpen }: { onOpen: (id: string) => void }) {
                     <button type="button" className="linkish mono" onClick={() => onOpen(r.requestId)}>
                       {r.requestId}
                     </button>
-                    {r.set === 'held_out' && <span className="ho">held-out</span>}
+                    {r.set !== 'tuning' && <span className="ho">{SET_LABEL[r.set].toLowerCase()}</span>}
                   </div></td>
                   <td data-label="Small model" className="num mono"><div className="cell">
                     {fmtSecs(r.small.ms)}
@@ -79,6 +86,11 @@ export function Models({ onOpen }: { onOpen: (id: string) => void }) {
           </tbody>
         </table>
       </div>
+      {narrow && (
+        <button type="button" className="more" onClick={() => setShowAll(!showAll)} aria-expanded={showAll}>
+          {showAll ? `Show only the ${a.escalated} escalated` : `Showing the ${a.escalated} escalated. Show all ${a.requests}`}
+        </button>
+      )}
       <details className="fold">
         <summary>The prompt both models got (version {PROMPT_VERSION})</summary>
         <pre className="json">{SYSTEM_PROMPT}</pre>

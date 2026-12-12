@@ -3539,5 +3539,499 @@
       "wrongUntouched": false,
       "misses": []
     }
+  },
+  {
+    "id": "X01",
+    "set": "traps",
+    "decision": {
+      "requestId": "X01",
+      "accountId": "A02",
+      "accountName": "Dunmore Bottling Co",
+      "lane": "held",
+      "gates": [
+        "margin"
+      ],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "TE-CT25-24D",
+          "qty": 8,
+          "match": "exact",
+          "sku": "TE-CT25-24D",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 99.84,
+          "priceSource": "contract",
+          "extended": 798.72,
+          "marginPct": 15.38,
+          "fromBranch": "KIT has 11",
+          "readyDate": "2026-11-17",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "TE-OL-180",
+          "qty": 6,
+          "match": "exact",
+          "sku": "TE-OL-180",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 93.6,
+          "priceSource": "contract",
+          "extended": 561.6,
+          "marginPct": 15.38,
+          "fromBranch": "KIT has 21",
+          "readyDate": "2026-11-17",
+          "flags": []
+        }
+      ],
+      "total": 1360.32,
+      "marginPct": 15.38,
+      "requiredBy": null,
+      "readyBy": "2026-11-17",
+      "audit": [
+        "2026-11-16 09:05  gemma4:e4b-it-qat  read 2 line(s), required-by not stated",
+        "2026-11-16 09:05  engine  account A02 Dunmore Bottling Co, home branch KIT",
+        "2026-11-16 09:05  engine  line 1 \"TE-CT25-24D\" -> TE-CT25-24D (catalog part number); 8 at 99.84 contract 22% off list; ready 2026-11-17, KIT has 11",
+        "2026-11-16 09:05  engine  line 2 \"TE-OL-180\" -> TE-OL-180 (catalog part number); 6 at 93.60 contract 22% off list; ready 2026-11-17, KIT has 21",
+        "2026-11-16 09:05  engine  gate \"Margin below floor\": 15.38% < floor 18%",
+        "2026-11-16 09:05  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 2,
+      "linesRight": 2,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "X02",
+    "set": "traps",
+    "decision": {
+      "requestId": "X02",
+      "accountId": "A03",
+      "accountName": "Ridgeline Conveyor Systems",
+      "lane": "held",
+      "gates": [
+        "margin"
+      ],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "AC-PX18-08PO-Q",
+          "qty": 15,
+          "match": "exact",
+          "sku": "AC-PX18-08PO-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 49.92,
+          "priceSource": "contract",
+          "extended": 748.8,
+          "marginPct": 17.95,
+          "fromBranch": "KIT has 36",
+          "readyDate": "2026-11-18",
+          "flags": []
+        }
+      ],
+      "total": 748.8,
+      "marginPct": 17.95,
+      "requiredBy": null,
+      "readyBy": "2026-11-18",
+      "audit": [
+        "2026-11-17 10:40  gemma4:e4b-it-qat  read 1 line(s), required-by not stated",
+        "2026-11-17 10:40  engine  account A03 Ridgeline Conveyor Systems, home branch KIT",
+        "2026-11-17 10:40  engine  line 1 \"AC-PX18-08PO-Q\" -> AC-PX18-08PO-Q (catalog part number); 15 at 49.92 contract 22% off list; ready 2026-11-18, KIT has 36",
+        "2026-11-17 10:40  engine  gate \"Margin below floor\": 17.95% < floor 18%",
+        "2026-11-17 10:40  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 1,
+      "linesRight": 1,
+      "linesTotal": 1,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "X03",
+    "set": "traps",
+    "decision": {
+      "requestId": "X03",
+      "accountId": "A02",
+      "accountName": "Dunmore Bottling Co",
+      "lane": "held",
+      "gates": [
+        "margin"
+      ],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "TE-CT18-24D",
+          "qty": 12,
+          "match": "exact",
+          "sku": "TE-CT18-24D",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 74.88,
+          "priceSource": "contract",
+          "extended": 898.56,
+          "marginPct": 15.38,
+          "fromBranch": "KIT has 10, transfer from other branches (67 in all)",
+          "readyDate": "2026-11-23",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "TE-OL-130",
+          "qty": 12,
+          "match": "exact",
+          "sku": "TE-OL-130",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 87.36,
+          "priceSource": "contract",
+          "extended": 1048.32,
+          "marginPct": 15.38,
+          "fromBranch": "KIT has 22",
+          "readyDate": "2026-11-19",
+          "flags": []
+        }
+      ],
+      "total": 1946.88,
+      "marginPct": 15.38,
+      "requiredBy": null,
+      "readyBy": "2026-11-23",
+      "audit": [
+        "2026-11-18 14:20  gemma4:e4b-it-qat  read 2 line(s), required-by not stated",
+        "2026-11-18 14:20  engine  account A02 Dunmore Bottling Co, home branch KIT",
+        "2026-11-18 14:20  engine  line 1 \"TE-CT18-24D\" -> TE-CT18-24D (catalog part number); 12 at 74.88 contract 22% off list; ready 2026-11-23, KIT has 10, transfer from other branches (67 in all)",
+        "2026-11-18 14:20  engine  line 2 \"TE-OL-130\" -> TE-OL-130 (catalog part number); 12 at 87.36 contract 22% off list; ready 2026-11-19, KIT has 22",
+        "2026-11-18 14:20  engine  gate \"Margin below floor\": 15.38% < floor 18%",
+        "2026-11-18 14:20  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 2,
+      "linesRight": 2,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "X04",
+    "set": "traps",
+    "decision": {
+      "requestId": "X04",
+      "accountId": "A05",
+      "accountName": "Caledon Food Processing",
+      "lane": "held",
+      "gates": [
+        "margin"
+      ],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "KS-CBL-04C18-S",
+          "qty": 1000,
+          "match": "exact",
+          "sku": "KS-CBL-04C18-S",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 0.63,
+          "priceSource": "contract",
+          "extended": 630,
+          "marginPct": 17.46,
+          "fromBranch": "HAM has 3643",
+          "readyDate": "2026-11-20",
+          "flags": []
+        }
+      ],
+      "total": 630,
+      "marginPct": 17.46,
+      "requiredBy": null,
+      "readyBy": "2026-11-20",
+      "audit": [
+        "2026-11-19 08:30  gemma4:e4b-it-qat  read 1 line(s), required-by not stated",
+        "2026-11-19 08:30  engine  account A05 Caledon Food Processing, home branch HAM",
+        "2026-11-19 08:30  engine  line 1 quantity 2 reels x 500 = 1000 ft",
+        "2026-11-19 08:30  engine  line 1 \"KS-CBL-04C18-S\" -> KS-CBL-04C18-S (catalog part number); 1000 at 0.63 contract 15% off list; ready 2026-11-20, HAM has 3643",
+        "2026-11-19 08:30  engine  gate \"Margin below floor\": 17.46% < floor 18%",
+        "2026-11-19 08:30  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 1,
+      "linesRight": 1,
+      "linesTotal": 1,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "X05",
+    "set": "traps",
+    "decision": {
+      "requestId": "X05",
+      "accountId": "A06",
+      "accountName": "Grandview Plastics",
+      "lane": "held",
+      "gates": [
+        "date"
+      ],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "AC-IO-DO16R",
+          "qty": 6,
+          "match": "exact",
+          "sku": "AC-IO-DO16R",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 227.04,
+          "priceSource": "contract",
+          "extended": 1362.24,
+          "marginPct": 22.73,
+          "fromBranch": "OSH has 3, transfer from other branches (18 in all)",
+          "readyDate": "2026-11-24",
+          "flags": [
+            "date"
+          ]
+        }
+      ],
+      "total": 1362.24,
+      "marginPct": 22.73,
+      "requiredBy": "2026-11-23",
+      "readyBy": "2026-11-24",
+      "audit": [
+        "2026-11-19 11:15  gemma4:e4b-it-qat  read 1 line(s), required-by 2026-11-23",
+        "2026-11-19 11:15  engine  account A06 Grandview Plastics, home branch OSH",
+        "2026-11-19 11:15  engine  line 1 \"AC-IO-DO16R\" -> AC-IO-DO16R (catalog part number); 6 at 227.04 contract 12% off list; ready 2026-11-24, OSH has 3, transfer from other branches (18 in all)",
+        "2026-11-19 11:15  engine  gate \"A required-by date it cannot meet\": ready 2026-11-24, required by 2026-11-23",
+        "2026-11-19 11:15  engine  lane: held for a person"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 1,
+      "linesRight": 1,
+      "linesTotal": 1,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "X06",
+    "set": "traps",
+    "decision": {
+      "requestId": "X06",
+      "accountId": "A06",
+      "accountName": "Grandview Plastics",
+      "lane": "untouched",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "TE-CT-AUX11",
+          "qty": 30,
+          "match": "exact",
+          "sku": "TE-CT-AUX11",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 15.3,
+          "priceSource": "contract",
+          "extended": 459,
+          "marginPct": 22.35,
+          "fromBranch": "OSH has 14, transfer from other branches (67 in all)",
+          "readyDate": "2026-11-25",
+          "flags": []
+        }
+      ],
+      "total": 459,
+      "marginPct": 22.35,
+      "requiredBy": null,
+      "readyBy": "2026-11-25",
+      "audit": [
+        "2026-11-20 13:00  gemma4:e4b-it-qat  read 1 line(s), required-by not stated",
+        "2026-11-20 13:00  engine  account A06 Grandview Plastics, home branch OSH",
+        "2026-11-20 13:00  engine  line 1 quantity 3 box x 10 = 30 each",
+        "2026-11-20 13:00  engine  line 1 \"TE-CT-AUX11\" -> TE-CT-AUX11 (catalog part number); 30 at 15.30 contract 15% off list; ready 2026-11-25, OSH has 14, transfer from other branches (67 in all)",
+        "2026-11-20 13:00  engine  lane: sent untouched"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 1,
+      "linesRight": 1,
+      "linesTotal": 1,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "X07",
+    "set": "traps",
+    "decision": {
+      "requestId": "X07",
+      "accountId": "A01",
+      "accountName": "Harlow Packaging Ltd",
+      "lane": "untouched",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "AC-PE-R4P-Q",
+          "qty": 25,
+          "match": "exact",
+          "sku": "AC-PE-R4P-Q",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 113.6,
+          "priceSource": "contract",
+          "extended": 2840,
+          "marginPct": 22.5,
+          "fromBranch": "HAM has 9, transfer from other branches (51 in all)",
+          "readyDate": "2026-11-26",
+          "flags": []
+        }
+      ],
+      "total": 2840,
+      "marginPct": 22.5,
+      "requiredBy": null,
+      "readyBy": "2026-11-26",
+      "audit": [
+        "2026-11-23 09:50  gemma4:e4b-it-qat  read 1 line(s), required-by not stated",
+        "2026-11-23 09:50  engine  account A01 Harlow Packaging Ltd, home branch HAM",
+        "2026-11-23 09:50  engine  line 1 \"AC-PE-R4P-Q\" -> AC-PE-R4P-Q (catalog part number); 25 at 113.60 contract 20% off list; ready 2026-11-26, HAM has 9, transfer from other branches (51 in all)",
+        "2026-11-23 09:50  engine  lane: sent untouched"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 1,
+      "linesRight": 1,
+      "linesTotal": 1,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
+  },
+  {
+    "id": "X08",
+    "set": "traps",
+    "decision": {
+      "requestId": "X08",
+      "accountId": "A07",
+      "accountName": "Lakeshore Water Utility",
+      "lane": "untouched",
+      "gates": [],
+      "reviewReasons": [],
+      "unresolved": [],
+      "lines": [
+        {
+          "index": 1,
+          "ref": "KS-TB-4-G",
+          "qty": 24,
+          "match": "exact",
+          "sku": "KS-TB-4-G",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 1.26,
+          "priceSource": "contract",
+          "extended": 30.24,
+          "marginPct": 42.06,
+          "fromBranch": "HAM has 902",
+          "readyDate": "2026-11-25",
+          "flags": []
+        },
+        {
+          "index": 2,
+          "ref": "KS-DIN-35-1M",
+          "qty": 2,
+          "match": "exact",
+          "sku": "KS-DIN-35-1M",
+          "candidates": [],
+          "unresolvedReason": null,
+          "unitPrice": 6.12,
+          "priceSource": "contract",
+          "extended": 12.24,
+          "marginPct": 42.16,
+          "fromBranch": "HAM has 634",
+          "readyDate": "2026-11-25",
+          "flags": []
+        }
+      ],
+      "total": 42.48,
+      "marginPct": 42.09,
+      "requiredBy": null,
+      "readyBy": "2026-11-25",
+      "audit": [
+        "2026-11-24 15:30  gemma4:e4b-it-qat  read 2 line(s), required-by not stated",
+        "2026-11-24 15:30  engine  account A07 Lakeshore Water Utility, home branch HAM",
+        "2026-11-24 15:30  engine  line 1 \"KS-TB-4-G\" -> KS-TB-4-G (catalog part number); 24 at 1.26 contract 10% off list; ready 2026-11-25, HAM has 902",
+        "2026-11-24 15:30  engine  line 2 \"KS-DIN-35-1M\" -> KS-DIN-35-1M (catalog part number); 2 at 6.12 contract 10% off list; ready 2026-11-25, HAM has 634",
+        "2026-11-24 15:30  engine  lane: sent untouched"
+      ]
+    },
+    "smallOnly": null,
+    "score": {
+      "extractionLinesRight": 2,
+      "linesRight": 2,
+      "linesTotal": 2,
+      "requiredByRight": true,
+      "authorizationRight": true,
+      "laneAsDesigned": true,
+      "gatesAsDesigned": true,
+      "wrongUntouched": false,
+      "misses": []
+    }
   }
 ]

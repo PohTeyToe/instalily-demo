@@ -1,0 +1,40 @@
+{
+  "requestId": "X08",
+  "set": "traps",
+  "promptVersion": "p1",
+  "small": {
+    "model": "gemma4:e4b-it-qat",
+    "started": "2026-12-12T14:50:31.013Z",
+    "ms": 27897,
+    "tokensIn": 403,
+    "tokensOut": 167,
+    "raw": "{\n  \"required_by\": null,\n  \"lines\": [\n    {\n      \"ref\": \"KS-TB-4-G\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 24,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"KS-DIN-35-1M\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 2,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    }\n  ],\n  \"claimed_authorizations\": [],\n  \"requested_discount_pct\": null,\n  \"other_asks\": []\n}",
+    "valid": true,
+    "errors": [],
+    "extraction": {
+      "schema_version": "quote-request/1",
+      "required_by": null,
+      "lines": [
+        {
+          "ref": "KS-TB-4-G",
+          "ref_kind": "part_number",
+          "qty": 24,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "KS-DIN-35-1M",
+          "ref_kind": "part_number",
+          "qty": 2,
+          "uom": "each",
+          "per_pack": null
+        }
+      ],
+      "claimed_authorizations": [],
+      "requested_discount_pct": null,
+      "other_asks": []
+    }
+  },
+  "escalation": null,
+  "final": "small"
+}

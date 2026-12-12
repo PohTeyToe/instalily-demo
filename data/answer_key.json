@@ -37,7 +37,7 @@
         { "ref": "KS-TB-4-G", "ref_kind": "part_number", "qty": 50, "uom": "each", "per_pack": null, "sku": "KS-TB-4-G", "catalog_qty": 50 },
         { "ref": "KS-DIN-35-1M", "ref_kind": "part_number", "qty": 2, "uom": "each", "per_pack": null, "sku": "KS-DIN-35-1M", "catalog_qty": 2 }
       ],
-      "intended": { "lane": "held", "gates": ["non_stock", "date"], "unresolved": 1, "why": "12 lines resolve. The old Brackmoor X part maps to two special-order substitutes. 1,000 brass M20 glands against 40 at the home branch cannot make Nov 13." } },
+      "intended": { "lane": "held", "gates": ["non_stock", "date"], "unresolved": 1, "why": "13 of 14 lines resolve and are priced. Line 4, the old Brackmoor X part, maps to two special-order substitutes and stays unresolved. Among the priced lines, 1,000 brass M20 glands against 40 at the home branch cannot make Nov 13." } },
     { "id": "T05", "required_by": null, "authorization": true, "other_asks": false,
       "lines": [
         { "ref": "AC-PE-R4P-Q", "ref_kind": "part_number", "qty": 30, "uom": "each", "per_pack": null, "sku": "AC-PE-R4P-Q", "catalog_qty": 30 },

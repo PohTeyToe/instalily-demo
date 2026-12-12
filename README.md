@@ -3,8 +3,9 @@
 A one-page quote desk for a made-up industrial distributor. A small model reads each inbound
 request into typed lines. Plain code matches every line to a part, prices it, checks branch stock
 against the required-by date, applies six gates, and puts the request in one of three lanes: sent
-untouched, sent after review, or held with the reason. A rule panel replays all 40 requests in the
-browser when a rule moves, and refuses any change that would send a wrong quote untouched.
+untouched, sent after review, or held with the reason. A rule panel replays every request in the
+browser when you propose a rule change. The change reaches the queue only through Apply, which is
+refused while it would send a quote the answer key says is wrong.
 
 The six gates and the approval panel's shape come from InstaLILY's public Win and Control pages.
 The distributor, parts, prices, accounts and requests are made up. This is not InstaLILY's product,
@@ -18,7 +19,7 @@ Built by Abdallah Safi (github.com/PohTeyToe).
 npm install
 npm run dev        # http://localhost:5173
 npm test           # engine tests, answer-key consistency, the no-wrong-quote invariant
-npm run build      # type-check and build to dist/
+npm run build      # runs the tests, then type-checks and builds to dist/
 npm run preview    # serve dist/
 ```
 
@@ -29,7 +30,7 @@ Rebuilding the data (only needed to re-run the models):
 ```bash
 node scripts/gen-catalog.ts          # made-up catalog, stock, accounts, cross-references
 node scripts/check-key.ts tuning     # the answer key's own lines land where designed
-OLLAMA_URL=http://localhost:11434 node scripts/run-models.ts tuning   # needs Ollama + gemma4:e4b-it-qat and the claude CLI
+OLLAMA_URL=http://localhost:11434 node scripts/run-models.ts tuning   # or held_out, traps; needs Ollama + gemma4:e4b-it-qat and the claude CLI
 node scripts/build-decisions.ts      # decisions.json and headline.json from saved extractions
 ```
 
@@ -42,8 +43,9 @@ node scripts/build-decisions.ts      # decisions.json and headline.json from sav
   cross-reference, then a description match that must fit exactly one item. A reference that is not
   in the request text is dropped, so a model that "fixes" a typo cannot slip a guess through. Boxes
   and reels need a stated count. Contract price, then volume tier, then list. Ready date from home
-  branch stock, a transfer, or the vendor lead time.
-- **Lanes.** Held if any of the six gates fires or a line cannot be resolved. Sent after review if a
+  branch stock, a transfer, or the vendor lead time. The reader's required-by date must match a
+  date code reads in the text (`src/engine/dates.ts`); if it does not, a person decides.
+- **Lanes.** Held if any of the six gates fires or something cannot be resolved. Sent after review if a
   line matched by description or substitute, a unit was converted, or the customer asked for
   something the engine does not price. Otherwise sent untouched.
 - **Small model first.** Code escalates to the larger model only when the small model's output
@@ -57,40 +59,68 @@ model output or computed.
 - Real: InstaLILY's published gate list and wording (quoted, linked), the model outputs in
   `data/extractions/`, and the code.
 - Made up (`mock: true`): Kestrel Industrial Supply, its parts, stock, accounts, the competitor
-  brands Brackmoor and Quellen, and all 40 requests. No real brand or part number appears.
-- Written before any run: the requests and the answer key. The key's SHA-256 is in
-  `data/run_log.json` and the first commit holds both files.
+  brands Brackmoor and Quellen, and all 48 requests. No real brand or part number appears.
+- Written before any run: the first 40 requests and their answer key. The key's SHA-256 is in
+  `data/run_log.json` and the first commit holds both files. The 8 traps and their key came later
+  and have their own hash and commit.
+- Planted (`data/planted.json`, off by default): one wrong reading of T20, labelled on the page.
 
-## Results (run 2026-12-12)
+## Results (runs 2026-12-12)
 
-| Set | Requests | Lines resolved right | Lane as designed | Wrong, sent untouched |
-| --- | --- | --- | --- | --- |
-| Tuning | 28 | 81/81 | 26/28 | 0 |
-| Held-out | 12 | 30/33 | 11/12 | 0 |
+| Set | Requests | Lines resolved right | Lane as designed | Lane and gates as designed | Wrong, sent untouched |
+| --- | --- | --- | --- | --- | --- |
+| Tuning | 28 | 81/81 | 27/28 | 26/28 | 0 |
+| Held-out | 12 | 30/33 | 12/12 | 11/12 | 0 |
+| Traps | 8 | 11/11 | 8/8 | 8/8 | 0 |
 
-The small model (`gemma4:e4b-it-qat`) handled 34 of 40 alone. Code escalated 6 to Claude Sonnet
-5.5, and escalation changed the lane on one (H05: the larger model read "1000 ft reels"). Every miss
-is listed on the page with what code did about it. The two held-out line misses (H02 "bus couplers",
-H09 "reflectors") come from the description matcher having no plural handling. They are left as
-measured, since fixing them after seeing the held-out set would make it a tuning set.
+The small model (`gemma4:e4b-it-qat`) handled 42 of 48 alone. Code escalated 6 of the first 40 to
+Claude Sonnet 5.5 and none of the traps. Escalation changed the lane on one (H05: the larger model
+read "1000 ft reels"). The three held-out line misses have three causes, all on the page:
+
+- H02 line 1: the larger model wrote "16 point digital input modules, your Ardent rack", which is not
+  in the request, so the grounding check dropped it.
+- H02 line 2: "bus couplers" is in the request, but the description matcher has no plural handling.
+- H09 line 2: both models shortened "reflectors to go with them, 80mm" to "reflectors, 80mm", which
+  is not in the request, so the grounding check dropped it.
+
+All three stay held, so nothing wrong goes out. None is patched: changing code after seeing the
+held-out output would turn it into a tuning set.
+
+The 8 traps were written after the first runs and the first review, aimed at misreads I expected (a
+correction later in an email, last month's quantity quoted as history, a per-line multiplier, reels
+with a length, a day-first date, boxes of 10 in a comment, a declined part number, "two dozen").
+They were frozen in their own commit before the model saw them and run once. The small model read
+all 8 right. They are not a blind set.
+
+## Changed after seeing outputs
+
+The page lists these in one place ("Changed after seeing outputs", under How it was checked):
+
+- From tuning, before the held-out run: a reader's date is dropped when the request names no date
+  (T10), and an under-specified description lists its candidates (T21).
+- Review round 1: code reads dates in the text itself; a reader's date that does not match is held,
+  and a written date the reader skipped sends the quote for review. No lane on the 40 changed.
+- Review round 1: the wrong-quote check compares unit prices, line totals and the order total
+  against a second price-list implementation. Nothing new found.
+- Review round 1: the scoring splits lane from lane-and-gates, and T04's free-text reason in the key
+  was corrected (both hashes in `data/run_log.json`).
 
 ## Cut from the brief
 
-- **No real red case.** No model misread in this run got past a gate, so no rule move produces a
-  wrong untouched quote on its own. The page has a "plant a misread" switch that swaps one line of
-  T20's real reading for a wrong one, labelled on screen as not model output, to show the check
-  blocking. `tests/invariant.test.ts` checks both: zero wrong at the shipped rules, and exactly T20
-  wrong at a 15% floor with the plant.
-- **CI never ran.** `.github/workflows/ci.yml` is in the repo but this repo has no remote yet.
-  `npm test` and `npm run build` pass locally.
-- **Browser check is not a committed test.** The desktop and 390px click-through was done by hand
-  with `playwright-cli`, not as a Playwright spec in the repo.
+- **No real red case.** No model misread in any run got past a gate, the traps included, so no
+  rule change produces a wrong untouched quote on real output. The page has a "plant a misread"
+  switch that swaps one line of T20's real reading for a wrong one, labelled on screen as not model
+  output, to show Apply being refused. `tests/invariant.test.ts` checks both: zero wrong at the
+  shipped rules, and exactly T20 wrong at a 15% floor with the plant.
+- **CI has not run.** `.github/workflows/ci.yml` runs `npm run build` (tests first) on each push,
+  but the repo has not been pushed yet.
+- **Browser check is not a committed test.** The desktop and 390px click-through was done with
+  `playwright-cli`, not as a Playwright spec in the repo.
 - **Not built:** scans and handwriting, ERP writeback, chasing quiet quotes, built-to-spec
   estimates, and mining standing rules from quote history.
 - **Timing is rough.** The small model ran on a shared 6-core mini PC with no GPU. T01 to T21 times
   are wall-clock and include waiting in line behind other jobs.
-- **Prompt not tuned.** Version `p1` ran on all 40. Two engine changes came out of tuning (the date
-  guard and listing candidates for an under-specified description); both are in the run log.
+- **Prompt not tuned.** Version `p1` ran on all 48.
 
 ## Layout
 
