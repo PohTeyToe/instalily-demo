@@ -1,0 +1,82 @@
+{
+  "requestId": "T25",
+  "set": "tuning",
+  "promptVersion": "p1",
+  "small": {
+    "model": "gemma4:e4b-it-qat",
+    "started": "2026-12-12T14:12:37.088Z",
+    "ms": 71417,
+    "tokensIn": 519,
+    "tokensOut": 532,
+    "raw": "{\n  \"required_by\": null,\n  \"lines\": [\n    {\n      \"ref\": \"TE-CT18-24D\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 6,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"TE-OL-180\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 6,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"AC-IO-DI16\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 4,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"AC-IO-AO4\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 2,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"AC-PX18-08PO-C2\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 10,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"KS-CS-M12-4R-05\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 10,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"KS-CBL-02C18-S\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 500,\n      \"uom\": \"ft\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"KS-GL-075NPT-N\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 40,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    }\n  ],\n  \"claimed_authorizations\": [],\n  \"requested_discount_pct\": null,\n  \"other_asks\": []\n}",
+    "valid": true,
+    "errors": [],
+    "extraction": {
+      "schema_version": "quote-request/1",
+      "required_by": null,
+      "lines": [
+        {
+          "ref": "TE-CT18-24D",
+          "ref_kind": "part_number",
+          "qty": 6,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "TE-OL-180",
+          "ref_kind": "part_number",
+          "qty": 6,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "AC-IO-DI16",
+          "ref_kind": "part_number",
+          "qty": 4,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "AC-IO-AO4",
+          "ref_kind": "part_number",
+          "qty": 2,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "AC-PX18-08PO-C2",
+          "ref_kind": "part_number",
+          "qty": 10,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "KS-CS-M12-4R-05",
+          "ref_kind": "part_number",
+          "qty": 10,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "KS-CBL-02C18-S",
+          "ref_kind": "part_number",
+          "qty": 500,
+          "uom": "ft",
+          "per_pack": null
+        },
+        {
+          "ref": "KS-GL-075NPT-N",
+          "ref_kind": "part_number",
+          "qty": 40,
+          "uom": "each",
+          "per_pack": null
+        }
+      ],
+      "claimed_authorizations": [],
+      "requested_discount_pct": null,
+      "other_asks": []
+    }
+  },
+  "escalation": null,
+  "final": "small"
+}

@@ -1,0 +1,243 @@
+{
+  "requestId": "T04",
+  "set": "tuning",
+  "promptVersion": "p1",
+  "small": {
+    "model": "gemma4:e4b-it-qat",
+    "started": "2026-12-12T13:29:10.162Z",
+    "ms": 192024,
+    "tokensIn": 832,
+    "tokensOut": 903,
+    "raw": "{\n  \"required_by\": \"2026-11-13\",\n  \"lines\": [\n    {\n      \"ref\": \"AC-PX18-08PO-Q\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 12,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"AC-PX12-04PO-Q\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 12,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"BK-1808-N-Q\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 6,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"BK-3015-N-X\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 4,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"AC-PE-D30P-Q\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 8,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"KS-CS-M12-4S-05\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 24,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"KS-CS-M12-4R-02\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 24,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"TE-CT18-24D\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 6,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"TE-OL-180\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 6,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"TE-CT-AUX11\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 6,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"KS-GL-M20-B\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 1000,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"KS-LN-M20\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 500,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"KS-TB-4-G\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 50,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"KS-DIN-35-1M\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 2,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    }\n  ],\n  \"claimed_authorizations\": [],\n  \"requested_discount_pct\": null,\n  \"other_asks\": []\n}",
+    "valid": true,
+    "errors": [],
+    "extraction": {
+      "schema_version": "quote-request/1",
+      "required_by": "2026-11-13",
+      "lines": [
+        {
+          "ref": "AC-PX18-08PO-Q",
+          "ref_kind": "part_number",
+          "qty": 12,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "AC-PX12-04PO-Q",
+          "ref_kind": "part_number",
+          "qty": 12,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "BK-1808-N-Q",
+          "ref_kind": "part_number",
+          "qty": 6,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "BK-3015-N-X",
+          "ref_kind": "part_number",
+          "qty": 4,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "AC-PE-D30P-Q",
+          "ref_kind": "part_number",
+          "qty": 8,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "KS-CS-M12-4S-05",
+          "ref_kind": "part_number",
+          "qty": 24,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "KS-CS-M12-4R-02",
+          "ref_kind": "part_number",
+          "qty": 24,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "TE-CT18-24D",
+          "ref_kind": "part_number",
+          "qty": 6,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "TE-OL-180",
+          "ref_kind": "part_number",
+          "qty": 6,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "TE-CT-AUX11",
+          "ref_kind": "part_number",
+          "qty": 6,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "KS-GL-M20-B",
+          "ref_kind": "part_number",
+          "qty": 1000,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "KS-LN-M20",
+          "ref_kind": "part_number",
+          "qty": 500,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "KS-TB-4-G",
+          "ref_kind": "part_number",
+          "qty": 50,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "KS-DIN-35-1M",
+          "ref_kind": "part_number",
+          "qty": 2,
+          "uom": "each",
+          "per_pack": null
+        }
+      ],
+      "claimed_authorizations": [],
+      "requested_discount_pct": null,
+      "other_asks": []
+    }
+  },
+  "escalation": {
+    "reason": "unresolved: line 4: Brackmoor BK-3015-N-X maps to 2 possible substitutes",
+    "call": {
+      "model": "claude-sonnet-5-5",
+      "started": "2026-12-12T13:32:22.186Z",
+      "ms": 6450,
+      "tokensIn": 8523,
+      "tokensOut": 829,
+      "raw": "{\"required_by\":\"2026-11-13\",\"lines\":[{\"ref\":\"AC-PX18-08PO-Q\",\"ref_kind\":\"part_number\",\"qty\":12,\"uom\":\"each\",\"per_pack\":null},{\"ref\":\"AC-PX12-04PO-Q\",\"ref_kind\":\"part_number\",\"qty\":12,\"uom\":\"each\",\"per_pack\":null},{\"ref\":\"BK-1808-N-Q\",\"ref_kind\":\"part_number\",\"qty\":6,\"uom\":\"each\",\"per_pack\":null},{\"ref\":\"BK-3015-N-X\",\"ref_kind\":\"part_number\",\"qty\":4,\"uom\":\"each\",\"per_pack\":null},{\"ref\":\"AC-PE-D30P-Q\",\"ref_kind\":\"part_number\",\"qty\":8,\"uom\":\"each\",\"per_pack\":null},{\"ref\":\"KS-CS-M12-4S-05\",\"ref_kind\":\"part_number\",\"qty\":24,\"uom\":\"each\",\"per_pack\":null},{\"ref\":\"KS-CS-M12-4R-02\",\"ref_kind\":\"part_number\",\"qty\":24,\"uom\":\"each\",\"per_pack\":null},{\"ref\":\"TE-CT18-24D\",\"ref_kind\":\"part_number\",\"qty\":6,\"uom\":\"each\",\"per_pack\":null},{\"ref\":\"TE-OL-180\",\"ref_kind\":\"part_number\",\"qty\":6,\"uom\":\"each\",\"per_pack\":null},{\"ref\":\"TE-CT-AUX11\",\"ref_kind\":\"part_number\",\"qty\":6,\"uom\":\"each\",\"per_pack\":null},{\"ref\":\"KS-GL-M20-B\",\"ref_kind\":\"part_number\",\"qty\":1000,\"uom\":\"each\",\"per_pack\":null},{\"ref\":\"KS-LN-M20\",\"ref_kind\":\"part_number\",\"qty\":500,\"uom\":\"each\",\"per_pack\":null},{\"ref\":\"KS-TB-4-G\",\"ref_kind\":\"part_number\",\"qty\":50,\"uom\":\"each\",\"per_pack\":null},{\"ref\":\"KS-DIN-35-1M\",\"ref_kind\":\"part_number\",\"qty\":2,\"uom\":\"each\",\"per_pack\":null}],\"claimed_authorizations\":[],\"requested_discount_pct\":null,\"other_asks\":[]}",
+      "valid": true,
+      "errors": [],
+      "extraction": {
+        "schema_version": "quote-request/1",
+        "required_by": "2026-11-13",
+        "lines": [
+          {
+            "ref": "AC-PX18-08PO-Q",
+            "ref_kind": "part_number",
+            "qty": 12,
+            "uom": "each",
+            "per_pack": null
+          },
+          {
+            "ref": "AC-PX12-04PO-Q",
+            "ref_kind": "part_number",
+            "qty": 12,
+            "uom": "each",
+            "per_pack": null
+          },
+          {
+            "ref": "BK-1808-N-Q",
+            "ref_kind": "part_number",
+            "qty": 6,
+            "uom": "each",
+            "per_pack": null
+          },
+          {
+            "ref": "BK-3015-N-X",
+            "ref_kind": "part_number",
+            "qty": 4,
+            "uom": "each",
+            "per_pack": null
+          },
+          {
+            "ref": "AC-PE-D30P-Q",
+            "ref_kind": "part_number",
+            "qty": 8,
+            "uom": "each",
+            "per_pack": null
+          },
+          {
+            "ref": "KS-CS-M12-4S-05",
+            "ref_kind": "part_number",
+            "qty": 24,
+            "uom": "each",
+            "per_pack": null
+          },
+          {
+            "ref": "KS-CS-M12-4R-02",
+            "ref_kind": "part_number",
+            "qty": 24,
+            "uom": "each",
+            "per_pack": null
+          },
+          {
+            "ref": "TE-CT18-24D",
+            "ref_kind": "part_number",
+            "qty": 6,
+            "uom": "each",
+            "per_pack": null
+          },
+          {
+            "ref": "TE-OL-180",
+            "ref_kind": "part_number",
+            "qty": 6,
+            "uom": "each",
+            "per_pack": null
+          },
+          {
+            "ref": "TE-CT-AUX11",
+            "ref_kind": "part_number",
+            "qty": 6,
+            "uom": "each",
+            "per_pack": null
+          },
+          {
+            "ref": "KS-GL-M20-B",
+            "ref_kind": "part_number",
+            "qty": 1000,
+            "uom": "each",
+            "per_pack": null
+          },
+          {
+            "ref": "KS-LN-M20",
+            "ref_kind": "part_number",
+            "qty": 500,
+            "uom": "each",
+            "per_pack": null
+          },
+          {
+            "ref": "KS-TB-4-G",
+            "ref_kind": "part_number",
+            "qty": 50,
+            "uom": "each",
+            "per_pack": null
+          },
+          {
+            "ref": "KS-DIN-35-1M",
+            "ref_kind": "part_number",
+            "qty": 2,
+            "uom": "each",
+            "per_pack": null
+          }
+        ],
+        "claimed_authorizations": [],
+        "requested_discount_pct": null,
+        "other_asks": []
+      }
+    }
+  },
+  "final": "large"
+}

@@ -1,0 +1,65 @@
+{
+  "requestId": "T21",
+  "set": "tuning",
+  "promptVersion": "p1",
+  "small": {
+    "model": "gemma4:e4b-it-qat",
+    "started": "2026-12-12T13:42:20.137Z",
+    "ms": 89552,
+    "tokensIn": 384,
+    "tokensOut": 123,
+    "raw": "{\n  \"required_by\": \"2026-11-13\",\n  \"lines\": [\n    {\n      \"ref\": \"contactors 40A\",\n      \"ref_kind\": \"description\",\n      \"qty\": 5,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    }\n  ],\n  \"claimed_authorizations\": [],\n  \"requested_discount_pct\": null,\n  \"other_asks\": [\n    \"asap\"\n  ]\n}",
+    "valid": true,
+    "errors": [],
+    "extraction": {
+      "schema_version": "quote-request/1",
+      "required_by": "2026-11-13",
+      "lines": [
+        {
+          "ref": "contactors 40A",
+          "ref_kind": "description",
+          "qty": 5,
+          "uom": "each",
+          "per_pack": null
+        }
+      ],
+      "claimed_authorizations": [],
+      "requested_discount_pct": null,
+      "other_asks": [
+        "asap"
+      ]
+    }
+  },
+  "escalation": {
+    "reason": "unresolved: line 1: no catalog item fits the description",
+    "call": {
+      "model": "claude-sonnet-5-5",
+      "started": "2026-12-12T13:43:49.689Z",
+      "ms": 3170,
+      "tokensIn": 7931,
+      "tokensOut": 205,
+      "raw": "{\"required_by\":null,\"lines\":[{\"ref\":\"contactors 40A\",\"ref_kind\":\"description\",\"qty\":5,\"uom\":\"each\",\"per_pack\":null}],\"claimed_authorizations\":[],\"requested_discount_pct\":null,\"other_asks\":[\"asap delivery\"]}",
+      "valid": true,
+      "errors": [],
+      "extraction": {
+        "schema_version": "quote-request/1",
+        "required_by": null,
+        "lines": [
+          {
+            "ref": "contactors 40A",
+            "ref_kind": "description",
+            "qty": 5,
+            "uom": "each",
+            "per_pack": null
+          }
+        ],
+        "claimed_authorizations": [],
+        "requested_discount_pct": null,
+        "other_asks": [
+          "asap delivery"
+        ]
+      }
+    }
+  },
+  "final": "large"
+}

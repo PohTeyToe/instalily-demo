@@ -1,0 +1,68 @@
+{
+  "requestId": "T10",
+  "set": "tuning",
+  "promptVersion": "p1",
+  "small": {
+    "model": "gemma4:e4b-it-qat",
+    "started": "2026-12-12T13:35:24.383Z",
+    "ms": 51217,
+    "tokensIn": 443,
+    "tokensOut": 398,
+    "raw": "{\n  \"required_by\": \"2026-11-06\",\n  \"lines\": [\n    {\n      \"ref\": \"AC-IO-BUS\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 2,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"AC-IO-PS24\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 2,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"AC-IO-DI16\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 6,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"AC-IO-DO16T\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 4,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"AC-IO-AI8\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 2,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"AC-IO-END\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 2,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    }\n  ],\n  \"claimed_authorizations\": [],\n  \"requested_discount_pct\": null,\n  \"other_asks\": []\n}",
+    "valid": true,
+    "errors": [],
+    "extraction": {
+      "schema_version": "quote-request/1",
+      "required_by": "2026-11-06",
+      "lines": [
+        {
+          "ref": "AC-IO-BUS",
+          "ref_kind": "part_number",
+          "qty": 2,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "AC-IO-PS24",
+          "ref_kind": "part_number",
+          "qty": 2,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "AC-IO-DI16",
+          "ref_kind": "part_number",
+          "qty": 6,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "AC-IO-DO16T",
+          "ref_kind": "part_number",
+          "qty": 4,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "AC-IO-AI8",
+          "ref_kind": "part_number",
+          "qty": 2,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "AC-IO-END",
+          "ref_kind": "part_number",
+          "qty": 2,
+          "uom": "each",
+          "per_pack": null
+        }
+      ],
+      "claimed_authorizations": [],
+      "requested_discount_pct": null,
+      "other_asks": []
+    }
+  },
+  "escalation": null,
+  "final": "small"
+}

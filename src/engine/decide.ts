@@ -33,6 +33,7 @@ export interface Indexed {
   xrefByPn: Map<string, XrefRow>
   accounts: Account[]
   live: CatalogItem[]
+  vocab: Set<string>
 }
 
 export function indexWorld(w: World): Indexed {
@@ -42,6 +43,7 @@ export function indexWorld(w: World): Indexed {
     xrefByPn: new Map(w.xref.map((x) => [normalizePn(x.pn), x])),
     accounts: w.accounts,
     live: w.catalog.filter((c) => !c.discontinued),
+    vocab: new Set(w.catalog.flatMap((c) => c.match)),
   }
 }
 
@@ -135,6 +137,13 @@ export function resolveRef(line: ExtractedLine, idx: Indexed): Resolution {
     return { match: 'description', item: fits[0], candidates: [], reason: null, via: `description has ${fits[0].match.join(', ')}` }
   }
   if (fits.length === 0) {
+    // Under-specified: every spec the customer gave fits these items, but
+    // they left something out (a coil voltage, an output type).
+    const spec = [...tokens].filter((t) => idx.vocab.has(t))
+    const partial = idx.live.filter((c) => spec.includes(c.match[0]) && spec.every((t) => c.match.includes(t)) && !c.match.includes('legacy'))
+    if (partial.length > 0) {
+      return { match: 'none', item: null, candidates: partial.map((f) => f.sku), reason: `description fits ${partial.length} catalog items`, via: 'description' }
+    }
     return { match: 'none', item: null, candidates: [], reason: 'no catalog item fits the description', via: 'description' }
   }
   return { match: 'none', item: null, candidates: fits.map((f) => f.sku), reason: `description fits ${fits.length} catalog items`, via: 'description' }
@@ -177,12 +186,24 @@ export function grounded(ref: string, body: string): boolean {
   return squash(body).includes(squash(ref))
 }
 
+// A required-by date only counts if the request says something date-like.
+const DATE_WORDS =
+  /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\b|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}\/\d{1,2}\b|\b(mon|tues|wednes|thurs|fri|satur|sun)day\b|\b(today|tomorrow|tonight|asap|eod|eow)\b|\bend of (the )?(day|week|month)\b|\bnext week\b/i
+export function mentionsDate(text: string): boolean {
+  return DATE_WORDS.test(text)
+}
+
 // ---- the decision ----
 
-export function decide(req: QuoteRequest, ex: Extraction, idx: Indexed, rules: Rules, reader = 'reader'): Decision {
+export function decide(req: QuoteRequest, exIn: Extraction, idx: Indexed, rules: Rules, reader = 'reader'): Decision {
   const account = accountFor(req.from, idx.accounts)
   const home: BranchId = account?.branch ?? 'HAM'
   const audit: string[] = []
+  let ex = exIn
+  if (ex.required_by && !mentionsDate(`${req.subject}\n${req.body}`)) {
+    audit.push(`${req.received.slice(0, 16).replace('T', ' ')}  engine  reader returned required-by ${ex.required_by} but the request names no date; ignored`)
+    ex = { ...ex, required_by: null }
+  }
   const gates = new Set<GateId>()
   const review: string[] = []
   const unresolved: string[] = []

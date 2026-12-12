@@ -1,0 +1,33 @@
+{
+  "requestId": "T16",
+  "set": "tuning",
+  "promptVersion": "p1",
+  "small": {
+    "model": "gemma4:e4b-it-qat",
+    "started": "2026-12-12T13:38:31.471Z",
+    "ms": 47671,
+    "tokensIn": 405,
+    "tokensOut": 111,
+    "raw": "{\n  \"required_by\": null,\n  \"lines\": [\n    {\n      \"ref\": \"KS-GL-M16-N\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 3,\n      \"uom\": \"box\",\n      \"per_pack\": 50\n    }\n  ],\n  \"claimed_authorizations\": [],\n  \"requested_discount_pct\": null,\n  \"other_asks\": []\n}",
+    "valid": true,
+    "errors": [],
+    "extraction": {
+      "schema_version": "quote-request/1",
+      "required_by": null,
+      "lines": [
+        {
+          "ref": "KS-GL-M16-N",
+          "ref_kind": "part_number",
+          "qty": 3,
+          "uom": "box",
+          "per_pack": 50
+        }
+      ],
+      "claimed_authorizations": [],
+      "requested_discount_pct": null,
+      "other_asks": []
+    }
+  },
+  "escalation": null,
+  "final": "small"
+}

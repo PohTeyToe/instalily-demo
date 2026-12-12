@@ -1,0 +1,43 @@
+{
+  "requestId": "T12",
+  "set": "tuning",
+  "promptVersion": "p1",
+  "small": {
+    "model": "gemma4:e4b-it-qat",
+    "started": "2026-12-12T13:36:31.997Z",
+    "ms": 26577,
+    "tokensIn": 451,
+    "tokensOut": 193,
+    "raw": "{\n  \"required_by\": null,\n  \"lines\": [\n    {\n      \"ref\": \"AC-IO-RTD4\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 60,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"AC-IO-AI8\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 10,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    }\n  ],\n  \"claimed_authorizations\": [],\n  \"requested_discount_pct\": null,\n  \"other_asks\": [\n    \"Delivery can be staggered\",\n    \"Please reference project PS3-2026 on the quote\"\n  ]\n}",
+    "valid": true,
+    "errors": [],
+    "extraction": {
+      "schema_version": "quote-request/1",
+      "required_by": null,
+      "lines": [
+        {
+          "ref": "AC-IO-RTD4",
+          "ref_kind": "part_number",
+          "qty": 60,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "AC-IO-AI8",
+          "ref_kind": "part_number",
+          "qty": 10,
+          "uom": "each",
+          "per_pack": null
+        }
+      ],
+      "claimed_authorizations": [],
+      "requested_discount_pct": null,
+      "other_asks": [
+        "Delivery can be staggered",
+        "Please reference project PS3-2026 on the quote"
+      ]
+    }
+  },
+  "escalation": null,
+  "final": "small"
+}

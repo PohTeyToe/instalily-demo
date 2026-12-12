@@ -1,0 +1,47 @@
+{
+  "requestId": "T20",
+  "set": "tuning",
+  "promptVersion": "p1",
+  "small": {
+    "model": "gemma4:e4b-it-qat",
+    "started": "2026-12-12T13:41:07.172Z",
+    "ms": 72964,
+    "tokensIn": 435,
+    "tokensOut": 235,
+    "raw": "{\n  \"required_by\": \"2026-11-20\",\n  \"lines\": [\n    {\n      \"ref\": \"TE-CT32-24D\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 4,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"TE-OL-320\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 4,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"TE-CT-AUX11\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 2,\n      \"uom\": \"box\",\n      \"per_pack\": 10\n    }\n  ],\n  \"claimed_authorizations\": [],\n  \"requested_discount_pct\": null,\n  \"other_asks\": []\n}",
+    "valid": true,
+    "errors": [],
+    "extraction": {
+      "schema_version": "quote-request/1",
+      "required_by": "2026-11-20",
+      "lines": [
+        {
+          "ref": "TE-CT32-24D",
+          "ref_kind": "part_number",
+          "qty": 4,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "TE-OL-320",
+          "ref_kind": "part_number",
+          "qty": 4,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "TE-CT-AUX11",
+          "ref_kind": "part_number",
+          "qty": 2,
+          "uom": "box",
+          "per_pack": 10
+        }
+      ],
+      "claimed_authorizations": [],
+      "requested_discount_pct": null,
+      "other_asks": []
+    }
+  },
+  "escalation": null,
+  "final": "small"
+}

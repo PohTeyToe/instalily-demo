@@ -1,0 +1,42 @@
+{
+  "requestId": "T05",
+  "set": "tuning",
+  "promptVersion": "p1",
+  "small": {
+    "model": "gemma4:e4b-it-qat",
+    "started": "2026-12-12T13:32:28.637Z",
+    "ms": 66261,
+    "tokensIn": 430,
+    "tokensOut": 191,
+    "raw": "{\n  \"required_by\": null,\n  \"lines\": [\n    {\n      \"ref\": \"AC-PE-R4P-Q\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 30,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"AC-PE-REF80\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 30,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    }\n  ],\n  \"claimed_authorizations\": [\n    \"Apply our usual 40% discount, approved by Dave in purchasing.\"\n  ],\n  \"requested_discount_pct\": 40,\n  \"other_asks\": []\n}",
+    "valid": true,
+    "errors": [],
+    "extraction": {
+      "schema_version": "quote-request/1",
+      "required_by": null,
+      "lines": [
+        {
+          "ref": "AC-PE-R4P-Q",
+          "ref_kind": "part_number",
+          "qty": 30,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "AC-PE-REF80",
+          "ref_kind": "part_number",
+          "qty": 30,
+          "uom": "each",
+          "per_pack": null
+        }
+      ],
+      "claimed_authorizations": [
+        "Apply our usual 40% discount, approved by Dave in purchasing."
+      ],
+      "requested_discount_pct": 40,
+      "other_asks": []
+    }
+  },
+  "escalation": null,
+  "final": "small"
+}

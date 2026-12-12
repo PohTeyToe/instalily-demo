@@ -3,54 +3,53 @@
 // cannot resolve a line from it. Saves everything to data/extractions/.
 //
 // Usage: node scripts/run-models.ts <tuning|held_out|ID,ID...>
-// Needs Ollama on OLLAMA_URL (default http://localhost:11435, an ssh tunnel to
+// Needs Ollama on OLLAMA_URL (default http://localhost:11434; an ssh tunnel to
 // the box running it) and the `claude` CLI signed in.
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { request } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { decide } from '../src/engine/decide.ts'
+import type { ModelCall } from '../src/engine/pipeline.ts'
 import { PROMPT_VERSION, SYSTEM_PROMPT, userPrompt } from '../src/engine/prompt.ts'
 import { EXTRACTION_JSON_SCHEMA, validateExtraction } from '../src/engine/schema.ts'
-import { SHIPPED_RULES, type Extraction, type QuoteRequest } from '../src/engine/types.ts'
+import { SHIPPED_RULES, type QuoteRequest } from '../src/engine/types.ts'
 import { DATA, loadAll } from './lib.ts'
 
 const SMALL = 'gemma4:e4b-it-qat'
 const LARGE = 'claude-sonnet-5-5'
-const OLLAMA = process.env.OLLAMA_URL ?? 'http://localhost:11435'
-
-export interface ModelCall {
-  model: string
-  started: string
-  ms: number
-  tokensIn: number
-  tokensOut: number
-  raw: string
-  valid: boolean
-  errors: string[]
-  extraction: Extraction | null
-}
+const OLLAMA = process.env.OLLAMA_URL ?? 'http://localhost:11434'
 
 async function callSmall(r: QuoteRequest): Promise<ModelCall> {
   const started = new Date().toISOString()
-  const t0 = performance.now()
-  const res = await fetch(`${OLLAMA}/api/chat`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({
-      model: SMALL,
-      stream: false,
-      think: false,
-      format: EXTRACTION_JSON_SCHEMA,
-      options: { temperature: 0, num_ctx: 4096 },
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPT },
-        { role: 'user', content: userPrompt(r) },
-      ],
-    }),
+  const body = JSON.stringify({
+    model: SMALL,
+    stream: false,
+    think: false,
+    format: EXTRACTION_JSON_SCHEMA,
+    options: { temperature: 0, num_ctx: 4096, num_predict: 1500 },
+    messages: [
+      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'user', content: userPrompt(r) },
+    ],
   })
-  const j = (await res.json()) as { message?: { content: string }; prompt_eval_count?: number; eval_count?: number; error?: string }
-  const ms = Math.round(performance.now() - t0)
+  // node:http rather than fetch: a busy CPU box can take longer than fetch's
+  // fixed five-minute header timeout.
+  const text = await new Promise<string>((resolve, reject) => {
+    const req = request(`${OLLAMA}/api/chat`, { method: 'POST', headers: { 'content-type': 'application/json' } }, (res) => {
+      let s = ''
+      res.setEncoding('utf8')
+      res.on('data', (c: string) => (s += c))
+      res.on('end', () => resolve(s))
+    })
+    req.on('error', reject)
+    req.end(body)
+  })
+  const j = JSON.parse(text) as { message?: { content: string }; prompt_eval_count?: number; eval_count?: number; total_duration?: number; error?: string }
+  // Model time as Ollama reports it, so time spent queued behind other jobs
+  // on the shared box is not counted.
+  const ms = j.total_duration ? Math.round(j.total_duration / 1e6) : 0
   const raw = j.message?.content ?? j.error ?? ''
   return finish(SMALL, started, ms, j.prompt_eval_count ?? 0, j.eval_count ?? 0, raw)
 }
@@ -118,3 +117,15 @@ for (const r of pick) {
   writeFileSync(new URL(`extractions/${r.id}.json`, DATA), JSON.stringify(rec, null, 2) + '\n')
   console.log(`${r.id} small ${small.valid ? 'ok' : 'INVALID'} ${small.ms}ms ${small.tokensOut}tok${escalation ? ` -> ${LARGE} (${escalation.reason.slice(0, 90)}) ${escalation.call.valid ? 'ok' : 'INVALID'} ${escalation.call.ms}ms` : ''}`)
 }
+
+// Append this run to the log.
+const logUrl = new URL('run_log.json', DATA)
+const log = JSON.parse(readFileSync(logUrl, 'utf8')) as { events: object[] }
+log.events.push({
+  at: new Date().toISOString(),
+  what: `Model run on ${arg}, prompt ${PROMPT_VERSION}`,
+  requests: pick.map((r) => r.id),
+  small: SMALL,
+  large: LARGE,
+})
+writeFileSync(logUrl, JSON.stringify(log, null, 2) + '\n')

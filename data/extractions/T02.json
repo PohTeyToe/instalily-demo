@@ -1,0 +1,40 @@
+{
+  "requestId": "T02",
+  "set": "tuning",
+  "promptVersion": "p1",
+  "small": {
+    "model": "gemma4:e4b-it-qat",
+    "started": "2026-12-12T13:28:14.412Z",
+    "ms": 26819,
+    "tokensIn": 433,
+    "tokensOut": 164,
+    "raw": "{\n  \"required_by\": null,\n  \"lines\": [\n    {\n      \"ref\": \"QX-25-DC24\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 6,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"QXO-250\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 6,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    }\n  ],\n  \"claimed_authorizations\": [],\n  \"requested_discount_pct\": null,\n  \"other_asks\": []\n}",
+    "valid": true,
+    "errors": [],
+    "extraction": {
+      "schema_version": "quote-request/1",
+      "required_by": null,
+      "lines": [
+        {
+          "ref": "QX-25-DC24",
+          "ref_kind": "part_number",
+          "qty": 6,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "QXO-250",
+          "ref_kind": "part_number",
+          "qty": 6,
+          "uom": "each",
+          "per_pack": null
+        }
+      ],
+      "claimed_authorizations": [],
+      "requested_discount_pct": null,
+      "other_asks": []
+    }
+  },
+  "escalation": null,
+  "final": "small"
+}

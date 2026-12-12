@@ -1,0 +1,75 @@
+{
+  "requestId": "T24",
+  "set": "tuning",
+  "promptVersion": "p1",
+  "small": {
+    "model": "gemma4:e4b-it-qat",
+    "started": "2026-12-12T14:09:31.126Z",
+    "ms": 182997,
+    "tokensIn": 454,
+    "tokensOut": 177,
+    "raw": "{\n  \"required_by\": null,\n  \"lines\": [\n    {\n      \"ref\": \"AC-PX18-08P0-Q\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 16,\n      \"uom\": \"pcs\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"KS-CS-M12-4S-05\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 16,\n      \"uom\": \"pcs\",\n      \"per_pack\": null\n    }\n  ],\n  \"claimed_authorizations\": [],\n  \"requested_discount_pct\": null,\n  \"other_asks\": []\n}",
+    "valid": true,
+    "errors": [],
+    "extraction": {
+      "schema_version": "quote-request/1",
+      "required_by": null,
+      "lines": [
+        {
+          "ref": "AC-PX18-08P0-Q",
+          "ref_kind": "part_number",
+          "qty": 16,
+          "uom": "pcs",
+          "per_pack": null
+        },
+        {
+          "ref": "KS-CS-M12-4S-05",
+          "ref_kind": "part_number",
+          "qty": 16,
+          "uom": "pcs",
+          "per_pack": null
+        }
+      ],
+      "claimed_authorizations": [],
+      "requested_discount_pct": null,
+      "other_asks": []
+    }
+  },
+  "escalation": {
+    "reason": "unresolved: line 1: part number not in the catalog or the cross-reference table",
+    "call": {
+      "model": "claude-sonnet-5-5",
+      "started": "2026-12-12T14:12:34.127Z",
+      "ms": 2960,
+      "tokensIn": 8038,
+      "tokensOut": 262,
+      "raw": "{\"required_by\":null,\"lines\":[{\"ref\":\"AC-PX18-08P0-Q\",\"ref_kind\":\"part_number\",\"qty\":16,\"uom\":\"pcs\",\"per_pack\":null},{\"ref\":\"KS-CS-M12-4S-05\",\"ref_kind\":\"part_number\",\"qty\":16,\"uom\":\"pcs\",\"per_pack\":null}],\"claimed_authorizations\":[],\"requested_discount_pct\":null,\"other_asks\":[]}",
+      "valid": true,
+      "errors": [],
+      "extraction": {
+        "schema_version": "quote-request/1",
+        "required_by": null,
+        "lines": [
+          {
+            "ref": "AC-PX18-08P0-Q",
+            "ref_kind": "part_number",
+            "qty": 16,
+            "uom": "pcs",
+            "per_pack": null
+          },
+          {
+            "ref": "KS-CS-M12-4S-05",
+            "ref_kind": "part_number",
+            "qty": 16,
+            "uom": "pcs",
+            "per_pack": null
+          }
+        ],
+        "claimed_authorizations": [],
+        "requested_discount_pct": null,
+        "other_asks": []
+      }
+    }
+  },
+  "final": "large"
+}

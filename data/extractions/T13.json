@@ -1,0 +1,33 @@
+{
+  "requestId": "T13",
+  "set": "tuning",
+  "promptVersion": "p1",
+  "small": {
+    "model": "gemma4:e4b-it-qat",
+    "started": "2026-12-12T13:36:58.575Z",
+    "ms": 14542,
+    "tokensIn": 396,
+    "tokensOut": 110,
+    "raw": "{\n  \"required_by\": null,\n  \"lines\": [\n    {\n      \"ref\": \"4 conductor 18 AWG shielded control cable\",\n      \"ref_kind\": \"description\",\n      \"qty\": 150,\n      \"uom\": \"m\",\n      \"per_pack\": null\n    }\n  ],\n  \"claimed_authorizations\": [],\n  \"requested_discount_pct\": null,\n  \"other_asks\": []\n}",
+    "valid": true,
+    "errors": [],
+    "extraction": {
+      "schema_version": "quote-request/1",
+      "required_by": null,
+      "lines": [
+        {
+          "ref": "4 conductor 18 AWG shielded control cable",
+          "ref_kind": "description",
+          "qty": 150,
+          "uom": "m",
+          "per_pack": null
+        }
+      ],
+      "claimed_authorizations": [],
+      "requested_discount_pct": null,
+      "other_asks": []
+    }
+  },
+  "escalation": null,
+  "final": "small"
+}
