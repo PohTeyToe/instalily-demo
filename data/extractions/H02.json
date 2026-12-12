@@ -1,0 +1,82 @@
+{
+  "requestId": "H02",
+  "set": "held_out",
+  "promptVersion": "p1",
+  "small": {
+    "model": "gemma4:e4b-it-qat",
+    "started": "2026-12-12T14:16:18.574Z",
+    "ms": 38454,
+    "tokensIn": 423,
+    "tokensOut": 205,
+    "raw": "{\n  \"required_by\": null,\n  \"lines\": [\n    {\n      \"ref\": \"16 point digital input modules\",\n      \"ref_kind\": \"description\",\n      \"qty\": 6,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"bus couplers\",\n      \"ref_kind\": \"description\",\n      \"qty\": 2,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"Ardent rack\",\n      \"ref_kind\": \"description\",\n      \"qty\": 1,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    }\n  ],\n  \"claimed_authorizations\": [],\n  \"requested_discount_pct\": null,\n  \"other_asks\": []\n}",
+    "valid": true,
+    "errors": [],
+    "extraction": {
+      "schema_version": "quote-request/1",
+      "required_by": null,
+      "lines": [
+        {
+          "ref": "16 point digital input modules",
+          "ref_kind": "description",
+          "qty": 6,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "bus couplers",
+          "ref_kind": "description",
+          "qty": 2,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "Ardent rack",
+          "ref_kind": "description",
+          "qty": 1,
+          "uom": "each",
+          "per_pack": null
+        }
+      ],
+      "claimed_authorizations": [],
+      "requested_discount_pct": null,
+      "other_asks": []
+    }
+  },
+  "escalation": {
+    "reason": "unresolved: line 2: no catalog item fits the description; line 3: no catalog item fits the description",
+    "call": {
+      "model": "claude-sonnet-5-5",
+      "started": "2026-12-12T14:16:57.035Z",
+      "ms": 2656,
+      "tokensIn": 7992,
+      "tokensOut": 257,
+      "raw": "{\"required_by\":null,\"lines\":[{\"ref\":\"16 point digital input modules, your Ardent rack\",\"ref_kind\":\"description\",\"qty\":6,\"uom\":\"each\",\"per_pack\":null},{\"ref\":\"bus couplers, your Ardent rack\",\"ref_kind\":\"description\",\"qty\":2,\"uom\":\"each\",\"per_pack\":null}],\"claimed_authorizations\":[],\"requested_discount_pct\":null,\"other_asks\":[]}",
+      "valid": true,
+      "errors": [],
+      "extraction": {
+        "schema_version": "quote-request/1",
+        "required_by": null,
+        "lines": [
+          {
+            "ref": "16 point digital input modules, your Ardent rack",
+            "ref_kind": "description",
+            "qty": 6,
+            "uom": "each",
+            "per_pack": null
+          },
+          {
+            "ref": "bus couplers, your Ardent rack",
+            "ref_kind": "description",
+            "qty": 2,
+            "uom": "each",
+            "per_pack": null
+          }
+        ],
+        "claimed_authorizations": [],
+        "requested_discount_pct": null,
+        "other_asks": []
+      }
+    }
+  },
+  "final": "large"
+}

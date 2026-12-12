@@ -7,6 +7,42 @@
       "requests_sha256": "ec66e84b0e13b384bd7a954cf585875078994553671321bf8f8be86c90abc46b"
     },
     {
+      "at": "2026-12-12T13:43:49.689Z",
+      "what": "Model run on T01 to T21, prompt p1 (logged after the fact from the extraction files; the script did not yet append to this log)",
+      "requests": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21"
+      ],
+      "first_started": "2026-12-12T13:27:43.539Z",
+      "last_started": "2026-12-12T13:42:20.137Z",
+      "small": "gemma4:e4b-it-qat",
+      "large": "claude-sonnet-5-5",
+      "note": "Times for T01 to T21 are wall-clock and include waiting behind other jobs on the shared box. Later runs record Ollama's own model time."
+    },
+    {
+      "at": "2026-12-12T13:49:07Z",
+      "what": "T22 first attempt: the request was still running after five minutes on the shared box and the client gave up. The runner was switched to node:http and an output cap of 1,500 tokens, then T22 to T28 were run again. No prompt change."
+    },
+    {
       "at": "2026-12-12T14:15:22.709Z",
       "what": "Model run on T22,T23,T24,T25,T26,T27,T28, prompt p1",
       "requests": [
@@ -17,6 +53,30 @@
         "T26",
         "T27",
         "T28"
+      ],
+      "small": "gemma4:e4b-it-qat",
+      "large": "claude-sonnet-5-5"
+    },
+    {
+      "at": "2026-12-12T14:15:50Z",
+      "what": "Engine and prompt frozen (demo commit 0850428) before the held-out run. Changes made from tuning results: a required-by date counts only if the request mentions one (T10); an under-specified description lists its candidates (T21). Prompt unchanged (p1)."
+    },
+    {
+      "at": "2026-12-12T14:23:18.734Z",
+      "what": "Model run on held_out, prompt p1",
+      "requests": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12"
       ],
       "small": "gemma4:e4b-it-qat",
       "large": "claude-sonnet-5-5"

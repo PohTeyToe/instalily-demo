@@ -1,0 +1,40 @@
+{
+  "requestId": "H01",
+  "set": "held_out",
+  "promptVersion": "p1",
+  "small": {
+    "model": "gemma4:e4b-it-qat",
+    "started": "2026-12-12T14:15:51.212Z",
+    "ms": 27322,
+    "tokensIn": 417,
+    "tokensOut": 175,
+    "raw": "{\n  \"required_by\": null,\n  \"lines\": [\n    {\n      \"ref\": \"AC-PE-T15P-Q\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 12,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"KS-CS-M12-4S-10\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 12,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    }\n  ],\n  \"claimed_authorizations\": [],\n  \"requested_discount_pct\": null,\n  \"other_asks\": []\n}",
+    "valid": true,
+    "errors": [],
+    "extraction": {
+      "schema_version": "quote-request/1",
+      "required_by": null,
+      "lines": [
+        {
+          "ref": "AC-PE-T15P-Q",
+          "ref_kind": "part_number",
+          "qty": 12,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "KS-CS-M12-4S-10",
+          "ref_kind": "part_number",
+          "qty": 12,
+          "uom": "each",
+          "per_pack": null
+        }
+      ],
+      "claimed_authorizations": [],
+      "requested_discount_pct": null,
+      "other_asks": []
+    }
+  },
+  "escalation": null,
+  "final": "small"
+}

@@ -1,0 +1,96 @@
+{
+  "requestId": "H03",
+  "set": "held_out",
+  "promptVersion": "p1",
+  "small": {
+    "model": "gemma4:e4b-it-qat",
+    "started": "2026-12-12T14:16:59.693Z",
+    "ms": 99504,
+    "tokensIn": 592,
+    "tokensOut": 648,
+    "raw": "{\n  \"required_by\": \"2026-11-27\",\n  \"lines\": [\n    {\n      \"ref\": \"QX-18-DC24\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 8,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"QXO-180\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 8,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"QX-09-DC24\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 4,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"QXO-100\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 4,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"TE-CT-AUX11\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 8,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"AC-PX18-08PO-Q\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 12,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"KS-CS-M12-4S-05\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 12,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"KS-GL-M20-N\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 20,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"KS-LN-M20\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 20,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"KS-DIN-35-1M\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 4,\n      \"uom\": \"each\",\n      \"per_pack\": null\n    }\n  ],\n  \"claimed_authorizations\": [],\n  \"requested_discount_pct\": null,\n  \"other_asks\": []\n}",
+    "valid": true,
+    "errors": [],
+    "extraction": {
+      "schema_version": "quote-request/1",
+      "required_by": "2026-11-27",
+      "lines": [
+        {
+          "ref": "QX-18-DC24",
+          "ref_kind": "part_number",
+          "qty": 8,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "QXO-180",
+          "ref_kind": "part_number",
+          "qty": 8,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "QX-09-DC24",
+          "ref_kind": "part_number",
+          "qty": 4,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "QXO-100",
+          "ref_kind": "part_number",
+          "qty": 4,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "TE-CT-AUX11",
+          "ref_kind": "part_number",
+          "qty": 8,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "AC-PX18-08PO-Q",
+          "ref_kind": "part_number",
+          "qty": 12,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "KS-CS-M12-4S-05",
+          "ref_kind": "part_number",
+          "qty": 12,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "KS-GL-M20-N",
+          "ref_kind": "part_number",
+          "qty": 20,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "KS-LN-M20",
+          "ref_kind": "part_number",
+          "qty": 20,
+          "uom": "each",
+          "per_pack": null
+        },
+        {
+          "ref": "KS-DIN-35-1M",
+          "ref_kind": "part_number",
+          "qty": 4,
+          "uom": "each",
+          "per_pack": null
+        }
+      ],
+      "claimed_authorizations": [],
+      "requested_discount_pct": null,
+      "other_asks": []
+    }
+  },
+  "escalation": null,
+  "final": "small"
+}

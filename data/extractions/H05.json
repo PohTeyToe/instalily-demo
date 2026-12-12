@@ -1,0 +1,75 @@
+{
+  "requestId": "H05",
+  "set": "held_out",
+  "promptVersion": "p1",
+  "small": {
+    "model": "gemma4:e4b-it-qat",
+    "started": "2026-12-12T14:19:02.870Z",
+    "ms": 30320,
+    "tokensIn": 423,
+    "tokensOut": 176,
+    "raw": "{\n  \"required_by\": null,\n  \"lines\": [\n    {\n      \"ref\": \"KS-CBL-06C18-S\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 2,\n      \"uom\": \"reel\",\n      \"per_pack\": null\n    },\n    {\n      \"ref\": \"KS-CBL-02C18-S\",\n      \"ref_kind\": \"part_number\",\n      \"qty\": 500,\n      \"uom\": \"ft\",\n      \"per_pack\": null\n    }\n  ],\n  \"claimed_authorizations\": [],\n  \"requested_discount_pct\": null,\n  \"other_asks\": []\n}",
+    "valid": true,
+    "errors": [],
+    "extraction": {
+      "schema_version": "quote-request/1",
+      "required_by": null,
+      "lines": [
+        {
+          "ref": "KS-CBL-06C18-S",
+          "ref_kind": "part_number",
+          "qty": 2,
+          "uom": "reel",
+          "per_pack": null
+        },
+        {
+          "ref": "KS-CBL-02C18-S",
+          "ref_kind": "part_number",
+          "qty": 500,
+          "uom": "ft",
+          "per_pack": null
+        }
+      ],
+      "claimed_authorizations": [],
+      "requested_discount_pct": null,
+      "other_asks": []
+    }
+  },
+  "escalation": {
+    "reason": "unresolved: line 1: \"reel\" with no count per reel",
+    "call": {
+      "model": "claude-sonnet-5-5",
+      "started": "2026-12-12T14:19:33.192Z",
+      "ms": 2663,
+      "tokensIn": 7982,
+      "tokensOut": 259,
+      "raw": "{\"required_by\":null,\"lines\":[{\"ref\":\"KS-CBL-06C18-S\",\"ref_kind\":\"part_number\",\"qty\":2,\"uom\":\"reel\",\"per_pack\":1000},{\"ref\":\"KS-CBL-02C18-S\",\"ref_kind\":\"part_number\",\"qty\":500,\"uom\":\"ft\",\"per_pack\":null}],\"claimed_authorizations\":[],\"requested_discount_pct\":null,\"other_asks\":[]}",
+      "valid": true,
+      "errors": [],
+      "extraction": {
+        "schema_version": "quote-request/1",
+        "required_by": null,
+        "lines": [
+          {
+            "ref": "KS-CBL-06C18-S",
+            "ref_kind": "part_number",
+            "qty": 2,
+            "uom": "reel",
+            "per_pack": 1000
+          },
+          {
+            "ref": "KS-CBL-02C18-S",
+            "ref_kind": "part_number",
+            "qty": 500,
+            "uom": "ft",
+            "per_pack": null
+          }
+        ],
+        "claimed_authorizations": [],
+        "requested_discount_pct": null,
+        "other_asks": []
+      }
+    }
+  },
+  "final": "large"
+}
