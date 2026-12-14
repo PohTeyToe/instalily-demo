@@ -34,6 +34,7 @@ export const HEADLINE = headline as unknown as { rules: Rules; tuning: SetHeadli
 export const RUN_LOG = runLog as { events: { at: string; what: string; [k: string]: unknown }[] }
 export const FINDINGS = findings as Findings
 export const PLANTED = planted as { mock: true; requestId: string; what: string; why: string; extraction: Extraction }
+export const XREF = xref as XrefRow[]
 export const SKU = new Map(CATALOG.map((c) => [c.sku, c]))
 export const STOCK = new Map((stock as StockRow[]).map((s) => [s.sku, s]))
 

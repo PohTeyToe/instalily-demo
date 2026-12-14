@@ -35,7 +35,7 @@ export function Checks({ onOpen }: { onOpen: (id: string) => void }) {
         <span className="mono hash">{String(frozen.answer_key_sha256)}</span> ({frozen.at.replace('T', ' ').replace('Z', ' UTC')}).
         {traps && (
           <>
-            {' '}The 8 trap requests and their key came later, after the first runs and the first review, and were frozen before the model saw
+            {' '}The {HEADLINE.traps.requests} trap requests and their key came later, after the first runs and the first review, and were frozen before the model saw
             them (SHA-256 <span className="mono hash">{String(traps.traps_key_sha256)}</span>, {traps.at.replace('T', ' ').replace('Z', ' UTC')}).
             They target misreads I expected, so they are not a blind set.
           </>

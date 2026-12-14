@@ -100,6 +100,9 @@ export function whyWrongUntouched(d: Decision, k: KeyEntry, from: string, book: 
   }
   if (Math.abs(d.total - cents(total)) > 0.005) return `total ${d.total.toFixed(2)}; the lines add to ${cents(total).toFixed(2)}`
   if (k.required_by !== null && d.readyBy !== null && d.readyBy > k.required_by) return `ready ${d.readyBy}, the customer needs it by ${k.required_by}`
+  // an untouched quote can't carry a price claim or an extra ask the key says the request makes
+  if (k.authorization) return 'the request claims a price or approval nobody verified'
+  if (k.other_asks) return 'the request asks for something the quote does not answer'
   return null
 }
 

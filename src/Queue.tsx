@@ -29,6 +29,7 @@ export function Queue({
   decisions,
   rules,
   edited,
+  proposal,
   selected,
   onSelect,
 }: {
@@ -37,6 +38,8 @@ export function Queue({
   decisions: Map<string, Decision>
   rules: Rules
   edited: boolean
+  /** The board is showing a proposal that has not been applied. */
+  proposal: boolean
   selected: string | null
   onSelect: (id: string | null) => void
 }) {
@@ -61,9 +64,11 @@ export function Queue({
 
   return (
     <div className="queue" ref={topRef}>
-      {edited && (
+      {(edited || proposal) && (
         <p className="edited-note" role="status">
-          The queue is showing your edits from the rule panel below.
+          {proposal
+            ? 'The board shows your proposed rules. This queue keeps the rules in effect until you apply them.'
+            : 'The queue is showing the rules you applied.'}
         </p>
       )}
       {showList && (

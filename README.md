@@ -7,6 +7,10 @@ untouched, sent after review, or held with the reason. A rule panel replays ever
 browser when you propose a rule change. The change reaches the queue only through Apply, which is
 refused while it would send a quote the answer key says is wrong.
 
+The first screen is the board: all 48 requests land in their lanes on load, and the margin floor and
+order cap sliders beside it replay every request as you drag. Below it you can paste a request of
+your own, pick a sender, and watch it read, matched, priced, gated and placed on the board.
+
 The six gates and the approval panel's shape come from InstaLILY's public Win and Control pages.
 The distributor, parts, prices, accounts and requests are made up. This is not InstaLILY's product,
 models or data, and InstaLILY did not ask for it.
@@ -50,6 +54,31 @@ node scripts/build-decisions.ts      # decisions.json and headline.json from sav
   something the engine does not price. Otherwise sent untouched.
 - **Small model first.** Code escalates to the larger model only when the small model's output
   fails the schema or leaves a line unresolved.
+
+## Your own request
+
+The paste box uses `src/engine/reader.ts`, a plain parser, not a model. It fills the same
+`quote-request/1` contract the models filled, then the same engine and gates decide it under the rules
+on the board. Nothing you paste leaves the browser.
+
+It was written on 2026-12-13 against the 48 saved requests, so its results on them are no test of
+reading new text. Its first version put all but one in the designed lane and still sent two wrong
+quotes untouched: a table row number read as the quantity (T14) and a pack size in a comment (X06).
+`tests/reader.test.ts` caught both. Two Codex review rounds then found more than twenty pasted texts
+that went out untouched with a wrong quote: a thousands comma, a correction later in the text, a
+multiplier, a price written in the text, an unknown part beside a known one, a quantity in a table's
+notes column, and others. A coverage rule (every number and part-shaped token must be accounted for)
+closed the first round and the second round found its exemptions. So the reader no longer earns the
+untouched lane at all: pattern code can't vouch for free text, so its best lane is After review and a
+person checks every quote it reads. The coverage rule stays, and anything it can't account for (shown
+with a wavy underline) holds the request. The final hiring-manager read pasted "6 prox sensors and 25
+glands. actually scratch the prox" and the reader priced the prox. Now any request that changes itself
+("scratch", "make that", "instead") or names a day it can't pin ("next tues") holds too.
+`tests/reader.test.ts` checks that none of the 48 comes back untouched and every request the key holds
+is held.
+
+Apply's wrong-quote check covers the 48, which have an answer key. Your request has none, so it is
+on the board but outside that check; its tile says so.
 
 ## Real and mock
 
@@ -102,6 +131,8 @@ The page lists these in one place ("Changed after seeing outputs", under How it 
   and a written date the reader skipped sends the quote for review. No lane on the 40 changed.
 - Review round 1: the wrong-quote check compares unit prices, line totals and the order total
   against a second price-list implementation. Nothing new found.
+- Rebuild 2026-12-13: the wrong-quote check also fails an untouched quote when the key says the
+  request makes a price or approval claim or another ask. The saved runs still send 0 wrong.
 - Review round 1: the scoring splits lane from lane-and-gates, and T04's free-text reason in the key
   was corrected (both hashes in `data/run_log.json`).
 
@@ -116,6 +147,9 @@ The page lists these in one place ("Changed after seeing outputs", under How it 
   first run passed on 2026-12-12. It checks saved model output only and never calls a model.
 - **Browser check is not a committed test.** The desktop and 390px click-through was done with
   `playwright-cli`, not as a Playwright spec in the repo.
+- **The paste box is pattern code.** It reads part numbers, quantities, units, dates, discounts and
+  asks in the shapes the 48 use. It can misread wording it has not seen, which is why nothing it
+  reads goes out untouched.
 - **Not built:** scans and handwriting, ERP writeback, chasing quiet quotes, built-to-spec
   estimates, and mining standing rules from quote history.
 - **Timing is rough.** The small model ran on a shared 6-core mini PC with no GPU. T01 to T21 times
@@ -125,7 +159,7 @@ The page lists these in one place ("Changed after seeing outputs", under How it 
 ## Layout
 
 ```
-src/engine/   decision engine, schema, prompt, scoring, pipeline (shared by page, tests, scripts)
+src/engine/   decision engine, schema, prompt, scoring, pipeline, plain reader (shared by page, tests, scripts)
 src/          React page
 scripts/      data generation, model runs, decision build
 tests/        Vitest: engine, answer key, invariant

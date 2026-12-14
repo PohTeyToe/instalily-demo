@@ -56,7 +56,7 @@ export function RulesPanel({
             <span>Auto-send order cap</span>
             <output className="mono">{fmtMoney(rules.orderCap).replace('.00', '')}</output>
           </span>
-          <input aria-label="Auto-send order cap, dollars" type="range" min={5000} max={50000} step={1000} value={rules.orderCap} onChange={(e) => set('orderCap', Number(e.target.value))} />
+          <input aria-label="Auto-send order cap, dollars" type="range" min={1000} max={40000} step={500} value={rules.orderCap} onChange={(e) => set('orderCap', Number(e.target.value))} />
           <span className="ctl-note">Shipped at {fmtMoney(SHIPPED_RULES.orderCap).replace('.00', '')}. Above it, a quote is held.</span>
         </label>
         <label className="ctl ctl-check">
@@ -111,7 +111,7 @@ export function RulesPanel({
             Refused. This change would send {result.wrongUntouched} quote{result.wrongUntouched === 1 ? '' : 's'} out untouched that the answer key says {result.wrongUntouched === 1 ? 'is' : 'are'} wrong. The queue keeps the rules in effect.
           </p>
         ) : proposing ? (
-          <p className="safe">Safe to apply: no request would go out untouched with a wrong line, quantity, price or date.</p>
+          <p className="safe">Safe to apply: by the answer key, none of the {total} saved requests would go out untouched with a wrong line, quantity, price or date, or with a claim or ask left unanswered.</p>
         ) : null}
 
         {!proposing ? (

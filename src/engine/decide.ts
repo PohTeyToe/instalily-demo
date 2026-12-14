@@ -83,6 +83,7 @@ interface QtyResult {
 export function catalogQty(line: ExtractedLine, item: CatalogItem): QtyResult {
   const u = line.uom.trim().toLowerCase().replace(/\.$/, '')
   if (!(line.qty > 0)) return { qty: null, note: null, error: 'no usable quantity' }
+  if (u === 'unstated') return { qty: null, note: null, error: 'the request gives no quantity' }
   if (PACK.has(u)) {
     if (!line.per_pack) return { qty: null, note: null, error: `"${line.uom}" with no count per ${u}` }
     return { qty: line.qty * line.per_pack, note: `${line.qty} ${u} x ${line.per_pack}`, error: null }
@@ -220,6 +221,7 @@ export function decide(req: QuoteRequest, exIn: Extraction, idx: Indexed, rules:
   audit.push(`${at}  ${reader}  read ${ex.lines.length} line(s), required-by ${ex.required_by ?? 'not stated'}`)
   audit.push(`${at}  engine  account ${account ? `${account.id} ${account.name}` : `none for ${req.from.split('@')[1]}`}, home branch ${home}`)
 
+  const allocated = new Map<string, number>()
   const lines: LineDecision[] = ex.lines.map((ln, i) => {
     const base: LineDecision = {
       index: i + 1, ref: ln.ref, qty: ln.qty, match: 'none', sku: null, candidates: [], unresolvedReason: null,
@@ -270,7 +272,10 @@ export function decide(req: QuoteRequest, exIn: Extraction, idx: Indexed, rules:
     base.priceSource = p.source
     base.extended = r2(p.unit * q.qty)
     base.marginPct = r2(((p.unit - item.cost) / p.unit) * 100)
-    const rd = readyDate(item, q.qty, home, req.received, idx.stockBySku)
+    // two lines for the same part draw on the same stock
+    const drawn = (allocated.get(item.sku) ?? 0) + q.qty
+    allocated.set(item.sku, drawn)
+    const rd = readyDate(item, drawn, home, req.received, idx.stockBySku)
     base.readyDate = rd.date
     base.fromBranch = rd.from
     audit.push(`${at}  engine  line ${i + 1} "${ln.ref}" -> ${item.sku} (${res.via}); ${q.qty} at ${p.unit.toFixed(2)} ${p.note}; ready ${rd.date}, ${rd.from}`)
