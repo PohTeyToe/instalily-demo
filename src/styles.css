@@ -24,7 +24,18 @@ b, strong {font-weight:600}
 small {display:block; color:var(--dim); font-size:13px}
 :focus-visible {outline:3px solid #2360c9; outline-offset:4px}
 input[type=range], input[type=checkbox] {accent-color:var(--green); margin:0; cursor:pointer}
-input[type=range] {height:30px; width:100%}
+input[type=range] {height:30px; width:100%; background:transparent; appearance:none}
+input[type=range]::-webkit-slider-runnable-track {
+  height:8px; border-radius:8px; background:#bcd6c4;
+  background-image:repeating-linear-gradient(to right,transparent 0 calc(5% - 2px),#f6faf3aa calc(5% - 2px) 5%)
+}
+input[type=range]::-webkit-slider-thumb {
+  appearance:none; width:24px; height:24px; background:var(--green); border-radius:50%;
+  border:3px solid white; box-shadow:0 0 0 1px #639d76,0 2px 4px #36503a33; margin-top:-8px
+}
+input[type=range]:active::-webkit-slider-thumb {background:#123d2d}
+input[type=range]::-moz-range-track {height:8px; background:#bcd6c4; border-radius:8px}
+input[type=range]::-moz-range-thumb {width:19px; height:19px; background:var(--green); border:3px solid white; border-radius:50%}
 .wrap {width:min(1120px, 89%); margin:auto}
 .nav, nav, .wordmark, footer, .primary, .kicker, .label-row, .switch, .actions, .seg, .lever, .links, .tools, .sheet header {display:flex; align-items:center}
 .nav, footer, .label-row, .switch, .sheet header {justify-content:space-between}
@@ -189,7 +200,10 @@ details p, .breakdown p {margin-bottom:10px; font-size:14px; color:var(--dim)}
 .breakdown summary {display:flex; justify-content:space-between; align-items:baseline; gap:6px; font-size:14px}
 .breakdown summary:before {content:'+'}
 .breakdown details[open] summary:before {content:'−'}
-.breakdown summary b {margin-left:auto}
+.breakdown summary b {margin-left:auto; white-space:nowrap; flex:none}
+.breakdown summary span {min-width:0}
+.entry>span:nth-child(2) {font-variant-numeric:tabular-nums; overflow-wrap:normal}
+.unknown .text {margin-top:16px}
 .marked,.letter pre {font:inherit}
 pre {font:13px/1.6 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; margin:12px 0}
 mark {background:var(--mint); color:inherit; border-radius:4px}
@@ -200,7 +214,7 @@ mark {background:var(--mint); color:inherit; border-radius:4px}
 .legend mark {font-size:13px; padding:3px 6px}
 .links button {min-height:34px; padding:4px 9px}
 .spools {display:flex; align-items:center; justify-content:space-between; gap:8px; margin:auto 0; padding:15px 0}
-.spools div {display:grid; gap:8px; animation:show .4s}
+.spools div {display:grid; flex:1; font-size:15px; gap:8px; animation:show .4s}
 .spools b {font-size:22px; font-weight:500; letter-spacing:-.03em}
 .cable {width:48%; transition:transform .3s}
 .spools:has(.chip-untouched) .cable {transform:translateY(-7px) rotate(6deg)}
@@ -212,6 +226,7 @@ mark {background:var(--mint); color:inherit; border-radius:4px}
 .miss {display:flex; gap:14px; font-size:15px; align-items:baseline}
 .miss button {flex-shrink:0}
 .source {display:inline-block; margin-top:25px}
+footer nav a {white-space:nowrap}
 footer {padding:40px 0; gap:20px; font-size:15px}
 footer p {font-size:13px; margin-top:5px; color:var(--dim)}
 body:has(dialog[open]) {overflow:hidden}
@@ -270,6 +285,14 @@ dialog::backdrop {background:#10291f80}
   .spread {grid-template-columns:minmax(0,1fr); border-radius:17px; margin-top:24px}
   .outcomes {border-left:none; border-top:1px solid var(--edge)}
   .controls,.outcomes {padding:22px 17px; gap:15px}
+  .experiment .packing {order:-2}
+  .experiment .actions {order:-1; border:0; padding:0 0 16px; border-bottom:1px solid var(--edge)}
+  .experiment .actions .feedback {flex:1 1 100%}
+  .experiment .actions .primary {margin-left:auto}
+  .plant {padding:11px}
+  .plant small {font-size:12px}
+  .spools div {font-size:14px}
+  .spools .cable {width:41%}
   .slips {gap:1px}
   .slips i {height:23px; border-radius:1px}
   .actions {gap:11px; flex-wrap:wrap}
@@ -279,10 +302,12 @@ dialog::backdrop {background:#10291f80}
   .sheet header {padding:10px 15px; gap:8px}
   .sheet .kicker {font-size:10px}
   .shelf,.detail {padding:16px}
+  .sheet .close {flex:none}
+  .sheet .text {white-space:nowrap}
   .tools {flex-direction:column}
   .tools select {width:100%}
   .entry {grid-template-columns:1fr 1fr; gap:8px}
-  .entry span:first-child {grid-column:span 2}
+  .entry>span:first-child {grid-column:span 2}
   .kicker {font-size:11px}
   footer nav {flex-wrap:wrap}
 }

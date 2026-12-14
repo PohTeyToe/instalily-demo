@@ -98,7 +98,10 @@ export function whyWrongUntouched(d: Decision, k: KeyEntry, from: string, book: 
   let latest = ''
   let total = 0
   for (const l of d.lines) {
-    if (!l.readyDate || !l.fromBranch || !/^\d{4}-\d{2}-\d{2}$/.test(l.readyDate)) return `line ${l.index} has no verifiable ready date`
+    const date = new Date(l.readyDate + 'T00:00:00Z')
+    if (!l.readyDate || !l.fromBranch || !Number.isFinite(date.getTime()) || date.toISOString().slice(0,10) !== l.readyDate) {
+      return `line ${l.index} has no verifiable ready date`
+    }
     if (l.readyDate > latest) latest = l.readyDate
     const want = l.sku ? keyUnitPrice(l.sku, l.qty, from, book) : null
     if (want === null || l.unitPrice === null || l.extended === null) return `line ${l.index} has no price the key can check`

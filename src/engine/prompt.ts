@@ -1,4 +1,4 @@
-// The one prompt both models get. The page shows it, so it lives with the engine.
+// Both readers receive the same versioned instructions.
 import type { QuoteRequest } from './types.ts'
 
 export const PROMPT_VERSION = 'p1'

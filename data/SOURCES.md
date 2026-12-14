@@ -1,12 +1,12 @@
 # Data sources
 
 Everything in this folder is either collected from a public page (listed with the date it was read),
-made up for the demo (flagged `mock: true` in the records and labelled "Made up" on the page), real
+made up for the demo (flagged `mock: true` in the records and labelled "mock" on the page), real
 model output, or computed by code from the files above it.
 
 ## Collected: InstaLILY's public pages (read 2026-12-12)
 
-Used only as quoted rules and wording on the page. No InstaLILY code, data or model is used.
+The demo uses public rules, wording and a sample email. It uses no InstaLILY code, private data or models.
 
 | Source | What was used |
 |-|-|

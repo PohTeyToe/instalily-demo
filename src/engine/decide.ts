@@ -229,9 +229,9 @@ export function decide(req: QuoteRequest, exIn: Extraction, idx: Indexed, rules:
       unitPrice: null, priceSource: null, extended: null, marginPct: null, fromBranch: null, readyDate: null, flags: [],
     }
     // A part number inside a longer identifier isn't evidence for that part.
-    const written = ln.ref_kind === 'part_number'
-      ? partNumbers.has(ln.ref.toLowerCase())
-      : grounded(ln.ref, req.body)
+    const pn = normalizePn(ln.ref)
+    const isPart = ln.ref_kind === 'part_number' || idx.bySku.has(pn) || idx.xrefByPn.has(pn)
+    const written = isPart ? partNumbers.has(ln.ref.toLowerCase()) : grounded(ln.ref, req.body)
     if (!written) {
       base.unresolvedReason = 'the reader returned text that is not in the request'
       unresolved.push(`line ${i + 1}: "${ln.ref}" is not in the request text`)
