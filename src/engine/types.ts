@@ -11,6 +11,7 @@ export type Family =
   | 'cable'
   | 'gland'
   | 'terminal'
+  | 'mechanical'
 
 export interface CatalogItem {
   sku: string

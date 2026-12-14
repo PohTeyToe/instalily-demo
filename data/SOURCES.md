@@ -21,7 +21,7 @@ The demo uses public rules, wording and a sample email. It uses no InstaLILY cod
 
 | File | What | How |
 |-|-|-|
-| `catalog.json` | Kestrel Industrial Supply's 110 parts: list price, cost, stocked or special order, lead time, discontinued parts and their replacements. Makers "Ardent Controls", "Teslow Electric", "Kestrel" | `scripts/gen-catalog.ts`, deterministic |
+| `catalog.json` | Kestrel Industrial Supply's 114 parts: list price, cost, stocked or special order, lead time, discontinued parts and their replacements. Makers "Ardent Controls", "Teslow Electric", "Kestrel" | `scripts/gen-catalog.ts`, deterministic |
 | `stock.json` | On-hand stock at three branches (HAM, KIT, OSH) | Same script, seeded; brass M20 glands set thin on purpose |
 | `accounts.json` | 8 customer accounts with contract discounts by product family; one opened this month. Domains use the reserved `.example` suffix | Same script |
 | `xref.json` | Cross-references from two made-up competitor brands, "Brackmoor" and "Quellen", including approved substitutes and one part that maps to two substitutes | Same script |
@@ -51,5 +51,6 @@ The rule replay on the page recomputes decisions in the browser from `extraction
 
 `samples.json` contains the four line items in the illustrative inbound email on
 [InstaLILY Win](https://www.instalily.ai/lily-for-sales/win) under “The awkward twenty percent”
-(read 2026-12-14), plus three mock prompts for this catalog. The sample buyer has no account
-at the mock desk. The Win email is outside the scored requests. This demo never sends it to Win.
+(read 2026-12-14), plus three mock prompts for this catalog. Win shows its buyer with an account and its quote sent untouched. The printer starts with
+the same four lines from a buyer without an account at the mock desk. The returning buyer uses an
+existing mock account. All four new mechanical SKUs, inventory and prices are illustrative. The Win email is outside the scored requests. This demo never sends it to Win.

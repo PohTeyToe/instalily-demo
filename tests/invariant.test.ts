@@ -1,6 +1,7 @@
 // The check that blocks a release: under the shipped rules, decided from the
 // saved model output, no request goes out untouched with a wrong line,
 // quantity, price or date. Also: the page and data/decisions.json agree.
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { buildAll, decideRecord } from '../src/engine/pipeline.ts'
@@ -27,6 +28,15 @@ describe('no wrong quote is sent untouched', () => {
 })
 
 describe('data/decisions.json is current', () => {
+  it('preserves every decision, line, score and headline from the 48-request run at 9dad8ba', () => {
+    // Independent of the generated JSON so regenerating it cannot bless a changed result.
+    const run = buildAll(requests, records, key, idx)
+    expect(run.rows).toHaveLength(48)
+    expect(createHash('sha256').update(JSON.stringify(run)).digest('hex')).toBe(
+      'fd7218aec10ab355f87e131269272cbe52205474653941580250b00755b14594',
+    )
+  })
+
   it('matches a fresh build from the saved extractions', () => {
     const { rows } = buildAll(requests, records, key, idx)
     expect(JSON.parse(JSON.stringify(rows))).toEqual(decisions)

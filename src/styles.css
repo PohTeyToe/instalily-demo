@@ -55,7 +55,7 @@ nav a:hover, .under:hover, .kicker a:hover, .source:hover {color:var(--green); t
 .hero .kicker {justify-content:center}
 .hero>small {margin-top:8px; line-height:1.25; text-wrap:balance}
 h1,h2 {font-weight:500; letter-spacing:-.052em; line-height:1.1; text-wrap:balance}
-h1 {font-size:clamp(48px,5.1vw,78px); margin:14px 12px}
+h1 {font-size:clamp(40px,4.1vw,68px); margin:14px 12px}
 em {font-style:normal; color:var(--green)}
 .hero>p, .band>.wrap>p {font-size:19px; color:var(--dim); text-wrap:balance}
 .hero>p {margin:0 12px}
@@ -66,6 +66,7 @@ em {font-style:normal; color:var(--green)}
 }
 .machine {position:relative; width:calc(var(--height)*1440/460); height:100%; left:50%; transform:translateX(-50%); container-type:inline-size}
 .workbench {width:100%; height:100%}
+.deny {color:#ef6542; --status:#a83016}
 .stop {color:#ff9a1c; --status:#b04712}
 .check {color:#46bbfe; --status:#225fab}
 .slot {position:absolute; inset:34% 37.6% 0; overflow:hidden; padding:0 .9%}
@@ -107,6 +108,9 @@ em {font-style:normal; color:var(--green)}
 .range {display:grid; gap:7px; min-width:0}
 .range>span, .lane>span:first-child {display:flex; justify-content:space-between; align-items:center; font-weight:500; gap:12px}
 output {font:500 17px var(--mono); color:var(--green)}
+.lever .seg {background:white; border:1px solid var(--edge); border-radius:13px; padding:4px; gap:4px}
+.lever .seg button {border-radius:9px; border:none; font-size:16px; padding:9px 23px}
+.lever .seg button[aria-pressed=true] {background:var(--ink)}
 .lever .range {display:flex; align-items:center; gap:24px; flex:1}
 .lever .range>span {flex:none; font-size:18px}
 .lever output {font-size:20px}
@@ -260,8 +264,8 @@ dialog::backdrop {background:#10291f80}
   .wordmark {font-size:18px; gap:7px}
   .wordmark img {width:28px}
   .nav .primary {gap:6px; padding:0 12px; font-size:13px}
-  .hero {padding:36px 0 23px}
-  h1 {font-size:clamp(38px,10vw,54px)}
+  .hero {padding:21px 0 18px}
+  h1 {font-size:clamp(32px,8.7vw,46px); margin:10px 12px}
   .hero>p,.band>.wrap>p {font-size:17px}
   .scene {--height:clamp(324px,83vw,365px); margin-top:14px}
   .paper {padding:1.2cqw 1.7cqw .75cqw; gap:.48cqw}
@@ -271,7 +275,8 @@ dialog::backdrop {background:#10291f80}
   .paper .ink {font-size:2.95cqw}
   .motion {left:2.4%; top:4%; width:35px; height:35px}
   .lever {flex-direction:column; gap:9px; margin:16px auto; max-width:400px}
-  .lever .range,.lever .primary {width:100%}
+  .lever .range,.lever .primary,.lever .seg {width:100%}
+  .lever .seg button {flex:1; padding:8px 2px; font-size:15px}
   .lever .range {gap:3px}
   .lever .range>span {font-size:16px}
   .band {padding:46px 0}

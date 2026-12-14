@@ -2026,5 +2026,78 @@
     "discontinued": false,
     "leadDays": 7,
     "mock": true
+  },
+  {
+    "sku": "KS-BRG-6203-2RS",
+    "family": "mechanical",
+    "maker": "Kestrel",
+    "description": "Sealed bearing, 6203-2RS",
+    "match": [
+      "bearing",
+      "6203-2rs",
+      "sealed"
+    ],
+    "unit": "each",
+    "list": 18.5,
+    "cost": 11.29,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-VB-A48",
+    "family": "mechanical",
+    "maker": "Kestrel",
+    "description": "V-belt, A48",
+    "match": [
+      "vbelt",
+      "a48"
+    ],
+    "unit": "each",
+    "list": 24,
+    "cost": 15.6,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-GF-0125-S",
+    "family": "mechanical",
+    "maker": "Kestrel",
+    "description": "Straight grease fitting, 1/8 NPT",
+    "match": [
+      "fitting",
+      "grease",
+      "1/8npt",
+      "straight"
+    ],
+    "unit": "each",
+    "list": 2.1,
+    "cost": 1.07,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
+  },
+  {
+    "sku": "KS-MB-56C",
+    "family": "mechanical",
+    "maker": "Kestrel",
+    "description": "Motor mount bracket, 56C frame",
+    "match": [
+      "bracket",
+      "motor",
+      "mount",
+      "56c"
+    ],
+    "unit": "each",
+    "list": 84,
+    "cost": 50.4,
+    "stocked": true,
+    "discontinued": false,
+    "leadDays": 7,
+    "mock": true
   }
 ]

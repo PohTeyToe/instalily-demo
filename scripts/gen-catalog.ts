@@ -260,6 +260,13 @@ for (const [size, list] of [['2.5', 1.15], ['4', 1.4], ['6', 1.95]] as const) {
 add('KS-TB-END', 'terminal', 'Kestrel', 'End cover for DIN-rail terminal blocks', ['endcover'], 1.1, 0.52)
 add('KS-DIN-35-1M', 'terminal', 'Kestrel', 'DIN rail, 35 mm top hat, 1 m length', ['dinrail', '1m'], 6.8, 0.52)
 
+// Mock equivalents for the four descriptions in Win's public example.
+// Kestrel SKUs, prices, costs and stock are invented, separate from the 48 requests.
+add('KS-BRG-6203-2RS', 'mechanical', 'Kestrel', 'Sealed bearing, 6203-2RS', ['bearing', '6203-2rs', 'sealed'], 18.50, 0.61)
+add('KS-VB-A48', 'mechanical', 'Kestrel', 'V-belt, A48', ['vbelt', 'a48'], 24, 0.65)
+add('KS-GF-0125-S', 'mechanical', 'Kestrel', 'Straight grease fitting, 1/8 NPT', ['fitting', 'grease', '1/8npt', 'straight'], 2.10, 0.51)
+add('KS-MB-56C', 'mechanical', 'Kestrel', 'Motor mount bracket, 56C frame', ['bracket', 'motor', 'mount', '56c'], 84, 0.60)
+
 // ---- Branch stock (deterministic) ----
 function hash(s: string) {
   let h = 2166136261
@@ -267,7 +274,7 @@ function hash(s: string) {
   return (h >>> 0) / 4294967295
 }
 const base: Record<Family, number> = {
-  prox: 60, photo: 24, cordset: 120, contactor: 30, overload: 24, plc_io: 10, cable: 6000, gland: 600, terminal: 1500,
+  prox: 60, photo: 24, cordset: 120, contactor: 30, overload: 24, plc_io: 10, cable: 6000, gland: 600, terminal: 1500, mechanical: 100,
 }
 const stock: StockRow[] = items.map((it) => {
   if (!it.stocked || it.discontinued) return { sku: it.sku, HAM: 0, KIT: 0, OSH: 0 }

@@ -1,4 +1,5 @@
-import type { Decision, Rules } from './engine/types.ts'
+import { KEY, PLANTED } from './data.ts'
+import type { Decision } from './engine/types.ts'
 import { dollars, motionIcon } from './ui.tsx'
 
 // Workbench coordinates are shared by the machine, paper and paper feed.
@@ -172,35 +173,41 @@ function Workbench() {
 
 export function Press({
   d,
-  rules,
+  planted,
+  refused,
   paused,
   toggle,
   open,
 }: {
   d: Decision
-  rules: Rules
+  planted: boolean
+  refused: boolean
   paused: boolean
   toggle: () => void
   open: () => void
 }) {
-  const over = d.gates.includes('order_cap')
+  const priced = d.lines.filter((l) => l.extended !== null).length
+  const box = KEY.get(PLANTED.requestId)!.lines.find((l) => l.per_pack)!
+  const quoted = d.lines.find((l) => l.ref === box.ref)?.qty
+  const reason = d.gates.includes('order_cap') ? 'Over quote limit'
+    : d.gates.includes('new_customer') ? 'New customer'
+    : d.gates.includes('margin') ? 'Margin too low'
+    : refused ? 'Apply refused' : 'Check descriptions'
   const hold = d.lane === 'held'
   return (
-    <div className={`scene ${hold ? 'stop' : 'check'}`}>
+    <div className={`scene ${refused ? 'deny' : hold ? 'stop' : 'check'}`}>
       <div className="machine">
         <Workbench />
         <div className="slot">
-          <button className="paper" key={d.lane} onClick={open} aria-label="Open the pump station quote">
-            <span className="ticket-title">Pump station upgrade</span>
+          <button className="paper" key={d.lane} onClick={open} aria-label={planted ? 'Inspect the planted misread' : 'Edit Win’s sample email'}>
+            <span className="ticket-title">{planted ? d.requestId + ' · Mock misread' : 'Win’s sample email'}</span>
             <span className="ticket-line">
-              <span>{d.lines.reduce((n, l) => n + l.qty, 0)} input modules</span>
+              <span>{planted ? `${quoted} of ${box.catalog_qty} blocks` : `${priced} lines priced`}</span>
               <b>{dollars(d.total)}</b>
             </span>
-            <span className="ink">{hold ? 'Held' : 'Review'}</span>
-            <span className="reason">
-              {over ? dollars(d.total - rules.orderCap) + ' over limit' : hold ? 'Margin too low' : 'Add project reference'}
-            </span>
-            <span className="inspect">See quote ↗</span>
+            <span className="ink">{refused ? 'Blocked' : hold ? 'Held' : 'Review'}</span>
+            <span className="reason">{reason}</span>
+            <span className="inspect">{planted ? 'Inspect quote ↗' : 'Edit email ↓'}</span>
           </button>
         </div>
       </div>

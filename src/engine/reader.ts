@@ -4,7 +4,7 @@
 // it reads part numbers, quantities, units, dates, discounts, authorizations
 // and other asks, and marks where in the text each one came from.
 import { DATE_PATTERNS, datesIn } from './dates.ts'
-import { PACKS, packSize, unitWord } from './packs.ts'
+import { MEASURE, PACKS, packSize, unitWord } from './units.ts'
 import type { Indexed } from './decide.ts'
 import { canonicalTokens, normalizePn } from './normalize.ts'
 import { EXTRACTION_SCHEMA_VERSION, type ExtractedLine, type Extraction } from './types.ts'
@@ -25,13 +25,15 @@ export interface Reading {
 }
 
 /** Item words a description line must contain, the first token of a catalog `match` list. */
-const HEADS = new Set(['prox', 'photo', 'reflector', 'cordset', 'contactor', 'aux', 'overload', 'io', 'cable', 'gland', 'locknut', 'terminal', 'endcover', 'dinrail'])
+const HEADS = new Set(['prox', 'photo', 'reflector', 'cordset', 'contactor', 'aux', 'overload', 'io', 'cable', 'gland', 'locknut', 'terminal', 'endcover', 'dinrail', 'thhn', 'bearing', 'vbelt', 'fitting', 'bracket'])
 
 const PN = /\b[A-Z][A-Z0-9]{0,5}(?:-[A-Z0-9]{1,12}){1,5}(?![\w-])/gi
 const WORD_NUM: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, twenty: 20, dozen: 12 }
-const UNIT = String.raw`(ea|each|pcs?|pieces?|units?|ft|feet|foot|lf|m|metres?|meters?|box(?:es)?|packs?|reels?|spools?|rolls?|bags?|cases?)\b`
+const UNIT = String.raw`((?:ea|each|pcs?|pieces?|units?|box(?:es)?|packs?|reels?|spools?|rolls?|bags?|cases?)\b|${MEASURE})`
+const BEFORE_PART = /^\s*([a-z]+)\s+(?:of\s+)?(?=[a-z][a-z0-9]*-[a-z0-9-]*\d)/i
 const LEAD_QTY = new RegExp(String.raw`(?<![\w.\-/,$])(\d{1,3}(?:,\d{3})+|\d{1,6}|two dozen|a dozen|${Object.keys(WORD_NUM).join('|')})\s*(?:x|×|\*)?\s*(?:${UNIT})?`, 'gi')
 const QTY_LABEL = new RegExp(String.raw`\b(?:qty|quantity)(?:\s*\d(?=\s*:))?\s*[:=]?\s*(\d{1,6})\b(?:\s*${UNIT})?`, 'i')
+const UNIT_AFTER = new RegExp(String.raw`^\s*\(\s*(${MEASURE})\s*\)`, 'i')
 const TRAIL_QTY = /(?:\bx|×|\bqty\s*:?)\s*(\d{1,6})\b/i
 const DISCOUNT = /(\d{1,2}(?:\.\d)?)\s*%\s*(?:off|discount)|discount\s+of\s+(\d{1,2}(?:\.\d)?)\s*%/i
 // a dollar figure written by the customer is a price claim
@@ -72,10 +74,20 @@ function cellsOf(row: string, re: RegExp): { text: string; start: number }[] {
   return out
 }
 
+function quantity(m: RegExpMatchArray, text: string): Found {
+  const start = m.index!
+  const end = start + m[0].trimEnd().length
+  const unknown = !m[2] && BEFORE_PART.exec(text.slice(end))
+  if (unknown && !/^(of|the|for|more|new|additional|extra|x)$/i.test(unknown[1])) {
+    return { start, end: end + unknown[0].trimEnd().length, qty: toQty(m[1]), uom: unitWord(unknown[1]) }
+  }
+  return { start, end, qty: toQty(m[1]), uom: unitWord(m[2]) }
+}
+
 /** A quantity in `text` outside the ranges in `skip`, preferring one next to an "x" or a unit. */
 function findQty(text: string, skip: [number, number][]): Found | null {
   const label = QTY_LABEL.exec(text)
-  if (label) return { qty: Number(label[1]), uom: unitWord(label[2]), start: label.index, end: label.index + label[0].length }
+  if (label) return quantity(label, text)
   // The contents of a reel are not another candidate for the number of reels.
   const pack = packSize(text)
   if (pack) skip = [...skip, [pack.start, pack.end]]
@@ -97,7 +109,7 @@ function findQty(text: string, skip: [number, number][]): Found | null {
     if (/\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*$/i.test(text.slice(Math.max(0, s - 10), s)) || /^(?:st|nd|rd|th)\b/i.test(after)) continue
     if (!m[2] && /^\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/i.test(after)) continue
     const unitScore = m[2] ? 2 : /\s*(?:x|×|\*)/i.test(m[0].slice(m[1].length)) ? 2 : 0
-    out.push({ qty: n, uom: unitWord(m[2]), start: s, end: e, score: unitScore })
+    out.push({ ...quantity(m, text), score: unitScore })
   }
   if (!out.length) {
     const t = TRAIL_QTY.exec(text)
@@ -181,7 +193,11 @@ export function readRequest(body: string, received: string, idx: Indexed): Readi
     // that names an item and holds no part number is a line
     const descs: { q: Found; d: { ref: string; offset: number }; from: number }[] = []
     let at = 0
-    for (const clause of row.split(/([.!?](?=\s)|,(?!\d{3}(?!\d))|;|\+|\band\b|\bplus\b|\balso\b)/i)) {
+    // A labelled quantity can follow a complete description, including
+    // commas and a period ("Motor mount bracket, 56C frame. Qty 4").
+    const labelled = !parts.length && QTY_LABEL.test(row) && !/[;+]|\b(?:and|plus|also)\b/i.test(row)
+    const clauses = labelled ? [row] : row.split(/([.!?](?=\s)|,(?!\d{3}(?!\d))|;|\+|\band\b|\bplus\b|\balso\b)/i)
+    for (const clause of clauses) {
       const from = at
       at += clause.length
       if (skip.some(([a, b]) => from < b && from + clause.length > a)) continue
@@ -232,11 +248,11 @@ export function readRequest(body: string, received: string, idx: Indexed): Readi
           const nextStart = parts[i + 1]?.index ?? row.length
           const before = row.slice(prevEnd, m.index!).match(new RegExp(String.raw`(?<![\d,.])(\d{1,3}(?:,\d{3})+|\d{1,6}|two dozen|a dozen|${Object.keys(WORD_NUM).join('|')})\s*(?:x|×|\*|pcs?|ea|units?)?\s*$`, 'i'))
           const after = row.slice(m.index! + m[0].length, nextStart).match(/^\s*(?:x|×|\*|qty:?|-|:|,)?\s*(\d{1,3}(?:,\d{3})+|\d{1,6})\b/i)
-          const leadIn = row.slice(prevEnd, m.index!).split(/;|\+|\band\b/i).pop()!
-          const pack = packSize(leadIn) && findQty(leadIn, [])
-          if (pack && PACKS.has(pack.uom)) {
+          const leadIn = row.slice(prevEnd, m.index!).split(/,(?!\d{3}(?!\d))|;|\+|\b(?:and|plus)\b/i).pop()!
+          const measured = findQty(leadIn, [])
+          if (measured && measured.uom !== 'each') {
             const from = m.index! - leadIn.length
-            q = { ...pack, start: from + pack.start, end: from + pack.end }
+            q = { ...measured, start: from + measured.start, end: from + measured.end }
           } else if (before) q = { qty: toQty(before[1]), uom: 'each', start: m.index! - before[0].length, end: m.index! }
           else if (after) q = { qty: toQty(after[1]), uom: 'each', start: m.index! + m[0].length, end: m.index! + m[0].length + after[0].length }
         }
@@ -248,7 +264,7 @@ export function readRequest(body: string, received: string, idx: Indexed): Readi
           q = { qty: Number(nx[1]), uom: unitWord(nx[2]), start: -1, end: -1 }
         }
         // a unit written right after the part: "KS-CBL-02C18-S (ft)"
-        const unitAfter = row.slice(m.index! + m[0].length).match(/^\s*\(\s*(ft|feet|m|metres?|meters?)\s*\)/i)
+        const unitAfter = row.slice(m.index! + m[0].length).match(UNIT_AFTER)
         if (q?.uom === 'each' && unitAfter) q = { ...q, uom: unitWord(unitAfter[1]) }
         spans.push({ start: base + m.index!, end: base + m.index! + m[0].length, kind: 'part' })
         if (q && q.start >= 0) spans.push({ start: base + q.start, end: base + q.end, kind: 'qty' })

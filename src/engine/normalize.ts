@@ -37,6 +37,12 @@ const PHRASES: [RegExp, string][] = [
   [/\bend\s*cover(s)?\b/g, ' endcover '],
   [/\bdin\s*rail\b/g, ' dinrail '],
   [/\bterminal\s*block(s)?\b|\bterminals\b/g, ' terminal '],
+  // Bearings, belts and motor hardware
+  [/\bbearings\b/g, ' bearing '],
+  [/\bv[\s-]?belts?\b/g, ' vbelt '],
+  [/\bfittings\b/g, ' fitting '],
+  [/\b1\/8\s*npt\b/g, ' 1/8npt '],
+  [/\bbrackets\b/g, ' bracket '],
   // cable
   [/\b(\d+)\s*(?:c|cond|conductor|conductors|\/c)\b/g, ' $1c '],
   [/\b(\d+)\s*(?:awg|ga|gauge)\b/g, ' $1awg '],

@@ -1,18 +1,51 @@
 import { useEffect, useMemo, useState } from 'react'
-import { HEADLINE, REQUESTS } from './data.ts'
-import { canApply, capAbove, original, preview, pump, savedBatch, trialRules, type Batch } from './desk.ts'
+import type { Decision, Rules } from './engine/types.ts'
+import { ACCOUNTS, HEADLINE, PLANTED, REQUESTS } from './data.ts'
+import { canApply, nowToronto, original, preview, quoteInput, returningBuyer, savedBatch, trialRules, winEmail, type Batch, type Input } from './desk.ts'
 import { Press } from './Press.tsx'
 import { RulesPanel } from './RulesPanel.tsx'
 import { Queue, type Browse } from './Queue.tsx'
 import { Paste } from './Paste.tsx'
 import { Checks } from './Checks.tsx'
-import { CONTROL, dollars, Limit, REPO, WIN } from './ui.tsx'
+import { CONTROL, dollars, Margin, REPO, WIN } from './ui.tsx'
 
-const project = REQUESTS.find((r) => r.id === pump)!.body.match(/\bproject ([\w-]+)/i)?.[1] ?? 'the project reference'
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+function finding(d: Decision, rules: Rules, planted: boolean, refused: boolean) {
+  if (planted) {
+    const loss = original.get(PLANTED.requestId)!.total - d.total
+    return {
+      title: <>{refused ? 'Replay blocks' : 'The margin rule catches'} a <em>{dollars(loss)}</em> error.</>,
+      hint: refused
+        ? `At a ${rules.marginFloorPct}% margin floor, the wrong quantity clears every gate.`
+        : 'Lower the minimum margin to see what the replay catches.',
+    }
+  }
+  if (d.gates.includes('order_cap')) return {
+    title: <>The <em>{dollars(d.total)}</em> quote exceeds the demo limit.</>,
+    hint: `The limit in rule replay is ${dollars(rules.orderCap)}.`,
+  }
+  if (d.gates.length === 1 && d.gates[0] === 'new_customer' && !d.unresolved.length) return {
+    title: <>Only Win’s new customer rule holds this <em>{dollars(d.total)}</em> quote.</>,
+    hint: 'Win’s buyer has an account. Ours is new.',
+  }
+  if (d.lane === 'held') return {
+    title: <>Win’s sample needs a decision.</>,
+    hint: 'Open the email to see what stopped it.',
+  }
+  return {
+    title: <>Same <em>{dollars(d.total)}</em> quote. All six gates clear.</>,
+    hint: rules.newCustomerGate
+      ? 'A person still checks the parts matched by description.'
+      : 'The new customer rule is off. A person still checks the matches.',
+  }
+}
 
 export default function App() {
   const [paused, setPaused] = useState(motion.matches)
+  const [received] = useState(nowToronto)
+  const [custom, setCustom] = useState<Input | null>(null)
+  const [buyer, setBuyer] = useState(winEmail.account)
   const [rules, setRules] = useState(HEADLINE.rules)
   const [draft, setDraft] = useState(rules)
   const [planted, setPlanted] = useState(false)
@@ -25,10 +58,28 @@ export default function App() {
       name: source === applied ? 'Applied queue' : source === savedBatch ? 'Original run' : 'Rule preview',
       id,
     })
-  const d = batch.decisions.get(pump)!
-  const over = d.gates.includes('order_cap')
-  const low = d.gates.includes('margin')
-  const cap = over ? capAbove(d.total) : HEADLINE.rules.orderCap
+  const sample = useMemo(() => quoteInput({ ...winEmail, account: buyer }, received, draft), [buyer, received, draft])
+  const quote = custom ? quoteInput(custom, received, draft) : sample
+  const returning = ACCOUNTS.some((a) => a.id === buyer && !a.isNew)
+  const d = planted ? batch.decisions.get(PLANTED.requestId)! : sample.d
+  const refused = planted && batch.wrongUntouched > 0
+  const { title, hint } = finding(d, draft, planted, refused)
+
+  function edit(next: Input) {
+    if (next.text !== winEmail.text) return setCustom(next)
+    setBuyer(next.account)
+    setCustom(null)
+  }
+
+  function showEmail() {
+    setCustom(null)
+    document.getElementById('paste')?.scrollIntoView()
+  }
+
+  function plant() {
+    setPlanted(!planted)
+    setDraft(planted ? rules : trialRules(draft))
+  }
 
   useEffect(() => {
     const update = () => setPaused(motion.matches)
@@ -62,36 +113,33 @@ export default function App() {
         <section className="hero" aria-labelledby="finding">
           <div className="kicker">
             <a href={WIN} target="_blank" rel="noreferrer">
-              InstaLILY Win gates ↗
+              InstaLILY Win ↗
             </a>{' '}
-            <i /> Mock quote
+            <i /> {planted ? 'Planted misread' : 'Mock quote'}
           </div>
-          <h1 id="finding" aria-live="polite">
-            A <em>{dollars(d.total)}</em> quote {over ? 'hits the limit.' : low ? 'misses the margin.' : 'still needs review.'}
-          </h1>
-          <p>
-            {over
-              ? 'Raise the limit to see what happens next.'
-              : low
-                ? 'Restore the original minimum to continue.'
-                : `A reviewer still has to add ${project} and check the staggered delivery.`}
-          </p>
-          <Press d={d} rules={draft} open={() => open(batch, pump)} paused={paused} toggle={() => setPaused(!paused)} />
+          <h1 id="finding" aria-live="polite">{title}</h1>
+          <p>{hint}</p>
+          <Press
+            d={d}
+            planted={planted}
+            refused={refused}
+            open={planted ? () => open(batch, d.requestId) : showEmail}
+            paused={paused}
+            toggle={() => setPaused(!paused)}
+          />
           <div className="lever">
-            <Limit
-              name="Demo quote limit for the pump station"
-              value={draft.orderCap}
-              change={(orderCap) => setDraft({ ...draft, orderCap })}
-            />
-            {!over && low ? (
-              <button className="primary" onClick={() => setDraft({ ...draft, marginFloorPct: HEADLINE.rules.marginFloorPct })}>
-                Restore margin
-              </button>
+            {planted ? (
+              <Margin name="Minimum margin for the misread" value={draft.marginFloorPct}
+                change={(marginFloorPct) => setDraft({ ...draft, marginFloorPct })} />
             ) : (
-              <button className="primary" onClick={() => setDraft({ ...draft, orderCap: cap })}>
-                {over ? 'Raise' : 'Lower'} to {dollars(cap)} <span>{over ? '↑' : '↓'}</span>
-              </button>
+              <div className="seg" role="group" aria-label="Mock buyer for Win’s email">
+                <button aria-pressed={!returning} onClick={() => setBuyer(winEmail.account)}>New buyer</button>
+                <button aria-pressed={returning} onClick={() => setBuyer(returningBuyer)}>Returning buyer</button>
+              </div>
             )}
+            <button className="primary" onClick={plant}>
+              {planted ? 'Back to Win email' : 'Plant a misread'} <span>{planted ? '↶' : '→'}</span>
+            </button>
           </div>
           <a className="under" href="#rules">
             Replay all {REQUESTS.length} mock requests ↓
@@ -106,10 +154,7 @@ export default function App() {
           change={setDraft}
           browse={setBrowse}
           reset={reset}
-          plant={() => {
-            setPlanted(!planted)
-            setDraft(planted ? rules : trialRules(draft))
-          }}
+          plant={plant}
           apply={() => {
             if (canApply(batch, rules)) {
               setRules(draft)
@@ -117,14 +162,14 @@ export default function App() {
             }
           }}
         />
-        <Paste batch={batch} browse={setBrowse} />
+        <Paste batch={batch} browse={setBrowse} draft={custom ?? { ...winEmail, account: buyer }} setDraft={edit} quote={quote} />
         <Checks open={(id) => open(savedBatch, id)} />
       </main>
       <footer className="wrap">
         <div>
           <b>Sent or Held</b> by Abdallah Safi · React, TypeScript and Vitest
           <p>
-            Independent demo. Kestrel Industrial Supply, its stock, prices and requests are mock. No quotes leave your browser.
+            Kestrel Industrial Supply, stock and prices are mock. Quotes stay in your browser.
           </p>
         </div>
         <nav aria-label="Sources">

@@ -306,3 +306,73 @@ describe('deadline years', () => {
     }
   })
 })
+
+describe('written measures must be accounted for before pricing', () => {
+  const metres = ['m', 'metre', 'meter']
+  const feet = ['ft', 'feet', 'foot', "'"]
+  const units = [...metres, ...feet, 'in', 'inch', '"', 'yd', 'cm', 'km', 'mm']
+  const kinds = [
+    { prefix: '', sku: 'KS-CBL-04C18-S', count: 1 },
+    { prefix: '2 reels of ', sku: 'KS-CBL-04C18-S', count: 2 },
+    { prefix: '', sku: 'AC-PX18-08PO-Q', count: 0 },
+  ]
+
+  it.each(units)('accounts for %s as a single measure and rejects an extra one in every form', (unit) => {
+    for (const { prefix, sku, count } of kinds) {
+      const amount = count ? 1000 : 10
+      const start = prefix + amount + ' ' + unit
+      const body = start + ' ' + sku
+      const { d } = run(body)
+      const ft = count * amount
+      const qty = metres.includes(unit) ? Math.ceil(ft * 3.28084) : feet.includes(unit) ? ft : 0
+      if (qty) {
+        const price = qty >= 5000 ? 0.67 : 0.70
+        expect(d.lane, body).toBe('review')
+        expect(d.lines[0], body).toMatchObject({ qty, unitPrice: price, extended: Math.round(qty * price * 100) / 100 })
+      } else {
+        expect(d.lane, body).toBe('held')
+        expect(d.lines[0], body).toMatchObject({ unitPrice: null, extended: null })
+      }
+      for (const join of [' + ', ' plus ', ' and ', ', ']) {
+        for (const extra of units) {
+          const mixed = start + join + 1000 + extra + ' ' + sku
+          const result = run(mixed).d
+          expect(result.lane, mixed).toBe('held')
+          expect(result.lines[0].extended, mixed).toBeNull()
+          expect(result.lines[0].unresolvedReason, mixed).toBeTruthy()
+        }
+      }
+    }
+  })
+})
+
+it('retains the requested THHN description and reel length for a reviewer', () => {
+  const { ex, d } = run('3 reels of 12 AWG THHN, 500 ft each')
+  expect(ex.lines).toEqual([{ ref: '12 AWG THHN', ref_kind: 'description', qty: 3, uom: 'reel', per_pack: 500 }])
+  expect(d.lane).toBe('held')
+  expect(d.lines[0]).toMatchObject({ sku: null, extended: null, unresolvedReason: 'no catalog item fits the description' })
+})
+
+it.each([
+  '2 reels of 1000 ft + 1000 in KS-CBL-04C18-S',
+  '2 reels of 1000 ft plus 1000 inch KS-CBL-04C18-S',
+  '2 reels of 1000 ft and 1000" KS-CBL-04C18-S',
+  "2 reels of 1000 m + 1000' KS-CBL-04C18-S",
+  '2 reels of 1000 ft KS-CBL-04C18-S + 1000 in and 5 AC-PX18-08PO-Q',
+  '1000 ft KS-CBL-04C18-S (m)',
+  '10 x AC-PX18-08PO-Q + 10 cm',
+  '10 kg AC-PX18-08PO-Q',
+  '10 xyz AC-PX18-08PO-Q',
+  'Part,Qty,Unit\nAC-PX18-08PO-Q,10,cm',
+  'AC-PX18-08PO-Q\nQuantity: 10 in',
+])('leaves a line with unverified measures unpriced: %s', (body) => {
+  const { d } = run(body)
+  expect(d.lane).toBe('held')
+  expect(d.lines[0]).toMatchObject({ unitPrice: null, extended: null, readyDate: null })
+})
+
+it('converts supported units independently for two parts in a single sentence', () => {
+  const { d } = run('1000 ft KS-CBL-04C18-S and 500 m KS-CBL-06C18-S')
+  expect(d.lane).toBe('review')
+  expect(d.lines.map((l) => [l.qty, l.extended])).toEqual([[1000, 700], [1641, 1493.31]])
+})

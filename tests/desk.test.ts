@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import samples from '../data/samples.json' with { type: 'json' }
 import { HEADLINE, KEY, PLANTED, RECORDS, REQUESTS } from '../src/data.ts'
-import { canApply, capAbove, original, preview, pump, requestFilter, savedBatch, trialRules } from '../src/desk.ts'
+import { canApply, original, preview, quoteInput, requestFilter, returningBuyer, savedBatch, winEmail, trialRules } from '../src/desk.ts'
 import { decide } from '../src/engine/decide.ts'
 import { decideReading, scoreRequest } from '../src/engine/pipeline.ts'
 import { readRequest } from '../src/engine/reader.ts'
@@ -19,13 +19,13 @@ describe('the printed quote and the rule preview', () => {
   })
 
   it('prints the two pump station lines and keeps the project reference for review', () => {
+    const pump = 'T12'
     const quote = savedBatch.decisions.get(pump)!
-    expect(pump).toBe('T12')
     expect(quote.gates).toEqual(['order_cap'])
     expect(quote.total).toBe(29304)
     expect(quote.total - SHIPPED_RULES.orderCap).toBe(4304)
     expect(quote.lines.map((l) => l.qty)).toEqual([60, 10])
-    const raised = preview({ ...SHIPPED_RULES, orderCap: capAbove(quote.total) }, false, original)
+    const raised = preview({ ...SHIPPED_RULES, orderCap: 30000 }, false, original)
     expect(raised.decisions.size).toBe(REQUESTS.length)
     expect(raised.changes).toEqual([{ id: pump, from: 'held', to: 'review', gates: [], wrong: false }])
     expect(raised.decisions.get(pump)!.reviewReasons.join()).toContain('PS3-2026')
@@ -59,6 +59,28 @@ describe('the printed quote and the rule preview', () => {
 })
 
 describe('the request editor', () => {
+  it('clears only the new customer gate for a returning buyer at the same price', () => {
+    const received = REQUESTS[0].received
+    const original = quoteInput(winEmail, received, SHIPPED_RULES).d
+    const repeat = quoteInput({ ...winEmail, account: returningBuyer }, received, SHIPPED_RULES).d
+    const relaxed = quoteInput(winEmail, received, { ...SHIPPED_RULES, newCustomerGate: false }).d
+    expect(original.gates).toEqual(['new_customer'])
+    for (const d of [repeat, relaxed]) {
+      expect(d.gates).toEqual([])
+      expect(d.lane).toBe('review')
+      expect(d.lines).toEqual(original.lines)
+      expect(d.total).toBe(original.total)
+    }
+  })
+
+  it('actually re-prices an edited belt quantity, rejects a different size and respects a lower limit', () => {
+    const quote = (text: string, orderCap = 25000) =>
+      quoteInput({ ...winEmail, text, account: returningBuyer }, REQUESTS[0].received, { ...SHIPPED_RULES, orderCap }).d
+    expect(quote(winEmail.text.replace('Qty 12', 'Qty 30')).lines[1]).toMatchObject({ qty: 30, extended: 684, priceSource: 'tier' })
+    expect(quote(winEmail.text.replace('A48', 'A49')).lines[1].extended).toBeNull()
+    expect(quote(winEmail.text, 1000).gates).toEqual(['order_cap'])
+  })
+
   for (const sample of samples) {
     it(`reads ${sample.name} locally and never releases it automatically`, () => {
       const buyer = idx.accounts.find((a) => a.id === sample.account)
@@ -74,8 +96,15 @@ describe('the request editor', () => {
       expect(d.lane).not.toBe('untouched')
       if (sample.source) {
         expect(d.lane).toBe('held')
-        expect(d.lines).toHaveLength(0)
-        expect(d.gates).toContain('new_customer')
+        expect(d.unresolved).toEqual([])
+        expect(d.gates).toEqual(['new_customer'])
+        expect(d.lines.map((l) => [l.sku, l.qty, l.unitPrice, l.extended])).toEqual([
+          ['KS-BRG-6203-2RS', 24, 18.50, 444],
+          ['KS-VB-A48', 12, 24, 288],
+          ['KS-GF-0125-S', 50, 2, 100],
+          ['KS-MB-56C', 4, 84, 336],
+        ])
+        expect(d.total).toBe(1168)
       } else {
         expect(d.lines).toHaveLength(2)
         expect(d.total).toBeGreaterThan(0)

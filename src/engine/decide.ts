@@ -1,7 +1,7 @@
 // The decision engine: resolve every line, price it, date it, apply the six
 // gates, pick a lane. Pure functions over data passed in, no I/O.
 import { datesIn } from './dates.ts'
-import { PACKS, packSize, unitWord } from './packs.ts'
+import { measuresIn, PACKS, packSize, unitWord } from './units.ts'
 import { canonicalTokens, normalizePn } from './normalize.ts'
 import {
   GATE_LABEL,
@@ -84,10 +84,27 @@ export function catalogQty(line: ExtractedLine, item: CatalogItem, source?: stri
   if (!(qty > 0)) return fail('no usable quantity')
   if (unit === 'unstated') return fail('the request gives no quantity')
   if (line.per_pack && !PACKS.has(unit)) return fail('the pack size does not match the quantity unit')
+  if (!PACKS.has(unit) && source) {
+    const measures = measuresIn(source).filter((m) => {
+      // A size in the product description can be accounted for by the
+      // matched catalog spec (e.g. an 8 mm sensing range or a 5 m cordset).
+      if (m.qty === null) return true
+      const spec = m.qty + m.unit
+      const description = line.ref_kind === 'description' && line.ref.includes(m.text)
+      const field = source.slice(0, m.start).split('|').at(-1)!
+      const inDescriptionCell = source.includes('|') && /[a-z]/i.test(field)
+      return !((description || inDescriptionCell) && item.match.some((t) => t === spec || t === spec + '2'))
+    })
+    if (measures.length > 1) return fail('give one quantity and unit per line so each can be priced')
+    const [measure] = measures
+    if (measure && (measure.unit !== unit || (measure.qty !== null && measure.qty !== qty))) {
+      return fail('the written measure does not match the quantity and unit')
+    }
+  }
   if (PACKS.has(unit)) {
     const pack = source ? packSize(source) : null
     if (!line.per_pack) return fail(`no size given for each ${unit}`)
-    if (pack?.mixed) return fail(`give one size and unit per ${unit}`)
+    if (pack?.mixed) return fail(`multiple measures found. Give one size and unit per ${unit}`)
     if (source !== undefined && (!pack || pack.kind !== unit || pack.size !== line.per_pack)) {
       return fail(`could not verify the size of each ${unit}`)
     }
@@ -102,8 +119,8 @@ export function catalogQty(line: ExtractedLine, item: CatalogItem, source?: stri
   }
   if (item.unit === 'ft') {
     if (unit === 'm') return { qty: Math.ceil(qty * 3.28084), note: `${note ?? qty} m converted to feet`, error: null }
-    if (unit !== 'ft') return fail(`cable is sold by the foot, request says "${line.uom}"`)
-  } else if (unit !== 'each') return fail(`unit "${line.uom}" does not fit ${item.sku}`)
+    if (unit !== 'ft') return fail(`give the cable length in feet or metres. Cannot price "${line.uom}".`)
+  } else if (unit !== 'each') return fail(`this part is sold by the piece. Give a count instead of "${line.uom}".`)
   return { qty, note, error: null }
 }
 
@@ -198,6 +215,20 @@ export function grounded(ref: string, body: string): boolean {
   return squash(body).includes(squash(ref))
 }
 
+// Keep separate rows independent, even for repeated SKUs. On a shared row
+// exclude other named items, but never discard an unassigned measurement.
+function quantitySource(body: string, lines: ExtractedLine[], line: ExtractedLine) {
+  if (lines.length === 1) return body
+  const rows = body.split('\n').filter((row) => grounded(line.ref, row))
+  const repeats = lines.filter((other) => other.ref === line.ref)
+  const source = rows.length === repeats.length ? rows[repeats.indexOf(line)] : rows.join('\n')
+  const others = lines.filter((other) => other.ref !== line.ref && grounded(other.ref, source))
+  if (!others.length) return source
+  return source.split(/,(?!\d{3}(?!\d))|;|\+|\b(?:and|plus)\b/i)
+    .filter((clause) => grounded(line.ref, clause) || !others.some((other) => grounded(other.ref, clause)))
+    .join(' ')
+}
+
 // ---- the decision ----
 
 export function decide(req: QuoteRequest, exIn: Extraction, idx: Indexed, rules: Rules, reader = 'reader'): Decision {
@@ -265,14 +296,7 @@ export function decide(req: QuoteRequest, exIn: Extraction, idx: Indexed, rules:
       return base
     }
     const item = res.item
-    // A separate pack note can only be paired with a single item. Never
-    // borrow the unit from a different row of a multi-item request.
-    let source = req.body
-    if (ex.lines.length > 1 && PACKS.has(unitWord(ln.uom))) {
-      const rows = req.body.split('\n').filter((row) => grounded(ln.ref, row) && packSize(row)?.size === ln.per_pack)
-      source = rows.length === 1 ? rows[0] : ''
-    }
-    const q = catalogQty(ln, item, source)
+    const q = catalogQty(ln, item, quantitySource(req.body, ex.lines, ln))
     base.sku = item.sku
     if (q.qty === null) {
       base.match = res.match

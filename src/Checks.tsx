@@ -44,7 +44,7 @@ export function Checks({ open }: { open: (id: string) => void }) {
       <div className="wrap">
         <div className="kicker">Recorded readings · mock requests</div>
         <h2>How much cable did they order?</h2>
-        <p>Gemma missed a note on reel size. Compare the two recorded readings.</p>
+        <p>Gemma missed the reel size. Did Claude?</p>
         <div className="results">
           <div className="controls">
             <div className="label-row">
@@ -115,7 +115,7 @@ export function Checks({ open }: { open: (id: string) => void }) {
                 </b>{' '}
                 ·{' '}
                 {set === 'held_out'
-                  ? 'I wrote these and their answer key before any model ran. I scored them separately.'
+                  ? 'Written with the answer key before any model ran. Scored separately.'
                   : set === 'traps'
                     ? 'Added later to target likely mistakes. The models saw them after the key was frozen.'
                     : 'Used to refine the engine before the held-out run.'}
@@ -138,7 +138,7 @@ export function Checks({ open }: { open: (id: string) => void }) {
                     <span>
                       <b>{LANE_LABEL[r.decision.lane]}.</b>{' '}
                       {r.id === 'H02'
-                        ? `Line ${r.decision.lines[0].index} joined words that were apart. Line ${r.decision.lines[1].index} used “couplers” and the matcher only knew “coupler”.`
+                        ? `Line ${r.decision.lines[0].index} joined separate phrases. Line ${r.decision.lines[1].index} used “couplers”. The matcher knew only “coupler”.`
                         : `Both readers shortened line ${r.decision.lines[1].index} to “${r.decision.lines[1].ref}”. The buyer wrote “${KEY.get(r.id)!.lines[1].ref}”.`}
                     </span>
                   </div>

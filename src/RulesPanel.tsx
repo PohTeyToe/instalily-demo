@@ -1,7 +1,7 @@
 import { KEY, PLANTED, REQUESTS } from './data.ts'
 import { canApply, original, sameRules, savedBatch, trialRules, type Batch } from './desk.ts'
 import type { Rules } from './engine/types.ts'
-import { dollars, LANES, LANE_LABEL, Limit } from './ui.tsx'
+import { dollars, LANES, LANE_LABEL, Limit, Margin } from './ui.tsx'
 import type { Browse } from './Queue.tsx'
 
 const { requestId } = PLANTED
@@ -60,24 +60,11 @@ export function RulesPanel({
       <div className="wrap">
         <div className="kicker">Rule replay · Mock orders</div>
         <h2>Which quotes go out?</h2>
-        <p>Change a rule. Your browser replays all {REQUESTS.length} requests before you apply it.</p>
+        <p>Each change replays {REQUESTS.length} requests in your browser.</p>
         <div className="spread">
           <div className="controls">
             <Limit name="Demo quote limit for replay" value={rules.orderCap} change={(orderCap) => change({ ...rules, orderCap })} />
-            <label className="range">
-              <span>
-                Minimum margin <output>{rules.marginFloorPct}%</output>
-              </span>
-              <input
-                aria-label="Minimum margin"
-                type="range"
-                min={10}
-                max={25}
-                step={0.5}
-                value={rules.marginFloorPct}
-                onChange={(e) => change({ ...rules, marginFloorPct: Number(e.target.value) })}
-              />
-            </label>
+            <Margin name="Minimum margin" value={rules.marginFloorPct} change={(marginFloorPct) => change({ ...rules, marginFloorPct })} />
             <label className="switch">
               Hold new customers
               <input
@@ -139,7 +126,7 @@ export function RulesPanel({
                 ) : planted ? (
                   'The mock error stays held.'
                 ) : current ? (
-                  'The queue uses these rules.'
+                  'Rules applied.'
                 ) : moved.length ? (
                   <button className="text" onClick={() => browse({ ...query, changed: true })}>
                     See what moved ({moved.length}) ↗
@@ -161,7 +148,7 @@ export function RulesPanel({
                 {refusal ? 'Apply refused' : 'Apply'}
               </button>
             </div>
-            <small>Apply blocks a rule if an automatic quote disagrees with the answer key. Changes last until you reload.</small>
+            <small>Apply blocks changes if an automatic quote conflicts with the answer key. Reload resets rules.</small>
           </div>
         </div>
       </div>

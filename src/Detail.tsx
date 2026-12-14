@@ -111,7 +111,9 @@ export function Breakdown({ d, select }: { d: Decision; select?: (n: number | nu
   )
 }
 
-export function Reasons({ d }: { d: Decision }) {
+export function Reasons({ d, editor = false }: { d: Decision; editor?: boolean }) {
+  const matches = d.lines.filter((l) => l.flags.includes('description')).length
+  const group = editor && matches > 1
   if (!d.gates.length && !d.unresolved.length && !d.reviewReasons.length) return null
   return (
     <ul className="reasons">
@@ -121,10 +123,16 @@ export function Reasons({ d }: { d: Decision }) {
         </li>
       ))}
       {d.unresolved.map((u, i) => (
-        <li key={i}>{u}</li>
+        <li key={i}>
+          {editor ? u.replace('no catalog item fits the description', 'No part number was given and no mock catalog item matches this description. A reviewer needs a supplier part number.') : u}
+        </li>
       ))}
-      {d.reviewReasons.map((r, i) => (
-        <li key={'r' + i}>{r.replace(/^asks for: /, 'Buyer note · ')}</li>
+      {group && <li>A reviewer checks {matches} description matches.</li>}
+      {d.reviewReasons.filter((r) => !group || !r.endsWith(': matched by description')).map((r, i) => (
+        <li key={'r' + i}>
+          {r.replace(/^asks for: /, 'Buyer note · ')}
+          {r.endsWith('metres converted to feet') && ', rounded up to whole feet'}
+        </li>
       ))}
     </ul>
   )

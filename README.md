@@ -4,10 +4,10 @@ An independent demo by Abdallah Safi. [Open the quote desk](https://instalily-de
 
 ## Try the desk
 
-- **Raise the limit.** The printer starts with a $29,304 pump station quote against a $25,000 cap. Raising the cap to $30,000 clears the price gate. A reviewer still has to handle the buyer's project reference and delivery instructions. Open the paper to inspect the email and the calculation.
+- **Switch buyers.** The printer runs the four lines from [Win’s example](https://www.instalily.ai/lily-for-sales/win) through this demo’s catalog and six gates. Win shows its existing customer’s quote sent untouched. Here a new buyer triggers the new customer rule. A returning buyer gets the same $1,168 mock price, with a person checking description matches.
 - **Replay the month.** Move the limit or minimum margin, change the new customer rule or choose how to handle substitutes. Open any lane or the changed quotes. Apply updates the queue for this page session. Reset returns to the original rules.
 - **Plant a misread.** The preview counts two boxes of ten auxiliary blocks as two individual parts and lowers the margin floor if necessary. The resulting quote is $252.72 short. The key blocks Apply while it would leave automatically. This is a deliberate test, never an observed model error. Only rules can be applied.
-- **Type a request.** The four lines from Win's public email illustrate the limits of this catalog. Try the cable tab, change a quantity or choose a new buyer. The six gate buttons open saved examples under the proposed rules.
+- **Type a request.** Click the receipt to edit the email, change a quantity or choose a new buyer. The six gate buttons open saved examples under the proposed rules.
 - **Compare the readers.** Switch from Gemma alone to the saved Claude reading for H05. The reel size in the comment changes the decision. Inspect held-out misses H02 and H09 or explore any request in the original run.
 
 ## Run locally
@@ -35,9 +35,9 @@ The [replay](src/engine/pipeline.ts) reuses these decisions' inputs. Its [automa
 
 ## What is mock
 
-Kestrel Industrial Supply, the accounts, products, prices, inventory, cross-references and 48 saved requests are fictional. “Sent” is a routing decision. Nothing is emailed or posted to an ERP. Win's public example uses mechanical parts outside the mock electrical catalog. The other editor samples are invented. [Data sources](data/SOURCES.md) describes each file.
+Kestrel Industrial Supply, the accounts, products, prices, inventory, cross-references and 48 saved requests are fictional. “Sent” is a routing decision. Nothing is emailed or posted to an ERP. The four mechanical descriptions and quantities come from Win. Their catalog numbers, costs, prices and inventory are invented. The other editor samples are invented. [Data sources](data/SOURCES.md) describes each file.
 
-Typed text stays in the browser. A [pattern reader](src/engine/reader.ts) passes it to the same pricing and gate logic under the preview rules. It can miss free-form wording. Even a clean reading needs a person. The editor has no answer key and never enters the scored batch.
+Typed text stays in the browser. A [pattern reader](src/engine/reader.ts) passes it to the same pricing and gate logic under the preview rules. It can miss free-form wording. The desk converts metres to feet after totaling reel lengths, rounding up to the next whole foot. Unverified quantities and incompatible measures stay unpriced. Even a clean reading needs a person. The editor has no answer key and never enters the scored batch.
 
 ## Reproduce the results
 

@@ -64,3 +64,22 @@ export function Limit({ value, change, name }: { value: number; change: (v: numb
     </label>
   )
 }
+
+export function Margin({ value, change, name }: { value: number; change: (v: number) => void; name: string }) {
+  return (
+    <label className="range">
+      <span>
+        Minimum margin <output>{value}%</output>
+      </span>
+      <input
+        aria-label={name}
+        type="range"
+        min={10}
+        max={25}
+        step={0.5}
+        value={value}
+        onChange={(e) => change(Number(e.target.value))}
+      />
+    </label>
+  )
+}
