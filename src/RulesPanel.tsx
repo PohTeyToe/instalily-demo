@@ -1,150 +1,87 @@
-import { PLANTED, ROW_BY_ID } from './data.ts'
-import type { ReplayChange } from './engine/pipeline.ts'
-import { SHIPPED_RULES, type Rules, type SubstitutePolicy } from './engine/types.ts'
-import { GATE_SHORT, LaneChip, fmtMoney } from './ui.tsx'
+import { KEY, PLANTED, REQUESTS } from './data.ts'
+import { canApply, original, sameRules, savedBatch, type Batch } from './desk.ts'
+import type { Rules } from './engine/types.ts'
+import { dollars, LANES, LANE_LABEL, Limit } from './ui.tsx'
+import type { Browse } from './Queue.tsx'
 
-const same = (a: Rules, b: Rules) => JSON.stringify(a) === JSON.stringify(b)
+const {requestId} = PLANTED
+const box = KEY.get(requestId)!.lines.find(l => l.per_pack)!
+const singles = PLANTED.extraction.lines.find(l => l.ref === box.ref)!.qty
 
-function describe(r: Rules) {
-  const sub = r.substitutePolicy === 'review' ? 'substitutes reviewed' : r.substitutePolicy === 'hold' ? 'substitutes held' : 'substitutes sent'
-  return `floor ${r.marginFloorPct}%, cap ${fmtMoney(r.orderCap).replace('.00', '')}, new customers ${r.newCustomerGate ? 'held' : 'not held'}, ${sub}`
+function PackingSlip({batch, inspect}: {batch: Batch; inspect: () => void}) {
+  const mistake = batch.decisions.get(requestId)!
+  return <div className="packing">
+    <div className="boxes" aria-hidden="true">
+      {Array.from({ length: box.qty }, (_, i) => <span key={i}>
+        {Array.from({length: box.per_pack!}, (_,j) => <i key={j} className={j < singles / box.qty ? 'solid' : ''}/>)}
+      </span>)}
+    </div>
+    <p>Reading {box.qty} boxes of {box.per_pack} as {singles} parts cuts <b>{dollars(original.get(requestId)!.total - mistake.total)}</b> off the quote.</p>
+    <button className="text" onClick={inspect}>Inspect {requestId} ↗</button>
+  </div>
 }
 
-export function RulesPanel({
-  draft,
-  setDraft,
-  applied,
-  onApply,
-  onReset,
-  planted,
-  setPlanted,
-  result,
-  appliedWrong,
-  total,
-  onOpen,
-}: {
-  draft: Rules
-  setDraft: (r: Rules) => void
-  applied: Rules
-  onApply: () => void
-  onReset: () => void
-  planted: boolean
-  setPlanted: (p: boolean) => void
-  result: { changes: ReplayChange[]; lanes: Record<'untouched' | 'review' | 'held', number>; wrongUntouched: number }
-  appliedWrong: number
-  total: number
-  onOpen: (id: string) => void
+export function RulesPanel({ batch, applied, change, browse, reset, plant, apply }: {
+  batch: Batch; applied: Batch; change: (rules: Rules) => void; browse: (options: Browse) => void
+  reset: () => void; plant: () => void; apply: () => void
 }) {
-  const rules = draft
-  const proposing = !same(draft, applied)
-  const refused = proposing && result.wrongUntouched > 0
-  const set = <K extends keyof Rules>(k: K, v: Rules[K]) => setDraft({ ...rules, [k]: v })
-
-  return (
-    <div className="rules">
-      <form className="controls" onSubmit={(e) => e.preventDefault()} aria-label="Proposed rules">
-        <label className="ctl">
-          <span className="ctl-top">
-            <span>Margin floor</span>
-            <output className="mono">{rules.marginFloorPct.toFixed(1)}%</output>
-          </span>
-          <input aria-label="Margin floor, percent" type="range" min={10} max={25} step={0.5} value={rules.marginFloorPct} onChange={(e) => set('marginFloorPct', Number(e.target.value))} />
-          <span className="ctl-note">Shipped at {SHIPPED_RULES.marginFloorPct}%. Below it, a quote is held.</span>
-        </label>
-        <label className="ctl">
-          <span className="ctl-top">
-            <span>Auto-send order cap</span>
-            <output className="mono">{fmtMoney(rules.orderCap).replace('.00', '')}</output>
-          </span>
-          <input aria-label="Auto-send order cap, dollars" type="range" min={1000} max={40000} step={500} value={rules.orderCap} onChange={(e) => set('orderCap', Number(e.target.value))} />
-          <span className="ctl-note">Shipped at {fmtMoney(SHIPPED_RULES.orderCap).replace('.00', '')}. Above it, a quote is held.</span>
-        </label>
-        <label className="ctl ctl-check">
-          <input type="checkbox" checked={rules.newCustomerGate} onChange={(e) => set('newCustomerGate', e.target.checked)} />
-          <span>
-            Hold new customers
-            <span className="ctl-note">Senders with no account, or an account opened this month.</span>
-          </span>
-        </label>
-        <fieldset className="ctl">
-          <legend>Substitutes</legend>
-          <div className="seg" role="radiogroup" aria-label="Substitute policy">
-            {(['review', 'hold', 'send'] as SubstitutePolicy[]).map((p) => (
-              <button key={p} type="button" role="radio" aria-checked={rules.substitutePolicy === p} className={rules.substitutePolicy === p ? 'on' : ''} onClick={() => set('substitutePolicy', p)}>
-                {p === 'review' ? 'Review' : p === 'hold' ? 'Hold' : 'Send untouched'}
-              </button>
-            ))}
+  const { rules, changes, planted } = batch
+  const refusal = changes.find(c => c.wrong)
+  const moved = changes.filter(c => c.from !== c.to)
+  const current = sameRules(applied.rules, rules)
+  const showReset = planted || !current || !sameRules(rules, savedBatch.rules)
+  const query = {batch, name: 'Rule preview'}
+  return <section id="rules" className="band">
+    <div className="wrap">
+      <div className="kicker">Rule replay · Mock orders</div>
+      <h2>Which quotes would go out?</h2>
+      <p>Change a rule. Your browser replays all {REQUESTS.length} requests before you apply it.</p>
+      <div className="spread">
+        <div className="controls">
+          <Limit name="Replay quote limit" value={rules.orderCap} change={orderCap=>change({...rules, orderCap})}/>
+          <label className="range">
+            <span>Minimum margin <output>{rules.marginFloorPct}%</output></span>
+            <input aria-label="Minimum margin" type="range" min={10} max={25} step={0.5} value={rules.marginFloorPct}
+              onChange={e=>change({...rules,marginFloorPct:Number(e.target.value)})}/>
+          </label>
+          <label className="switch">Hold new customers<input type="checkbox" checked={rules.newCustomerGate}
+            onChange={e=>change({...rules,newCustomerGate:e.target.checked})}/></label>
+          <div className="seg" role="group" aria-label="Substitutes">
+            <span>Substitutes</span>
+            {(['review','hold','send'] as const).map(p => <button key={p} aria-pressed={rules.substitutePolicy===p}
+              onClick={()=>change({...rules,substitutePolicy:p})}>{p[0].toUpperCase()+p.slice(1)}</button>)}
           </div>
-        </fieldset>
-        <div className="rule-actions">
-          <button type="button" className="apply" disabled={!proposing || refused} onClick={onApply}>
-            {refused ? 'Refused' : 'Apply to the queue'}
-          </button>
-          <button type="button" className="reset" disabled={same(draft, SHIPPED_RULES) && same(applied, SHIPPED_RULES)} onClick={onReset}>
-            Reset to shipped rules
+          <button className="plant" aria-pressed={planted} onClick={plant}>
+            <b>{planted ? 'Remove misread' : 'Plant a misread'}</b>
+            <small>{planted ? 'Restore applied rules' : 'Mock error + lower margin'}</small>
           </button>
         </div>
-        <label className="ctl ctl-check plant">
-          <input type="checkbox" checked={planted} onChange={(e) => setPlanted(e.target.checked)} />
-          <span>
-            Plant a misread to test the check
-            <span className="ctl-note">{PLANTED.what}</span>
-          </span>
-        </label>
-      </form>
-
-      <div className="replay" aria-live="polite">
-        <p className="in-effect">
-          In effect: {describe(applied)}{same(applied, SHIPPED_RULES) ? ' (as shipped)' : ''}.
-        </p>
-        {appliedWrong > 0 && (
-          <p className="blocked" role="alert">
-            With the planted misread, the rules in effect already send {appliedWrong} wrong quote{appliedWrong === 1 ? '' : 's'} untouched. A new misread can do this to a live rule.
-          </p>
-        )}
-        <p className="replay-sum">
-          Proposed: <strong>{result.lanes.untouched}</strong> sent untouched, <strong>{result.lanes.review}</strong> after review, <strong>{result.lanes.held}</strong> held.{' '}
-          Wrong quotes sent untouched: <strong className={result.wrongUntouched ? 'bad' : ''}>{result.wrongUntouched}</strong>.
-        </p>
-        {refused ? (
-          <p className="blocked" role="alert">
-            Refused. This change would send {result.wrongUntouched} quote{result.wrongUntouched === 1 ? '' : 's'} out untouched that the answer key says {result.wrongUntouched === 1 ? 'is' : 'are'} wrong. The queue keeps the rules in effect.
-          </p>
-        ) : proposing ? (
-          <p className="safe">Safe to apply: by the answer key, none of the {total} saved requests would go out untouched with a wrong line, quantity, price or date, or with a claim or ask left unanswered.</p>
-        ) : null}
-
-        {!proposing ? (
-          <p className="replay-empty">Move a rule and all {total} requests replay here from their saved extractions, with no model call. Nothing reaches the queue until you apply it, and a change that sends a wrong quote cannot be applied.</p>
-        ) : result.changes.length === 0 ? (
-          <p className="replay-empty">No request changes lane under the proposed rules.</p>
-        ) : (
-          <table className="changes">
-            <thead>
-              <tr>
-                <th>Request</th>
-                <th>In effect</th>
-                <th>Proposed</th>
-                <th>Gates</th>
-              </tr>
-            </thead>
-            <tbody>
-              {result.changes.map((c) => (
-                <tr key={c.id} className={c.wrong ? 'is-wrong' : ''}>
-                  <td data-label="Request"><div className="cell">
-                    <button type="button" className="linkish" onClick={() => onOpen(c.id)}>
-                      <span className="mono">{c.id}</span> {ROW_BY_ID.get(c.id)?.decision.accountName}
-                    </button>
-                  </div></td>
-                  <td data-label="In effect"><div className="cell"><LaneChip lane={c.from} /></div></td>
-                  <td data-label="Proposed"><div className="cell"><LaneChip lane={c.to} wrong={c.wrong} /></div></td>
-                  <td data-label="Gates"><div className="cell">{c.gates.map((g) => GATE_SHORT[g]).join(', ') || 'none'}</div></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
+        <div className="outcomes">
+          <div className="label-row">
+            <b>{planted ? 'Preview with mock error' : current ? 'Applied queue' : 'Rule preview'}</b>
+            <button className="text" onClick={() => browse(current && !planted ? {batch:applied,name:'Applied queue'} : query)}>Open all ↗</button>
+          </div>
+          {LANES.map(lane => {
+            const count = batch.lanes[lane]
+            return <button key={lane} className={'lane '+lane} disabled={!count} onClick={()=>browse({...query,lane})}>
+              <span>{LANE_LABEL[lane]} <b>{count} ↗</b></span>
+              <span className="slips" aria-hidden="true">{REQUESTS.map((r,i)=><i key={r.id} className={i<count ? 'filled' : ''}/>)}</span>
+            </button>
+          })}
+          {planted && <PackingSlip batch={batch} inspect={()=>browse({...query,id:requestId})}/>}
+          <div className="actions">
+            <div className="feedback" aria-live="polite">
+              {refusal ? <b className="bad">{refusal.id} would go out wrong.</b>
+                : planted ? 'The mock error stays held.' : current ? 'The queue uses these rules.'
+                : moved.length ? <button className="text" onClick={()=>browse({...query, changed:true})}>See what moved ({moved.length}) ↗</button>
+                : 'No quotes moved.'}
+            </div>
+            {showReset && <button className="text" onClick={reset}>Reset</button>}
+            <button className={refusal ? 'primary refused' : 'primary'} onClick={apply} disabled={!canApply(batch,applied.rules)}>{refusal ? 'Apply refused' : 'Apply'}</button>
+          </div>
+          <small>Apply checks automatic sends against the answer key. It saves only the rules for this visit.</small>
+        </div>
       </div>
     </div>
-  )
+  </section>
 }

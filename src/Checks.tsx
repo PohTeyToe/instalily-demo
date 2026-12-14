@@ -1,127 +1,84 @@
-import { FINDINGS, HEADLINE, ROWS, RUN_LOG, SET_LABEL } from './data.ts'
-import type { SetHeadline } from './engine/pipeline.ts'
+import { useState } from 'react'
+import { HEADLINE, KEY, RECORDS, ROWS, SET_LABEL, REQUESTS } from './data.ts'
+import { EXTRACTION_SCHEMA_VERSION, type SetId } from './engine/types.ts'
+import { dollars, fmtSecs, LaneChip, LANE_LABEL, SETS, WIN } from './ui.tsx'
 
-const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : 'n/a')
+const times = Array.from(RECORDS.values(),r=>r.small.ms).sort((a,b)=>a-b)
+const median = (times[Math.floor((times.length-1)/2)]+times[Math.floor(times.length/2)])/2
+const reel = ROWS.find(r=>r.smallOnly && r.smallOnly.lane!==r.decision.lane)!
+const cable = KEY.get(reel.id)!.lines.find(l=>l.uom==='reel')!
+const note = REQUESTS.find(r=>r.id===reel.id)!.body.split('\n').find(s=>s.includes(cable.ref))!.split(',').at(-1)
+const missed = ROWS.filter(r=>r.set==='held_out' && r.score.linesRight<r.score.linesTotal)
 
-function Row({ name, h }: { name: string; h: SetHeadline }) {
-  return (
-    <tr>
-      <th scope="row">{name}</th>
-      <td className="num">{h.requests}</td>
-      <td className="num mono">
-        {h.linesRight}/{h.linesTotal} <span className="muted">{pct(h.linesRight, h.linesTotal)}</span>
-      </td>
-      <td className="num mono">
-        {h.laneAsDesigned}/{h.requests}
-      </td>
-      <td className="num mono">
-        {h.laneAndGatesAsDesigned}/{h.requests}
-      </td>
-      <td className={`num mono ${h.wrongUntouched ? 'bad' : 'good'}`}>{h.wrongUntouched}</td>
-    </tr>
-  )
+function Cable({second}: {second:boolean}) {
+  return <svg className="cable" viewBox="0 0 230 130" aria-hidden="true" stroke="#143d35" strokeWidth="2.6">
+    {Array.from({length:cable.qty},(_,i)=><g key={i} transform={`translate(${42+i*99} 65) rotate(-10)`}>
+      <ellipse cx="35" cy="0" rx="22" ry="49" fill="#ffdf99"/>
+      <path fill={second?'#f6a139':'#a3bdb1'} d="M0-37h35c21 0 21 74 0 74H0Z"/>
+      {Array.from({length:6},(_,j)=><path key={j} fill="none" strokeWidth="1.5" transform={`translate(${j*6} 0)`} d="M0-37c21 0 21 74 0 74"/>)}
+      <ellipse rx="24" ry="49" fill="#e2a05f"/>
+      <ellipse cx="-5" rx="23" ry="49" fill="#ffdf99"/>
+      <ellipse cx="-5" rx="8" ry="16" fill="#926541"/>
+    </g>)}
+  </svg>
 }
 
-
-export function Checks({ onOpen }: { onOpen: (id: string) => void }) {
-  const frozen = RUN_LOG.events[0]
-  const traps = RUN_LOG.events.find((e) => 'traps_key_sha256' in e)
-  const missRows = ROWS.filter((r) => r.score.misses.length)
-  return (
-    <div className="checks">
-      <p>
-        The answer key lists, for every request, the lines a careful reader should pull out, the right part and quantity for each, and the
-        lane I designed it to land in. It was written and committed before any model run. Its SHA-256 at that moment was{' '}
-        <span className="mono hash">{String(frozen.answer_key_sha256)}</span> ({frozen.at.replace('T', ' ').replace('Z', ' UTC')}).
-        {traps && (
-          <>
-            {' '}The {HEADLINE.traps.requests} trap requests and their key came later, after the first runs and the first review, and were frozen before the model saw
-            them (SHA-256 <span className="mono hash">{String(traps.traps_key_sha256)}</span>, {traps.at.replace('T', ' ').replace('Z', ' UTC')}).
-            They target misreads I expected, so they are not a blind set.
-          </>
-        )}
-      </p>
-      <div className="scroll-x">
-        <table className="score">
-          <thead>
-            <tr>
-              <th>Set</th>
-              <th className="num">Requests</th>
-              <th className="num">Lines resolved right</th>
-              <th className="num">Lane as designed</th>
-              <th className="num">Lane and gates as designed</th>
-              <th className="num">Wrong, sent untouched</th>
-            </tr>
-          </thead>
-          <tbody>
-            <Row name="Tuning" h={HEADLINE.tuning} />
-            <Row name="Held-out" h={HEADLINE.held_out} />
-            <Row name="Traps" h={HEADLINE.traps} />
-          </tbody>
-        </table>
+export function Checks({open}: {open:(id:string)=>void}) {
+  const [second,setSecond] = useState(false)
+  const [set,choose] = useState<SetId>('held_out')
+  const h = HEADLINE[set]
+  const all = HEADLINE.all
+  return <section id="checks" className="band">
+    <div className="wrap">
+      <div className="kicker">Recorded readings · mock requests</div>
+      <h2>How much cable did they order?</h2>
+      <p>Gemma missed a note on reel size. Let Claude read the same spreadsheet.</p>
+      <div className="results">
+        <div className="controls">
+          <div className="label-row"><strong>{reel.decision.accountName}</strong><button className="text" onClick={()=>open(reel.id)}>Open {reel.id} ↗</button></div>
+          <div className="clue"><span>Buyer’s note</span> <mark className={second?'found':''}>{note}</mark></div>
+          <div className="spools">
+            <Cable second={second}/>
+            <div key={String(second)}>
+              <b>{second ? `${cable.qty} × ${cable.per_pack} ft` : `${cable.qty} reels`}</b>
+              <span>{second ? dollars(reel.decision.total)+' quote' : 'Length unknown'}</span>
+              <LaneChip lane={second ? reel.decision.lane : reel.smallOnly!.lane}/>
+            </div>
+          </div>
+          <div className="seg">
+            <button aria-pressed={!second} onClick={()=>setSecond(false)}>Gemma alone</button>
+            <button aria-pressed={second} onClick={()=>setSecond(true)}>With Claude</button>
+          </div>
+          <details><summary>When does Gemma need help?</summary>
+            <p>Gemma read all {all.requests} mock requests into typed lines. Plain TypeScript matches and prices each part, checks branch stock against the required-by date and runs the six gates. It drops a part number the request never wrote.</p>
+            <p>Code called Claude only when Gemma failed the versioned schema ({EXTRACTION_SCHEMA_VERSION}) or left a line unresolved. Gemma handled {all.smallAlone} alone. Of {all.escalated} handoffs, {all.escalationChangedLane} changed the decision.</p>
+            <p>Median Gemma read · {fmtSecs(median)} on a shared CPU, including queue time for early runs.</p>
+            <div className="links">{ROWS.filter(r=>RECORDS.get(r.id)?.escalation).map(r=>
+              <button key={r.id} className="text" onClick={()=>open(r.id)}>{r.id} ↗</button>)}</div>
+          </details>
+        </div>
+        <div className="outcomes">
+          <h3>Check the original run</h3>
+          <div className="seg" role="group" aria-label="Scored requests">
+            {SETS.map(s=><button key={s} aria-pressed={s===set} onClick={()=>choose(s)}>{SET_LABEL[s]}</button>)}
+          </div>
+          <div key={set} className="scores">
+            <p><b>{h.requests} {SET_LABEL[set].toLowerCase()} requests</b> · {set==='held_out' ? 'I wrote these and their answer key before any model ran. I scored them separately.' : set==='traps' ? 'Added later to target likely mistakes. The models saw them after the key was frozen.' : 'Used to refine the engine before the held-out run.'}</p>
+            <span className="label-row">Lines matched <b>{h.linesRight} / {h.linesTotal}</b></span>
+            <div className="bar"><i style={{width:h.linesRight/h.linesTotal*100+'%'}}/></div>
+            {set==='held_out' && missed.map(r=><div className="miss" key={r.id}>
+              <button className="text" onClick={()=>open(r.id)}>{r.id} ↗</button>
+              <span><b>{LANE_LABEL[r.decision.lane]}.</b> {r.id==='H02' ? 'Line 1 joined words that were apart. Line 2 used “couplers” and the matcher only knew “coupler”.' : 'Both readers shortened line 2 to “reflectors, 80mm”. The buyer wrote “reflectors to go with them, 80mm”.'}</span>
+            </div>)}
+            <details><summary>Original scores and decisions</summary>
+              <p>{h.untouched} sent untouched · {h.review} sent after review · {h.held} held. Wrong quotes sent untouched · {h.wrongUntouched}.</p>
+              <p>Expected decision · {h.laneAsDesigned}/{h.requests}. Both decision and gates · {h.laneAndGatesAsDesigned}/{h.requests}.</p>
+              <div className="links">{ROWS.filter(r=>r.set===set).map(r=><button className="text" key={r.id} onClick={()=>open(r.id)}>{r.id} ↗</button>)}</div>
+            </details>
+          </div>
+        </div>
       </div>
-      <p className="note">
-        "Lines resolved right" checks the quote: the part and catalog quantity code ended up with, against the key. In this run every line
-        resolved right was also read exactly as written, and every miss was a reading miss, so a separate reading column would repeat it.
-        "Lane as designed" counts the lane alone; the next column also needs the same gates. The held-out requests were never used to tune
-        the prompt.
-      </p>
-
-      <h3 className="sub">Every miss, and what code did about it</h3>
-      {missRows.length === 0 ? (
-        <p>No misses against the key.</p>
-      ) : (
-        <ul className="misses">
-          {missRows.map((r) => {
-            const f = FINDINGS.items.find((x) => x.id === r.id)
-            return (
-              <li key={r.id}>
-                <div className="miss-id">
-                  <button type="button" className="linkish mono" onClick={() => onOpen(r.id)}>
-                    {r.id}
-                  </button>
-                  {r.set !== 'tuning' && <span className="ho">{SET_LABEL[r.set].toLowerCase()}</span>}
-                </div>
-                <div>
-                  {f ? <p>{f.what}</p> : null}
-                  <ul className="miss-raw">
-                    {r.score.misses.map((m) => (
-                      <li key={m} className={m.startsWith('WRONG') ? 'bad' : ''}>
-                        {m.replaceAll('[]', '[no gates]')}
-                      </li>
-                    ))}
-                  </ul>
-                  {f ? <p className="did">{f.codeDid}</p> : null}
-                </div>
-              </li>
-            )
-          })}
-        </ul>
-      )}
-      {FINDINGS.notes.map((n) => (
-        <p key={n}>{n}</p>
-      ))}
-
-      <h3 className="sub">Changed after seeing outputs</h3>
-      <ul className="changed-after">
-        {FINDINGS.changedAfter.map((n) => (
-          <li key={n}>{n}</li>
-        ))}
-      </ul>
-
-      <h3 className="sub">The check that fails the build</h3>
-      <p>
-        <span className="mono">tests/invariant.test.ts</span> decides every request from the saved model output under the shipped rules and fails
-        if any one would go out untouched with a line, quantity, unit price, total or date the key disagrees with. Prices are checked against a
-        second price-list implementation in <span className="mono">src/engine/score.ts</span> that never calls the engine. Other tests check that
-        the page's in-browser decisions equal <span className="mono">data/decisions.json</span>, that the answer key's own lines land where they
-        were designed to, and the engine's matching, pricing and date rules. <span className="mono">npm run build</span> runs the tests first,
-        so a failing check stops the build. <span className="mono">.github/workflows/ci.yml</span> runs that build on every push to the{' '}
-        <a href="https://github.com/PohTeyToe/instalily-demo/actions" target="_blank" rel="noreferrer">
-          public repo
-        </a>
-        ; the first run passed on Dec 12, 2026. Vercel runs the same build, tests first, before each deploy.
-      </p>
+      <a className="source" href={WIN} target="_blank" rel="noreferrer">“It escalates. It doesn't guess.” · InstaLILY Win ↗</a>
     </div>
-  )
+  </section>
 }

@@ -46,3 +46,10 @@ Used only as quoted rules and wording on the page. No InstaLILY code, data or mo
 | `findings.json` | Written after the runs: what each miss was and what code did about it. Every number in it comes from the files above |
 
 The rule replay on the page recomputes decisions in the browser from `extractions/*.json` with the same engine code. No model is called from the page.
+
+## Request editor
+
+`samples.json` contains the four line items in the illustrative inbound email on
+[InstaLILY Win](https://www.instalily.ai/lily-for-sales/win) under “The awkward twenty percent”
+(read 2026-12-14), plus three mock prompts for this catalog. The sample buyer has no account
+at the mock desk. The Win email is outside the scored requests. This demo never sends it to Win.

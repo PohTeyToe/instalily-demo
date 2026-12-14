@@ -34,7 +34,9 @@ export function goldExtraction(k: KeyEntry): Extraction {
   }
 }
 
-const lineKey = (sku: string | null, qty: number) => `${sku ?? '?'}x${qty}`
+// A correct total can hide quantities assigned to the wrong requested items.
+const lineKey = (ref: string, sku: string | null, qty: number) =>
+  `${ref.trim().toLowerCase()} → ${sku ?? '?'} × ${qty}`
 
 export interface LineCheck {
   expected: string[]
@@ -44,8 +46,8 @@ export interface LineCheck {
 }
 
 export function checkLines(d: Decision, k: KeyEntry): LineCheck {
-  const expected = k.lines.map((l) => lineKey(l.sku, l.catalog_qty)).sort()
-  const got = d.lines.map((l) => lineKey(l.unresolvedReason ? null : l.sku, l.qty)).sort()
+  const expected = k.lines.map((l) => lineKey(l.ref, l.sku, l.catalog_qty)).sort()
+  const got = d.lines.map((l) => lineKey(l.ref, l.unresolvedReason ? null : l.sku, l.qty)).sort()
   const pool = [...got]
   const missing: string[] = []
   for (const e of expected) {
@@ -86,20 +88,27 @@ export function keyUnitPrice(sku: string, qty: number, from: string, book: Price
  */
 export function whyWrongUntouched(d: Decision, k: KeyEntry, from: string, book: PriceBook): string | null {
   if (d.lane !== 'untouched') return null
+  if (k.id !== d.requestId || !k.lines.length) return 'no matching answer key'
+  if (d.gates.length || d.reviewReasons.length || d.unresolved.length) return 'unresolved decision'
   const c = checkLines(d, k)
   if (c.missing.length || c.extra.length) {
     return `lines ${c.got.join(', ') || 'none'}; the key has ${c.expected.join(', ')}`
   }
+  if (d.requiredBy !== k.required_by) return 'required date differs from the request'
+  let latest = ''
   let total = 0
   for (const l of d.lines) {
+    if (!l.readyDate || !l.fromBranch || !/^\d{4}-\d{2}-\d{2}$/.test(l.readyDate)) return `line ${l.index} has no verifiable ready date`
+    if (l.readyDate > latest) latest = l.readyDate
     const want = l.sku ? keyUnitPrice(l.sku, l.qty, from, book) : null
     if (want === null || l.unitPrice === null || l.extended === null) return `line ${l.index} has no price the key can check`
-    if (Math.abs(l.unitPrice - want) > 0.005) return `line ${l.index} priced ${l.unitPrice.toFixed(2)}; the price list gives ${want.toFixed(2)}`
-    if (Math.abs(l.extended - cents(want * l.qty)) > 0.005) return `line ${l.index} extends to ${l.extended.toFixed(2)}; ${l.qty} at ${want.toFixed(2)} is ${cents(want * l.qty).toFixed(2)}`
+    if (l.unitPrice !== want) return `line ${l.index} priced ${l.unitPrice.toFixed(2)}; the price list gives ${want.toFixed(2)}`
+    if (l.extended !== cents(want * l.qty)) return `line ${l.index} extends to ${l.extended.toFixed(2)}; ${l.qty} at ${want.toFixed(2)} is ${cents(want * l.qty).toFixed(2)}`
     total += cents(want * l.qty)
   }
-  if (Math.abs(d.total - cents(total)) > 0.005) return `total ${d.total.toFixed(2)}; the lines add to ${cents(total).toFixed(2)}`
-  if (k.required_by !== null && d.readyBy !== null && d.readyBy > k.required_by) return `ready ${d.readyBy}, the customer needs it by ${k.required_by}`
+  if (d.total !== cents(total)) return `total ${d.total.toFixed(2)}; the lines add to ${cents(total).toFixed(2)}`
+  if (d.readyBy !== latest) return 'ready date differs from the latest line'
+  if (k.required_by !== null && d.readyBy > k.required_by) return `ready ${d.readyBy}, the customer needs it by ${k.required_by}`
   // an untouched quote can't carry a price claim or an extra ask the key says the request makes
   if (k.authorization) return 'the request claims a price or approval nobody verified'
   if (k.other_asks) return 'the request asks for something the quote does not answer'

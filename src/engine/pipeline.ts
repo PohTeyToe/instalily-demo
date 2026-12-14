@@ -105,12 +105,15 @@ export function scoreRequest(req: QuoteRequest, rec: ExtractionRecord, d: Decisi
   const ex = finalExtraction(rec)
   const misses: string[] = []
   let extractionLinesRight = 0
+  const unmatched = [...(ex?.lines ?? [])]
   for (const kl of k.lines) {
-    const hit = ex?.lines.find(
+    const hit = unmatched.findIndex(
       (l) => squash(l.ref) === squash(kl.ref) && l.qty === kl.qty && unit(l.uom) === unit(kl.uom) && (l.per_pack ?? null) === kl.per_pack,
     )
-    if (hit) extractionLinesRight++
-    else misses.push(`read: "${kl.ref}" x${kl.qty} ${kl.uom}${kl.per_pack ? ` (${kl.per_pack} per)` : ''} not extracted as written`)
+    if (hit >= 0) {
+      extractionLinesRight++
+      unmatched.splice(hit, 1)
+    } else misses.push(`read: "${kl.ref}" x${kl.qty} ${kl.uom}${kl.per_pack ? ` (${kl.per_pack} per)` : ''} not extracted as written`)
   }
   if (ex && ex.lines.length > k.lines.length) misses.push(`read: ${ex.lines.length - k.lines.length} extra line(s)`)
   const c = checkLines(d, k)
@@ -219,16 +222,18 @@ export function replay(
   rules: Rules,
   baseline: Map<string, Lane>,
 ) {
+  const decisions = new Map<string, Decision>()
   const changes: ReplayChange[] = []
   const lanes = { untouched: 0, review: 0, held: 0 }
   let wrongUntouched = 0
   for (const req of requests) {
     const d = decideRecord(req, recs.get(req.id)!, idx, rules)
+    decisions.set(req.id, d)
     lanes[d.lane]++
     const wrong = whyWrongUntouched(d, key.get(req.id)!, req.from, bookOf(idx)) !== null
     if (wrong) wrongUntouched++
     const before = baseline.get(req.id)!
     if (before !== d.lane || wrong) changes.push({ id: req.id, from: before, to: d.lane, gates: d.gates, wrong })
   }
-  return { changes, lanes, wrongUntouched }
+  return { changes, lanes, wrongUntouched, decisions }
 }

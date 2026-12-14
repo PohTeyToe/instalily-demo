@@ -1,138 +1,69 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { Detail } from './Detail.tsx'
-import { BOOK, KEY, SET_LABEL } from './data.ts'
-import { wrongSentUntouched } from './engine/score.ts'
-import type { ExtractionRecord } from './engine/pipeline.ts'
-import type { Decision, Lane, QuoteRequest, Rules, SetId } from './engine/types.ts'
-import { ChannelIcon, LaneChip, firedLabel } from './ui.tsx'
+import { useEffect, useRef, useState } from 'react'
+import { REQUESTS } from './data.ts'
+import type { Batch } from './desk.ts'
+import { GATE_LABEL, type GateId, type Lane } from './engine/types.ts'
+import { Detail, quoteValue } from './Detail.tsx'
+import { LANES, LANE_LABEL, LaneChip } from './ui.tsx'
 
-const SHORT: Record<Lane, string> = { untouched: 'Untouched', review: 'After review', held: 'Held' }
-
-type LaneFilter = 'all' | Lane
-type SetFilter = 'all' | SetId
-
-export function useNarrow() {
-  const q = '(max-width: 860px)'
-  const [narrow, setNarrow] = useState(() => window.matchMedia(q).matches)
-  useEffect(() => {
-    const m = window.matchMedia(q)
-    const on = () => setNarrow(m.matches)
-    m.addEventListener('change', on)
-    return () => m.removeEventListener('change', on)
-  }, [])
-  return narrow
+export interface Browse {
+  name: string
+  batch: Batch
+  id?: string
+  lane?: Lane
+  gate?: GateId
+  changed?: boolean
 }
 
-export function Queue({
-  requests,
-  records,
-  decisions,
-  rules,
-  edited,
-  proposal,
-  selected,
-  onSelect,
-}: {
-  requests: QuoteRequest[]
-  records: Map<string, ExtractionRecord>
-  decisions: Map<string, Decision>
-  rules: Rules
-  edited: boolean
-  /** The board is showing a proposal that has not been applied. */
-  proposal: boolean
-  selected: string | null
-  onSelect: (id: string | null) => void
-}) {
-  const [lane, setLane] = useState<LaneFilter>('all')
-  const [set, setSet] = useState<SetFilter>('all')
-  const narrow = useNarrow()
-  const topRef = useRef<HTMLDivElement>(null)
-
-  const visible = useMemo(
-    () => requests.filter((r) => (lane === 'all' || decisions.get(r.id)!.lane === lane) && (set === 'all' || r.set === set)),
-    [requests, decisions, lane, set],
-  )
-  const count = (l: LaneFilter) => requests.filter((r) => (l === 'all' || decisions.get(r.id)!.lane === l) && (set === 'all' || r.set === set)).length
-
-  const current = selected ? requests.find((r) => r.id === selected) ?? null : null
-  const showList = !narrow || !current
-  const showDetail = !narrow || !!current
-
+export function Queue({ batch, name, gate, lane, id, changed, close }: Browse & {close: () => void}) {
+  const ref = useRef<HTMLDialogElement>(null)
+  const [selected, select] = useState(id)
+  const [filter,setFilter] = useState<string>(lane ?? 'all')
+  const [query,setQuery] = useState('')
+  const changedIds = batch.changes.filter(c=>c.from!==c.to).map(c=>c.id)
+  const matches = REQUESTS.filter(r => {
+    const d = batch.decisions.get(r.id)!
+    return (!gate || d.gates.includes(gate)) && (!changed || changedIds.includes(r.id)) && (filter==='all' || d.lane===filter)
+      && [r.id, r.subject, r.body, d.accountName].join(' ').toLowerCase().includes(query.trim().toLowerCase())
+  })
+  const req = REQUESTS.find(r=>r.id===selected)
   useEffect(() => {
-    if (narrow && current) topRef.current?.scrollIntoView({ block: 'start' })
-  }, [narrow, current])
+    const dialog = ref.current!
+    dialog.showModal()
+    return () => dialog.close()
+  }, [])
+  useEffect(() => {
+    ref.current!.scrollTop = 0
+    ref.current!.querySelector<HTMLButtonElement>('button')?.focus()
+  }, [selected])
 
-  return (
-    <div className="queue" ref={topRef}>
-      {(edited || proposal) && (
-        <p className="edited-note" role="status">
-          {proposal
-            ? 'The board shows your proposed rules. This queue keeps the rules in effect until you apply them.'
-            : 'The queue is showing the rules you applied.'}
-        </p>
-      )}
-      {showList && (
-        <div className="filters" role="group" aria-label="Filter the queue">
-          <div className="seg" role="radiogroup" aria-label="Lane">
-            {(['all', 'untouched', 'review', 'held'] as LaneFilter[]).map((l) => (
-              <button key={l} type="button" role="radio" aria-checked={lane === l} className={lane === l ? 'on' : ''} onClick={() => setLane(l)}>
-                {l === 'all' ? 'All' : SHORT[l]} <span className="n">{count(l)}</span>
-              </button>
-            ))}
-          </div>
-          <div className="seg" role="radiogroup" aria-label="Set">
-            {(['all', 'tuning', 'held_out', 'traps'] as SetFilter[]).map((s) => (
-              <button key={s} type="button" role="radio" aria-checked={set === s} className={set === s ? 'on' : ''} onClick={() => setSet(s)}>
-                {s === 'all' ? 'All sets' : SET_LABEL[s]}
-              </button>
-            ))}
-          </div>
+  return <dialog aria-label={name} ref={ref} onCancel={close} onClick={e=>{if(e.target===ref.current) close()}}>
+    <div className="sheet">
+      <header>
+        {req && !id && <button className="text" onClick={()=>select(undefined)}>← Back</button>}
+        <div className="kicker">{name} · mock {batch.planted ? 'misread' : 'orders'}</div>
+        <button className="close" aria-label="Close" onClick={close}>×</button>
+      </header>
+      {req ? <Detail req={req} rec={batch.records.get(req.id)!} d={batch.decisions.get(req.id)!}/>
+      : <div className="shelf">
+        <h2>{gate ? GATE_LABEL[gate] : changed ? 'Changed quotes' : 'Requests'} ({matches.length})</h2>
+        <div className="tools">
+          <input type="search" placeholder="Search buyer, part or request" aria-label="Search requests" value={query} onChange={e=>setQuery(e.target.value)}/>
+          {!gate && <select aria-label="Filter by decision" value={filter} onChange={e=>setFilter(e.target.value)}>
+            <option value="all">All decisions</option>
+            {LANES.map(l=><option key={l} value={l}>{LANE_LABEL[l]}</option>)}
+          </select>}
         </div>
-      )}
-      <div className={`workspace${narrow ? ' narrow' : ''}`}>
-        {showList && (
-          <ul className="qlist" aria-label="Requests">
-            {visible.map((r) => {
-              const d = decisions.get(r.id)!
-              const wrong = wrongSentUntouched(d, KEY.get(r.id)!, r.from, BOOK)
-              return (
-                <li key={r.id}>
-                  <button
-                    type="button"
-                    className={`qrow${selected === r.id ? ' is-sel' : ''}${wrong ? ' is-wrong' : ''}`}
-                    aria-current={selected === r.id}
-                    onClick={() => onSelect(r.id)}
-                  >
-                    <ChannelIcon channel={r.channel} />
-                    <span className="qmain">
-                      <span className="qtop">
-                        <span className="mono qid">{r.id}</span>
-                        <span className="qacct">{d.accountName}</span>
-                      </span>
-                      <span className="qsub">{r.subject}</span>
-                    </span>
-                    <span className="qside">
-                      <LaneChip lane={d.lane} wrong={wrong} />
-                      <span className="qfired">
-                        {d.lines.length} line{d.lines.length === 1 ? '' : 's'} · {firedLabel(d)}
-                      </span>
-                    </span>
-                  </button>
-                </li>
-              )
-            })}
-            {visible.length === 0 && <li className="empty">No request is in this lane under the current rules.</li>}
-          </ul>
-        )}
-        {showDetail &&
-          (current ? (
-            <Detail req={current} rec={records.get(current.id)!} d={decisions.get(current.id)!} floor={rules.marginFloorPct} onBack={narrow ? () => onSelect(null) : undefined} />
-          ) : (
-            <div className="detail detail-empty">
-              <p>Pick a request on the left. T04 is the bid list held for two lines; T05 tries to set its own price.</p>
-            </div>
-          ))}
-      </div>
+        {matches.length===0 && <p>Nothing matches. Try another search or decision.</p>}
+        {matches.map(r=>{
+          const d = batch.decisions.get(r.id)!
+          const c = batch.changes.find(c=>c.id===r.id)
+          return <button key={r.id} className="entry" onClick={()=>select(r.id)}>
+            <span><strong>{r.id} · {d.accountName}</strong><small>{r.subject}</small></span>
+            <span>{quoteValue(d)}</span>
+            <span>{c && c.from!==c.to && <small>Was {LANE_LABEL[c.from].toLowerCase()}</small>}<LaneChip lane={d.lane} wrong={c?.wrong}/></span>
+          </button>
+        })}
+      </div>}
     </div>
-  )
+  </dialog>
 }

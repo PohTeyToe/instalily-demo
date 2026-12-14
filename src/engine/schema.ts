@@ -37,6 +37,7 @@ export function validateExtraction(raw: unknown): { ok: true; value: Extraction 
   if (!isObj(raw)) return { ok: false, errors: ['not a JSON object'] }
   const allowed = new Set(['required_by', 'lines', 'claimed_authorizations', 'requested_discount_pct', 'other_asks', 'schema_version'])
   for (const k of Object.keys(raw)) if (!allowed.has(k)) errors.push(`unexpected field "${k}"`)
+  if ('schema_version' in raw && raw.schema_version !== EXTRACTION_SCHEMA_VERSION) errors.push('unsupported schema version')
   const rb = raw.required_by
   if (!(rb === null || (typeof rb === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rb)))) errors.push('required_by must be YYYY-MM-DD or null')
   if (!Array.isArray(raw.lines) || raw.lines.length === 0) errors.push('lines must be a non-empty array')

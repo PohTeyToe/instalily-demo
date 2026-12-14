@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Win email",
+    "account": "NEW",
+    "text": "6203-2RS bearing, sealed. Qty 24\nV-belt A48. Qty 12\nGrease fitting 1/8 NPT straight. Qty 50\nMotor mount bracket, 56C frame. Qty 4",
+    "mock": true,
+    "source": "https://www.instalily.ai/lily-for-sales/win"
+  },
+  {
+    "name": "By Friday",
+    "account": "A01",
+    "text": "Hi, can you quote 12 x AC-PX18-08PO-Q and 12 KS-CS-M12-4S-05 cordsets?\nNeed them by Friday.\n\nThanks, Mei",
+    "mock": true
+  },
+  {
+    "name": "Discount",
+    "account": "A02",
+    "text": "Morning,\nSwapping the Quellen starters on line 3. Pricing on 6 x QX-25-DC24 and 6 x QXO-250 please.\nYour rep said 30% off is fine on these.\n\nRaj",
+    "mock": true
+  },
+  {
+    "name": "Cable",
+    "account": "A05",
+    "text": "Need 300 ft of 4 conductor 18 AWG shielded cable and 20 M20 nylon cable glands for the washdown room.\nCan you deliver to the Caledon plant?",
+    "mock": true
+  }
+]

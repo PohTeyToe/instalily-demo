@@ -2645,7 +2645,7 @@
       "misses": [
         "read: \"16 point digital input modules\" x6 each not extracted as written",
         "read: \"bus couplers\" x2 each not extracted as written",
-        "resolve: expected AC-IO-BUSx2, AC-IO-DI16x6; got ?x2, ?x6",
+        "resolve: expected 16 point digital input modules → AC-IO-DI16 × 6, bus couplers → AC-IO-BUS × 2; got 16 point digital input modules, your ardent rack → ? × 6, bus couplers, your ardent rack → ? × 2",
         "lane: held [], designed held [margin]"
       ]
     }
@@ -3285,7 +3285,7 @@
       "wrongUntouched": false,
       "misses": [
         "read: \"reflectors to go with them, 80mm\" x4 each not extracted as written",
-        "resolve: expected AC-PE-REF80x4; got ?x4"
+        "resolve: expected reflectors to go with them, 80mm → AC-PE-REF80 × 4; got reflectors, 80mm → ? × 4"
       ]
     }
   },

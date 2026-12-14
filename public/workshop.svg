@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 460" fill="none">
+ <defs>
+  <linearGradient id="wall" x2="0" y2="1">
+   <stop stop-color="#f8faf5"/><stop offset=".68" stop-color="#d2e3d9"/><stop offset="1" stop-color="#bed8cd"/>
+  </linearGradient>
+  <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#cbe5df"/><stop offset="1" stop-color="#fafae9"/></linearGradient>
+  <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#f8faf5"/><stop offset=".46" stop-color="#f8faf5" stop-opacity="0"/></linearGradient>
+  <pattern id="peg" width="14" height="14" patternUnits="userSpaceOnUse">
+   <circle cx="6" cy="6" r="1.45" fill="#9dbdb2"/>
+  </pattern>
+  <pattern id="floor" width="312" height="36" patternUnits="userSpaceOnUse" patternTransform="skewX(-38)">
+   <path d="M0 0H312M112 0V36" stroke="#a8956b" stroke-width="1.5"/>
+   <path d="M55 19h130m12 0h43m-151 8h80m-36-18h110m14 0h68M5 9h20" stroke="#a8956b" stroke-linecap="round"/>
+  </pattern>
+  <g id="windows">
+   <rect width="396" height="216" fill="#f8f8ec" stroke="#9dbab0" stroke-width="3"/>
+   <rect x="10" y="9" width="376" height="201" fill="url(#glass)"/>
+   <path d="M10 70h194a17 17 0 0 0-24-11 35 35 0 0 0-60-19 29 29 0 0 0-48 8 46 46 0 0 0-62-9M271 99h115V62q-22-5-34 12-34-9-48 11-20-5-33 14Z" fill="#fcfbef"/>
+   <path d="M10 205v-33h12v-33h45v18h38v-31l18-2 3-61h9l3 60h15l3-47h7l3 50h60v28h32v-35h72v37h18v-19h38v73H10Z" fill="#b4d0c6"/>
+   <path d="M10 210v-36h18l67-23v23l67-23v23l67-23v23h12v36m15 0v-29h10c6-17 18-19 26-14 8-24 24-25 40-15a32 32 0 0 1 54 3v55" fill="#98bbaf"/>
+   <path d="M36 187h187" stroke="#e6efdc" stroke-dasharray="15 6" stroke-width="13"/>
+   <path d="M10 209 152 9h35L47 209zm62 0L210 9h10L82 209zm172 0L383 9v63l-95 137" fill="#fff" opacity=".36"/>
+   <path d="M103 8v202M198 8v202M293 8v202M10 109h376" stroke="#8dafa6" stroke-width="10"/>
+   <path d="M101 8v202M196 8v202M291 8v202M10 107h376" stroke="#f4f5e7" stroke-width="6"/>
+   <path d="M10 210V9h376v201Z" stroke="#93b4ab" stroke-width="3"/>
+   <rect x="-10" y="212" width="416" height="10" rx="2" stroke="#9eb7ae" stroke-width="2" fill="#f8f9ec"/>
+  </g>
+  <g id="shelf">
+   <path d="M0 120V0h190v120" fill="#aec8be" stroke="#92b3a7" stroke-width="4"/>
+   <path d="M8 51V10h33v41m8 0V16h58v35m6 0V10h70v41M8 108V69h79v39m6 0V59h45v49m4 0V65h41v43" fill="#e9d5ad" stroke="#a6a88b" stroke-width="2"/>
+   <path d="M25 11v19m56-13v15m68-20v19M49 70v14m67-24v17m46-10v16" stroke="#c1b187" stroke-width="10"/>
+   <path d="M-4 54h198M-4 111h198" stroke="#82a99d" stroke-width="9"/>
+  </g>
+  <g id="lamp" stroke="#659487" stroke-width="2">
+   <path d="M0-180V-12" stroke-width="4"/><circle r="19" cy="29" fill="#fff4b4"/>
+   <rect x="-10" y="-14" width="20" height="20" rx="5" fill="#789e8c"/>
+   <path d="M-15-4h30l3 12q24 5 30 26h-96Q-42 13-18 8Z" fill="#76a28f"/>
+   <path d="M-11-1h16m-15 6H5m-43 22q5-10 20-14" stroke="#d2e4d2" stroke-width="4" stroke-linecap="round"/>
+   <rect x="-52" y="32" width="104" height="5" rx="2.5" fill="#bcd1b8"/>
+  </g>
+ </defs>
+ <rect width="1920" height="460" fill="url(#wall)"/>
+ <g opacity=".79">
+  <use xlink:href="#windows" x="126" y="49"/><use xlink:href="#windows" x="1398" y="49"/>
+  <use xlink:href="#windows" x="758" y="26"/>
+  <path d="M590 0v226m740-226v226m-740-90h-24V0m764 136h24V0M0 285h1920" stroke="#b1cdc2" stroke-width="10"/>
+  <rect x="578" y="134" width="175" height="167" rx="5" fill="url(#peg)" stroke="#a7c5ba" stroke-width="3"/>
+  <rect x="1167" y="134" width="175" height="167" rx="5" fill="url(#peg)" stroke="#a7c5ba" stroke-width="3"/>
+  <path d="M611 182v50m32-39v30m577-18v-35m43 49v-45" stroke="#72978c" stroke-width="10" stroke-linecap="round"/>
+  <path d="M611 180v-25m32 41v-33m577 42v41m43-27v41" stroke="#72978c" stroke-width="4" stroke-linecap="round"/>
+  <use xlink:href="#shelf" x="118" y="203"/><use xlink:href="#shelf" x="1586" y="196"/>
+  <use xlink:href="#lamp" x="490" y="79"/><use xlink:href="#lamp" x="1430" y="79"/>
+  <path d="M0 296h1920v24H0Z" fill="#96b3a7"/>
+ </g>
+ <rect width="1920" height="315" fill="url(#fade)"/>
+ <path d="M0 312h1920v148H0Z" fill="#fbebc8"/>
+ <path d="M0 312h1920v148H0Z" fill="url(#floor)" opacity=".38"/>
+ <path d="M0 312h1920" stroke="#567366" stroke-width="3"/>
+ <path d="M0 316h1920" stroke="#fff8e6" stroke-width="4"/>
+ <path d="M0 441h1920v19H0Z" fill="#ecc48e"/>
+ <path d="M0 441h1920M0 459h1920" stroke="#3a5447" stroke-width="3"/>
+ <path d="M0 445h1920" stroke="#fff4c6" stroke-width="3"/>
+</svg>

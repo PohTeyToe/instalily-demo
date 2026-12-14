@@ -221,13 +221,18 @@ export function decide(req: QuoteRequest, exIn: Extraction, idx: Indexed, rules:
   audit.push(`${at}  ${reader}  read ${ex.lines.length} line(s), required-by ${ex.required_by ?? 'not stated'}`)
   audit.push(`${at}  engine  account ${account ? `${account.id} ${account.name}` : `none for ${req.from.split('@')[1]}`}, home branch ${home}`)
 
+  const partNumbers = new Set(req.body.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g))
   const allocated = new Map<string, number>()
   const lines: LineDecision[] = ex.lines.map((ln, i) => {
     const base: LineDecision = {
       index: i + 1, ref: ln.ref, qty: ln.qty, match: 'none', sku: null, candidates: [], unresolvedReason: null,
       unitPrice: null, priceSource: null, extended: null, marginPct: null, fromBranch: null, readyDate: null, flags: [],
     }
-    if (!grounded(ln.ref, req.body)) {
+    // A part number inside a longer identifier isn't evidence for that part.
+    const written = ln.ref_kind === 'part_number'
+      ? partNumbers.has(ln.ref.toLowerCase())
+      : grounded(ln.ref, req.body)
+    if (!written) {
       base.unresolvedReason = 'the reader returned text that is not in the request'
       unresolved.push(`line ${i + 1}: "${ln.ref}" is not in the request text`)
       audit.push(`${at}  engine  line ${i + 1} "${ln.ref}" not found in request text, not used`)
