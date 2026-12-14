@@ -22,12 +22,12 @@ function finding(d: Decision, batch: Batch, current: Rules, refused: boolean) {
   if (planted) {
     const loss = <em>{dollars(original.get(PLANTED.requestId)!.total - d.total)}</em>
     if (d.lane === 'held') return {
-      title: <>The margin gate caught a {loss} underquote.</>,
+      title: <>The margin gate caught a planted {loss} underquote.</>,
       hint: `The quote’s ${d.marginPct}% margin falls below the ${rules.marginFloorPct}% minimum.`,
     }
     const oneChange = current.marginFloorPct > d.marginPct! && sameRules({ ...current, marginFloorPct: rules.marginFloorPct }, rules)
     return {
-      title: <>A {loss} underquote passed all six gates{oneChange && ' after one rule change'}.</>,
+      title: <>A planted {loss} underquote passed all six gates{oneChange && ' after one rule change'}.</>,
       hint: refused
         ? 'The quote would go out without human review. Replay blocked the change.'
         : 'The quote would go out without human review. Checking the answer key…',
@@ -156,7 +156,7 @@ export default function App() {
             <a href={WIN} target="_blank" rel="noreferrer">
               Win’s six published gates ↗
             </a>{' '}
-            <i /> Rebuilt on mock orders {planted && <><i /> Planted misread</>}
+            <i /> Rebuilt here on mock orders {planted && <><i /> Planted misread</>}
           </div>
           <h1 id="finding" aria-live="polite">{title}</h1>
           <p>{hint}</p>
