@@ -142,3 +142,14 @@ it.each([
   expect(d).toMatchObject({ lane: 'held', total: 0, marginPct: null, readyBy: null })
   expect(d.lines).toMatchObject([{ unitPrice: null, extended: null, marginPct: null, readyDate: null, unresolvedReason: expect.any(String) }])
 })
+
+it('keeps fractions out of delivery instructions and reads a separate deadline', () => {
+  for (const fraction of ['1/2', '1/16']) {
+    const body = '10 AC-PX18-08PO-Q plus ' + fraction + ' dozen'
+    const held = quote(body)
+    expect(held.requiredBy).toBeNull()
+    expect(held.reviewReasons).toEqual([])
+    expect(held.unresolved.join()).toContain(fraction)
+    expect(quote(body + '\nNeed by 2027-01-28').requiredBy).toBe('2027-01-28')
+  }
+})

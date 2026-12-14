@@ -246,7 +246,8 @@ export function decide(req: QuoteRequest, exIn: Extraction | TypedExtraction, id
   // the text. Dropped only when the text has no date at all; any other
   // mismatch goes to a person.
   let ex = exIn
-  const written = datesIn(`${req.subject}\n${req.body}`, req.received)
+  // A bare fraction on a rejected item is not a delivery instruction.
+  const written = datesIn('deadlineText' in ex ? ex.deadlineText : `${req.subject}\n${req.body}`, req.received)
   if (ex.required_by && !written.dates.includes(ex.required_by)) {
     if (!written.dates.length && !written.vague) {
       audit.push(`${at}  engine  reader returned required-by ${ex.required_by} but the request names no date; ignored`)

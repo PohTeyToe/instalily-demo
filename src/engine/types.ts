@@ -107,7 +107,7 @@ export type TypedLine =
   | (ExtractedLine & { parsed: { descriptionSku?: string; contentsUnit?: string } })
   | { ref: string; issue: string; qty: null }
 
-export type TypedExtraction = Omit<Extraction, 'schema_version' | 'lines'> & { source: 'typed'; lines: TypedLine[] }
+export type TypedExtraction = Omit<Extraction, 'schema_version' | 'lines'> & { source: 'typed'; deadlineText: string; lines: TypedLine[] }
 
 // ---- Rules a reviewer can move ----
 

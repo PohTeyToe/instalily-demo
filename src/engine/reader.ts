@@ -32,10 +32,6 @@ export function readRequest(body: string, received: string, idx: Indexed): Readi
     if (AUTH.test(row)) claims.push(row.trim())
     if (ASKS.test(row)) asks.push(row.trim())
   }
-  const written = datesIn(body, received)
-  const required = written.dates.length === 1 ? written.dates[0] : null
-  if (!required && written.vague) asks.push('timing the reader cannot pin to one date')
-
   // Mask only complete fields, preserving source offsets for the highlighter.
   let text = body
   function consume(pattern: RegExp, kind: SpanKind) {
@@ -54,6 +50,11 @@ export function readRequest(body: string, received: string, idx: Indexed): Readi
   consume(declined, 'declined')
   consume(priceClaim, 'auth')
   for (const pattern of deadlines) consume(pattern, 'date')
+  consume(/(?<=\b(?:mon|tues?|wed|thu|fri|sat|sun) )\d{1,2}\/\d{1,2}\b/gi, 'date')
+  const deadlineText = spans.filter((s) => s.kind === 'date').map((s) => body.slice(s.start, s.end)).join('\n')
+  const written = datesIn(deadlineText, received)
+  const required = written.dates.length === 1 ? written.dates[0] : null
+  if (!required && written.vague) asks.push('timing the reader cannot pin to one date')
 
   for (const tokens of clauses(text, idx)) {
     const line = parseItem(body, tokens)
@@ -65,22 +66,10 @@ export function readRequest(body: string, received: string, idx: Indexed): Readi
       spans.push({ start: t.start, end: t.end, kind })
     }
   }
-  // Date marks on a rejected clause explain why a written deadline could
-  // not be used. They never remove words or numbers from that clause.
-  for (const pattern of DATE_PATTERNS) {
-    for (const m of text.matchAll(pattern)) {
-      const start = m.index
-      const end = start + m[0].length
-      const covered = spans.filter((s) => s.start < end && s.end > start)
-      if (!covered.length || !covered.every((s) => s.kind === 'unplaced' && s.start >= start && s.end <= end)) continue
-      for (const s of covered) spans.splice(spans.indexOf(s), 1)
-      spans.push({ start, end, kind: 'date' })
-    }
-  }
-
   return {
     extraction: {
       source: 'typed',
+      deadlineText,
       required_by: required,
       lines,
       claimed_authorizations: claims,
