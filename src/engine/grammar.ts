@@ -2,7 +2,8 @@
 // punctuation, including the period between a description and "Qty".
 import type { Indexed } from './decide.ts'
 import type { CatalogItem, TypedLine } from './types.ts'
-import { PACKS, unitWord } from './units.ts'
+import { canonicalTokens } from './normalize.ts'
+import { MEASURE, PACKS, unitWord } from './units.ts'
 
 export interface Token {
   start: number
@@ -35,19 +36,39 @@ function lex(text: string, csv = false): Token[] {
   return words
 }
 
-// Exact descriptions, plus short names derived from the same catalog specs.
-// Collisions are retained, so a duplicate name never selects a part by order.
+const bearingBrands = ['skf', 'nsk', 'timken']
+const beltBrands = ['gates', 'optibelt', 'continental']
+
+// Only complete aliases can resolve a line. Generic names and nearby
+// sizes are for explaining a hold and never enter this dictionary.
 function names(item: CatalogItem) {
   const [kind, size, spec, shield] = item.match
   const aliases = [item.description]
-  if (kind === 'cable') aliases.push(`${parseInt(size)} conductor ${parseInt(spec)} AWG ${shield} cable`)
-  if (kind === 'gland') for (const noun of ['gland', 'glands']) aliases.push(`${size} ${spec} cable ${noun}`)
-  if (kind === 'bearing') for (const noun of ['bearing', 'bearings']) {
-    aliases.push(`${size} ${noun}, sealed`, `${size} ${noun}`, `${noun} ${size}`)
+  const brands = [item.maker]
+  if (kind === 'cable') {
+    const count = parseInt(size)
+    const gauge = parseInt(spec)
+    for (const wires of [`${count} conductor`, `${count}-conductor`, size]) {
+      for (const thickness of [`${gauge} AWG`, `${gauge} gauge`, `${gauge}-gauge`, `${gauge} ga`]) {
+        aliases.push(`${wires} ${thickness} ${shield} cable`)
+      }
+    }
   }
-  if (kind === 'vbelt') aliases.push(`V-belt ${size}`, `V-belts ${size}`)
+  if (kind === 'gland') for (const noun of ['gland', 'glands']) aliases.push(`${size} ${spec} cable ${noun}`)
+  if (kind === 'bearing') {
+    brands.push(...bearingBrands)
+    aliases.push(size)
+    for (const noun of ['bearing', 'bearings']) {
+      aliases.push(`${size} ${noun}, sealed`, `${size} ${noun}`, `${noun} ${size}`, `sealed ${noun} ${size}`, `${size} sealed ${noun}`)
+    }
+  }
+  if (kind === 'vbelt') {
+    brands.push(...beltBrands)
+    aliases.push(size)
+    for (const noun of ['V-belt', 'V-belts', 'belt', 'belts']) aliases.push(`${noun} ${size}`, `${size} ${noun}`)
+  }
   if (kind === 'fitting') aliases.push(`Grease fitting ${spec.replace('npt', ' NPT')} straight`)
-  return aliases
+  return [...aliases, ...brands.flatMap((brand) => aliases.map((name) => `${brand} ${name}`))]
 }
 
 interface Name { words: string[]; skus: Set<string> }
@@ -71,6 +92,55 @@ function dictionary(idx: Indexed) {
   return entries
 }
 
+// Suggestions describe catalog stock, never a substitute or a brand offer.
+function nearby(idx: Indexed, family: string) {
+  const stock = idx.live.filter((item) => item.stocked && item.match[0] === family)
+  return stock.length === 1 ? ` The only stocked size is ${stock[0].sku}.` : ''
+}
+
+function missing(text: string, idx: Indexed) {
+  const words = canonicalTokens(text.replace(/[.?!]+$/, ''))
+  const family = ['bearing', 'vbelt', 'gland', 'cable'].find((kind) => words.has(kind))
+    ?? (/\bbelts?\b/i.test(text) ? 'vbelt' : undefined)
+  if (family) {
+    const items = idx.live.filter((item) => item.match[0] === family)
+    const specs = new Set(items.flatMap((item) => item.match.slice(1)))
+    const written = [...specs].filter((word) => words.has(word))
+    const possible = items.filter((item) => written.every((word) => item.match.includes(word)))
+    if (possible.length === 2) {
+      const choices = possible.map((item, i) => {
+        const spec = item.match.find((word) => !possible[1 - i].match.includes(word))
+        return spec ? `${spec} (${item.sku})` : item.sku
+      })
+      return `For “${text}”, choose ${choices.join(' or ')}.`
+    }
+    const suggestion = nearby(idx, family)
+    if (suggestion) return `Please confirm the size for “${text}”.${suggestion}`
+  }
+  return `I couldn’t match “${text}” in the mock catalog. No part number was given. Which part should I use?`
+}
+
+function unknownSize(raw: Token[], i: number, idx: Indexed) {
+  const lead = raw[i].word
+  const bearingBrand = bearingBrands.includes(lead)
+  const beltBrand = beltBrands.includes(lead)
+  if (bearingBrand || beltBrand) i++
+  const first = raw[i]?.word
+  if (!first) return
+  const next = raw[i + 1]?.word
+  const belt = /^(?:v-)?belts?$/
+  if (!bearingBrand && (/^[a-e]\d{2,3}$/.test(first) || (belt.test(first) && /^[a-z]\d+$/.test(next)))) {
+    const size = belt.test(first) ? next : first
+    const last = belt.test(first) || belt.test(next) ? i + 1 : i
+    return { last, issue: `No ${size.toUpperCase()} V-belt in the mock catalog.${nearby(idx, 'vbelt')}` }
+  }
+  if (beltBrand) return
+  if (/^\d{4,5}-(?:2?r[sz]\w*|2?z+|c\d+)$/.test(first) || (/^\d{3,}-[a-z0-9-]+$/.test(first) && /^bearings?$/.test(next))) {
+    const last = /^bearings?$/.test(next) ? i + 1 : i
+    return { last, issue: `No ${first.toUpperCase()} in the mock catalog.${nearby(idx, 'bearing')}` }
+  }
+}
+
 function tokenize(text: string, idx: Indexed, fields: Map<number, Token>, csv: boolean) {
   const raw = lex(text, csv)
   const names = dictionary(idx)
@@ -92,14 +162,16 @@ function tokenize(text: string, idx: Indexed, fields: Map<number, Token>, csv: b
     const name = names.get(t.word)?.find(({ words }) => words.every((w, j) => w === raw[i + j]?.word))
     if (name) {
       i += name.words.length - 1
-      const part = name.skus.size === 1 ? { sku: [...name.skus][0] } : { issue: 'Several catalog items have this name. Give a part number.' }
+      const part = name.skus.size === 1
+        ? { sku: [...name.skus][0] }
+        : { issue: `Several catalog items have this name. Please choose from ${[...name.skus].join(', ')}.` }
       out.push({ ...t, end: raw[i].end, part })
-    } else if (/^v-belts?$/.test(t.word) && /^[a-z]\d+$/.test(raw[i + 1]?.word)) {
-      const size = raw[++i]
-      out.push({ ...t, end: size.end, part: { issue: `No ${size.word.toUpperCase()} V-belt in the mock catalog.` } })
-    } else if (/^\d{3,}-[a-z][a-z0-9-]*$/.test(t.word)) {
-      const end = /^bearings?$/.test(raw[i + 1]?.word) ? raw[++i].end : t.end
-      out.push({ ...t, end, part: { issue: `No ${t.word.toUpperCase()} in the mock catalog.` } })
+      continue
+    }
+    const missing = unknownSize(raw, i, idx)
+    if (missing) {
+      i = missing.last
+      out.push({ ...t, end: raw[i].end, part: { issue: missing.issue } })
     } else if (/^[a-z][a-z0-9]*-[a-z0-9-]*\d[a-z0-9-]*$/.test(t.word) || idx.bySku.has(t.word.toUpperCase())) {
       const pn = t.word.toUpperCase()
       const known = idx.bySku.has(pn) || idx.xrefByPn.has(pn)
@@ -111,8 +183,50 @@ function tokenize(text: string, idx: Indexed, fields: Map<number, Token>, csv: b
 
 const integer = /^(?:[1-9]\d{0,5}|[1-9]\d{0,2},\d{3})$/
 
+// An unlisted product also needs its own row. Give a count followed by
+// unfamiliar nouns a boundary, never a match. Pack contents, quantities
+// on continuation lines and units alone are not additional products.
+const measure = new RegExp(`^${MEASURE}$`, 'i')
+const join = /^(?:;|\+|and|plus|also)$/
+const productNoun = /^(?:bearings?|(?:v-)?belts?|glands?|cables?|fittings?|washers?|brackets?|bushings?|seals?|locknuts?)$/
+export function namesProduct(row: Token[]) {
+  return row.some((t) => t.part || productNoun.test(t.word))
+}
+
+function itemStarts(row: Token[]) {
+  const starts: Token[] = []
+  let start = 0
+  for (let i = 0; i <= row.length; i++) {
+    if (i < row.length && !join.test(row[i].word) && !/^[.,]$/.test(row[i].word)) continue
+    const clause = row.slice(start, i)
+    start = i + 1
+    const known = clause.filter((t) => t.part)
+    if (known.length) {
+      for (const t of known) starts.push(t)
+      continue
+    }
+    const count = clause.findIndex((t) => integer.test(t.word))
+    const noun = clause.find((t) => productNoun.test(t.word))
+    // A later comment like “just the glands” belongs to the request.
+    // A bare product name is its own line only in a simple item frame.
+    if (noun && (count >= 0 || /^(?:sealed |nylon |brass )?\S+$/.test(itemForm(clause.map(symbol))))) {
+      starts.push(noun)
+      continue
+    }
+    // A quantity label or an explicit per-pack note can continue a prior row.
+    if (clause.some((t) => /^(?:qty|quantity|comments|per|\/)$/.test(t.word))) continue
+    if (count < 0) continue
+    const rest = clause.slice(count + 1)
+    if (rest.some((t, j) => j > 0 && t.word === 'each')) continue
+    const unknown = rest.find((t) => /^[a-z]/.test(t.word) && !measure.test(t.word) &&
+      !['U', 'B'].includes(symbol(t)) && !/^(?:of|the|x|please|dozen)$/.test(t.word))
+    if (unknown) starts.push(unknown)
+  }
+  return starts
+}
+
 function separator(tokens: Token[]) {
-  const explicit = tokens.findIndex((t) => /^(?:;|\+|and|plus|also)$/.test(t.word))
+  const explicit = tokens.findIndex((t) => join.test(t.word))
   if (explicit >= 0) return explicit
 
   // Preserve “bearing. Qty 40” and possible numbered list markers.
@@ -132,22 +246,27 @@ export function items(text: string, idx: Indexed, fields: Map<number, Token>, cs
     if (t.word === '\n') rows.push([])
     else rows.at(-1)!.push(t)
   }
+  const anchors = new Set<Token>()
   const groups: Token[][] = [[]]
   let named = false
   for (const row of rows) {
-    const hasPart = row.some((t, i) => t.part || (t.word === 'qty' && row[i - 1]?.word === '.'))
+    // CSV commas separate cells. Keep any continuation on the same item.
+    const starts = csv ? row.filter((t) => t.part || t.word === ',') : itemStarts(row)
+    for (const t of starts) anchors.add(t)
+    const hasPart = starts.length > 0 || row.some((t, i) => t.word === 'qty' && row[i - 1]?.word === '.')
     if (hasPart && named) groups.push([])
     if (hasPart) named = true
     groups.at(-1)!.push(...row)
   }
 
+  if (csv) return groups.filter((group) => group.length)
   const result: Token[][] = []
   for (const group of groups) {
     if (!group.length) continue
     let start = 0
     let previous = -1
     for (let i = 0; i < group.length; i++) {
-      if (!group[i].part) continue
+      if (!anchors.has(group[i])) continue
       if (previous >= 0) {
         const split = separator(group.slice(previous + 1, i))
         if (split >= 0) {
@@ -179,10 +298,9 @@ function symbol(t: Token) {
 // N = positive integer, P = one product, U = unit, B = container, D = deadline.
 // All matchers are anchored. Commas, periods and colons are only legal in
 // specific positions. A question may end a polite request, never a count.
-const greeting = /^(?:(?:hi|hello|hey|morning|good morning|good afternoon)(?: team| there)?(?: ,| !)? )?/
-const question = /^(?:can|could|would) (?:you (?:please )?(?:quote|price out|price|send)|i (?:get|have)) /
+const greeting = /^(?:hi|hello|hey|dear|morning|good morning|good afternoon)(?: sales team| team| sales| there)?(?: ,| !)? /
+const question = /^(?:(?:can|could|would) (?:you (?:please )?(?:quote|price out|price|send)|i (?:get|have))|do you have) /
 const lead = /^(?:job [a-z] : )?(?:(?:pls|please) )?(?:(?:quote|price out|price|pricing on|we need|need|send) )?(?:qty(?: :)? )?/
-const closing = /(?: ,| \.)? (?:thanks|thank you|many thanks|regards|kind regards|best regards|cheers)(?: [.,!])?$/
 const countFirst = /^N(?: x)?(?: U)?(?: of)?(?: the)? P$/
 const partFirst = /^P (?:(?:[,.] )?qty(?: :)? |x )?N(?: U)?$/
 const unitLast = /^N(?: x)? P (?:U|\( U \))$/
@@ -190,19 +308,24 @@ const box = /^(?:N B of N(?: U)?(?: of)? P|P (?:(?:[,.] )?qty(?: :)? )?N B of N(
 const note = /^(?:N B P N U (?:\/|per) B|P comments : N B(?: please)? , N U per B|N B P , N U each)$/
 const tableRow = /^P , N , (?:U|B of N|B , N U B)$/
 
-export function parseItem(body: string, words: Token[], asking: boolean, csv: boolean): TypedLine {
+function itemForm(symbols: string[]) {
+  return symbols.join(' ').replace(greeting, '').replace(question, '').replace(lead, '')
+}
+
+export function parseItem(body: string, words: Token[], asking: boolean, csv: boolean, idx: Indexed): TypedLine {
+  const symbols = words.map(symbol)
+  let form = itemForm(symbols)
   const parts = words.filter((t) => t.part)
   const source = (t: Token) => body.slice(t.start, t.end)
   const raw = body.slice(words[0].start, words.at(-1)!.end)
-  const ref = parts.length === 1 ? source(parts[0]) : raw
+  const first = words.length - form.split(' ').length
+  const ref = parts.length === 1 ? source(parts[0])
+    : body.slice(words[first].start, words.at(-1)!.end).replace(/(?<=[a-z])(?:,? please)?\.$/i, '')
   const reject = (issue: string): TypedLine => ({ ref, issue, qty: null })
-  if (!parts.length) {
-    return reject(`No part number was given. I couldn’t match “${raw}” in the mock catalog. A reviewer needs a supplier part number.`)
-  }
+  if (!parts.length) return reject(missing(ref, idx))
   if (parts.length > 1) return reject(`Separate the items in “${raw}” and give a count for each.`)
   const part = parts[0]
   const sku = part.part!.sku
-  const symbols = words.map(symbol)
   const ofKind = (kind: string) => words.filter((_, i) => symbols[i] === kind)
   const numbers = ofKind('N').map((t) => Number(t.word.replace(',', '')))
   const units = ofKind('U')
@@ -211,7 +334,6 @@ export function parseItem(body: string, words: Token[], asking: boolean, csv: bo
   const measure = units[0]?.word
   const kind = packs.length ? unitWord(packs[0].word) : undefined
 
-  let form = symbols.join(' ').replace(greeting, '').replace(question, '').replace(lead, '').replace(closing, '')
   const listMarker = words.some((t, i) => symbols[i] === 'N' && /^[.):]$/.test(symbols[i + 1]) &&
     (i === 0 || body.slice(words[i - 1].end, t.start).includes('\n')))
   if (listMarker || /^N [.):](?: |$)/.test(form)) {
@@ -219,8 +341,8 @@ export function parseItem(body: string, words: Token[], asking: boolean, csv: bo
   }
   if (/N \?/.test(form)) return reject(`Please confirm the quantity in “${raw}”.`)
   form = form.replace(/ \.$/, '')
-  if (asking) form = form.replace(/(?<=P|cordsets|rails|D) \?(?= D$|$)/, '')
-  form = form.replace(/(?: [,.])? (?:D|asap)$/, '').replace(/ please$/, '')
+  if (asking) form = form.replace(/(?<=P|cordsets|rails|D|please) \?(?= D$|$)/, '')
+  form = form.replace(/(?: [,.])? (?:D|asap)$/, '').replace(/(?: ,)? please$/, '')
   if (words.at(-1)!.word === 'each') form = form.replace(/^N B P , N U U$/, 'N B P , N U each')
   if (/^ks-cs-/.test(part.word)) form = form.replace(/ cordsets?$/, '')
   if (/^ks-din-/.test(part.word)) form = form.replace(/ rails?$/, '')
@@ -249,7 +371,7 @@ export function parseItem(body: string, words: Token[], asking: boolean, csv: bo
   if (numbers.length > 1 || form.includes('/') || form.includes(' per ')) {
     return reject(`I couldn’t place “${raw}”. Give one whole count per item.`)
   }
-  const unknown = words.filter((_, i) => /^[a-z]/.test(symbols[i]) && !['qty', 'x', 'of', 'please', 'the'].includes(symbols[i]))
+  const unknown = words.filter((_, i) => i >= first && /^[a-z]/.test(symbols[i]) && !['qty', 'x', 'of', 'please', 'the'].includes(symbols[i]))
   if (unknown.length && !symbols.some((s) => /\d/.test(s))) return reject(`I couldn’t place “${body.slice(unknown[0].start, unknown.at(-1)!.end)}”.`)
   if (kind && /^(?:N P B|N B P|P N B)$/.test(form)) return reject(`I couldn’t place “${source(packs[0])}”. Give the size of each ${kind}.`)
   return reject(`I couldn’t place “${raw}”. Give one whole count per item.`)

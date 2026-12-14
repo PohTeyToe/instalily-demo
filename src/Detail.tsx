@@ -77,12 +77,13 @@ export function Breakdown({ d, select, editor }: { d: Decision; editor?: boolean
           <summary>
             <span>
               {l.index}. {l.ref}
+              {editor && l.sku && l.ref !== l.sku && <small className="mapped">→ {l.sku}</small>}
             </span>{' '}
-            <b>{l.extended === null ? 'Unresolved' : fmtMoney(l.extended)}</b>
+            <b>{l.extended !== null ? fmtMoney(l.extended) : editor && l.sku ? 'Unpriced' : 'Unresolved'}</b>
           </summary>
           {l.unresolvedReason ? (
             <p>
-              {l.unresolvedReason} {l.candidates.join(', ')}
+              {l.unresolvedReason} {!editor && l.candidates.join(', ')}
             </p>
           ) : (
             <>

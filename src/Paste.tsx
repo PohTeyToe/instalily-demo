@@ -1,6 +1,6 @@
 // The visitor's own request: the local grammar and saved readings
 // share pricing, inventory and gate rules.
-import { ACCOUNTS, PLANTED, REQUESTS } from './data.ts'
+import { ACCOUNTS, CATALOG, PLANTED, REQUESTS } from './data.ts'
 import type { Span, SpanKind } from './engine/reader.ts'
 import { GATES, GATE_LABEL } from './engine/types.ts'
 import { Breakdown, Reasons, quoteValue } from './Detail.tsx'
@@ -13,6 +13,7 @@ import type { Browse } from './Queue.tsx'
 const cable = samples.find((s) => s.name === 'Cable')!
 
 const KIND_LABEL: Record<SpanKind, string> = {
+  courtesy: 'sign-off',
   part: 'part number',
   desc: 'description',
   qty: 'quantity',
@@ -23,7 +24,12 @@ const KIND_LABEL: Record<SpanKind, string> = {
   unplaced: 'not placed, so a person checks',
 }
 
-const examples = ['3 KS-VB-A48', '500 ft KS-CBL-04C18-S']
+const examples = [
+  ['6203-2RS bearings', '12 6203-2RS bearings'],
+  ['A48 belts', '3 A48 belts'],
+  ['Shielded cable', '500 ft of 4 conductor 18 gauge shielded cable'],
+  ['M20 glands', '20 M20 nylon cable glands'],
+]
 
 function Marked({ text, spans }: { text: string; spans: Span[] }) {
   const out: React.ReactNode[] = []
@@ -51,6 +57,12 @@ export function Paste({ batch, browse, draft, setDraft, quote }: {
   const { text, account } = draft
   const example = text === winEmail.text
   const { reading, d } = quote
+  function addItem(line: string) {
+    const preset = samples.some((s) => s.text === text)
+    const body = preset || !text.trim() ? line : text.trimEnd() + '\n' + line
+    setDraft({ account, text: body })
+  }
+
   const kinds = [...new Set(reading.spans.map((s) => s.kind))]
 
   return (
@@ -110,10 +122,13 @@ export function Paste({ batch, browse, draft, setDraft, quote }: {
                 Clear
               </button>
             </div>
-            <div className="examples" role="group" aria-label="Example requests">
-              {examples.map((value) => <button key={value} onClick={() => setDraft({ account, text: value })}>{value}</button>)}
+            <small>Mock distributor · {CATALOG.length} parts · Add a line</small>
+            <div className="examples" role="group" aria-label="Add a catalog item">
+              {examples.map(([name, line]) => (
+                <button key={name} title={line} onClick={() => addItem(line)}>{name}</button>
+              ))}
             </div>
-            <small>Extra notes can leave a request unpriced and send it to a person.</small>
+            <small>Extra notes can hold pricing for review.</small>
           </div>
           <div className="outcomes">
             <div className="label-row" aria-live="polite">

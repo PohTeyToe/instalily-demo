@@ -202,8 +202,9 @@ select, textarea, input[type=search] {width:100%; padding:12px; border-radius:9p
 .compose textarea {border:none; border-radius:0; padding:9px 0; line-height:1.75}
 .unknown {padding:22px 20px; border-block:1px dashed #c9c7b2}
 .unknown b {display:inline-block; color:#95500f; transform:rotate(-3deg); border:2px solid currentColor; margin:0 0 15px; padding:3px 12px; font:500 15px var(--mono); text-transform:uppercase}
-.examples {display:flex; gap:8px; flex-wrap:wrap}
-.examples button {background:#f2f7ee; font:500 12px var(--mono); padding:8px; border:1px solid #d5e2d2; border-radius:6px}
+.examples {display:flex; gap:6px; flex-wrap:wrap}
+.examples button {background:#f2f7ee; font-size:13px; font-weight:500; padding:8px 10px; border:1px solid #d5e2d2; border-radius:6px}
+.mapped {display:block; font:400 12px var(--mono); margin-top:2px}
 .examples button:hover {border-color:var(--green)}
 .gate-browser {margin-top:25px; border:0}
 .gate-browser>summary {font-size:17px}
@@ -334,6 +335,7 @@ dialog::backdrop {background:#10291f80}
   .results {gap:44px; margin-top:25px}
   .compose .outcomes {border:none; border-top:2px dashed #d9d6c5; border-radius:0 0 18px 18px}
   .compose .label-row b {font-size:17px}
+  .examples {display:grid; grid-template-columns:1fr 1fr}
   .samples {gap:4px; margin-top:22px}
   .samples button {flex:1; font-size:14px; padding:11px 2px}
   .gates {grid-template-columns:1fr 1fr}

@@ -311,8 +311,10 @@ export function decide(req: QuoteRequest, exIn: Extraction | TypedExtraction, id
     base.match = res.match
     base.candidates = res.candidates
     if (!res.item || !q) {
-      base.unresolvedReason = res.reason
-      unresolved.push(`line ${i + 1}: ${res.reason}`)
+      base.unresolvedReason = typed && res.candidates.length
+        ? `Please choose a match for “${ln.ref}”. ${res.candidates.join(' or ')}?`
+        : res.reason
+      unresolved.push(`line ${i + 1}: ${base.unresolvedReason}`)
       audit.push(`${at}  engine  line ${i + 1} "${ln.ref}" unresolved: ${res.reason}${res.candidates.length ? ` (${res.candidates.join(', ')})` : ''}`)
       if (res.candidates.length) {
         const cands = res.candidates.map((c) => idx.bySku.get(normalizePn(c))!)
