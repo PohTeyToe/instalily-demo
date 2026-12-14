@@ -1,7 +1,6 @@
 import samples from '../data/samples.json' with { type: 'json' }
 import { ACCOUNTS, HEADLINE, IDX, KEY, PLANTED, RECORDS, REQUESTS, ROWS } from './data.ts'
 import { decideReading, replay, type ExtractionRecord } from './engine/pipeline.ts'
-import { readRequest } from './engine/reader.ts'
 import type { Decision, QuoteRequest, Rules } from './engine/types.ts'
 
 export const original = new Map(ROWS.map((r) => [r.id, r.decision]))
@@ -83,7 +82,5 @@ function requestOf(text: string, accountId: string, received: string): QuoteRequ
 }
 
 export function quoteInput({ text, account }: Input, received: string, rules: Rules) {
-  const reading = readRequest(text, received, IDX)
-  const d = decideReading(requestOf(text, account, received), reading.extraction, IDX, rules, 'plain reader', reading.doubts)
-  return { reading, d }
+  return decideReading(requestOf(text, account, received), IDX, rules)
 }

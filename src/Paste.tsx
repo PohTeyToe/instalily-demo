@@ -1,9 +1,8 @@
-// The visitor's own request: a plain reader in the browser fills the same
-// quote-request/1 contract the models filled, and the same engine decides it
-// under the current preview rules.
-import { ACCOUNTS, REQUESTS } from './data.ts'
+// The visitor's own request: the local grammar and saved readings
+// share pricing, inventory and gate rules.
+import { ACCOUNTS, PLANTED, REQUESTS } from './data.ts'
 import type { Span, SpanKind } from './engine/reader.ts'
-import { GATE_LABEL, EXTRACTION_SCHEMA_VERSION, type GateId } from './engine/types.ts'
+import { GATE_LABEL, type GateId } from './engine/types.ts'
 import { Breakdown, Reasons, quoteValue } from './Detail.tsx'
 import { LaneChip, WIN } from './ui.tsx'
 
@@ -105,13 +104,13 @@ export function Paste({ batch, browse, draft, setDraft, quote }: {
             </label>
             <div className="label-row">
               <small aria-live="polite">
-                {d.lines.length && text.trim() ? quoteValue(d) + ' · Preview' : 'Updates as you type · Browser only'}
+                {d.lines.length && text.trim() ? quoteValue(d) + (d.marginPct == null ? '' : ' · Mock price') : 'Updates as you type · Browser only'}
               </small>
               <button className="text" disabled={!text} onClick={() => setDraft({ ...draft, text: '' })}>
                 Clear
               </button>
             </div>
-            <small>Local parser. Mock prices. Human review required. No answer key.</small>
+            <small>Local parser. Review required. No answer key.</small>
           </div>
           <div className="outcomes">
             <div className="label-row" aria-live="polite">
@@ -136,7 +135,7 @@ export function Paste({ batch, browse, draft, setDraft, quote }: {
                 ) : (
                   <Reasons d={d} editor />
                 )}
-                {d.lines.length > 0 && <Breakdown d={d} />}
+                {d.lines.length > 0 && <Breakdown d={d} editor />}
                 <details>
                   <summary>What the parser found</summary>
                   {d.lines.length === 0 && <Reasons d={d} editor />}
@@ -148,7 +147,7 @@ export function Paste({ batch, browse, draft, setDraft, quote }: {
                       </mark>
                     ))}
                   </div>
-                  <small>{EXTRACTION_SCHEMA_VERSION}</small>
+                  <small>Local reader</small>
                   <pre>{JSON.stringify(reading.extraction, null, 2)}</pre>
                 </details>
               </>
@@ -157,11 +156,11 @@ export function Paste({ batch, browse, draft, setDraft, quote }: {
             )}
           </div>
         </div>
-        <div className="gate-key">
+        <div className="gate-key" id="gates">
           <a href={WIN} target="_blank" rel="noreferrer">
             Win’s gates ↗
           </a>{' '}
-          · {REQUESTS.length} saved requests
+          · {REQUESTS.length} requests {batch.planted && `· Planted misread in ${PLANTED.requestId}`}
         </div>
         <div className="gates">
           {GATES.map((gate) => {
@@ -177,7 +176,7 @@ export function Paste({ batch, browse, draft, setDraft, quote }: {
             )
           })}
         </div>
-        <small>One quote can hit several gates{batch.planted ? ' with the mock misread' : ''}.</small>
+        <small>Gates can overlap.</small>
       </div>
     </section>
   )

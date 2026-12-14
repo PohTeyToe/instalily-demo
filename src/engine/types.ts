@@ -101,6 +101,14 @@ export interface Extraction {
   other_asks: string[]
 }
 
+// The editor can prove a complete clause or reject it. A rejected clause
+// cannot masquerade as a model line with an invented quantity or unit.
+export type TypedLine =
+  | (ExtractedLine & { parsed: { descriptionSku?: string; contentsUnit?: string } })
+  | { ref: string; issue: string; qty: null }
+
+export type TypedExtraction = Omit<Extraction, 'schema_version' | 'lines'> & { source: 'typed'; lines: TypedLine[] }
+
 // ---- Rules a reviewer can move ----
 
 export type SubstitutePolicy = 'review' | 'hold' | 'send'
@@ -146,7 +154,7 @@ export type Lane = 'untouched' | 'review' | 'held'
 export interface LineDecision {
   index: number
   ref: string
-  qty: number // in catalog units
+  qty: number | null // in catalog units, absent for a rejected clause
   match: MatchKind
   sku: string | null
   candidates: string[]

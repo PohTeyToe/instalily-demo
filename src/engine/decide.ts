@@ -19,6 +19,7 @@ import {
   type QuoteRequest,
   type Rules,
   type StockRow,
+  type TypedExtraction,
   type XrefRow,
 } from './types.ts'
 
@@ -76,7 +77,7 @@ interface QtyResult {
   error: string | null
 }
 
-export function catalogQty(line: ExtractedLine, item: CatalogItem, source?: string): QtyResult {
+export function catalogQty(line: ExtractedLine, item: CatalogItem, source?: string, contentsUnit?: string): QtyResult {
   const fail = (error: string): QtyResult => ({ qty: null, note: null, error })
   let qty = line.qty
   let unit = unitWord(line.uom)
@@ -108,7 +109,7 @@ export function catalogQty(line: ExtractedLine, item: CatalogItem, source?: stri
     if (source !== undefined && (!pack || pack.kind !== unit || pack.size !== line.per_pack)) {
       return fail(`could not verify the size of each ${unit}`)
     }
-    const contents = pack?.unit ?? ''
+    const contents = contentsUnit ?? pack?.unit ?? ''
     if (item.unit === 'ft' && contents !== 'm' && contents !== 'ft') {
       return fail(`${contents ? `cannot price "${contents}" per ${unit}. ` : ''}Give the length of each ${unit} in feet or metres.`)
     }
@@ -217,7 +218,7 @@ export function grounded(ref: string, body: string): boolean {
 
 // Keep separate rows independent, even for repeated SKUs. On a shared row
 // exclude other named items, but never discard an unassigned measurement.
-function quantitySource(body: string, lines: ExtractedLine[], line: ExtractedLine) {
+function quantitySource(body: string, lines: { ref: string }[], line: ExtractedLine) {
   if (lines.length === 1) return body
   const rows = body.split('\n').filter((row) => grounded(line.ref, row))
   const repeats = lines.filter((other) => other.ref === line.ref)
@@ -231,7 +232,7 @@ function quantitySource(body: string, lines: ExtractedLine[], line: ExtractedLin
 
 // ---- the decision ----
 
-export function decide(req: QuoteRequest, exIn: Extraction, idx: Indexed, rules: Rules, reader = 'reader'): Decision {
+export function decide(req: QuoteRequest, exIn: Extraction | TypedExtraction, idx: Indexed, rules: Rules, reader = 'reader'): Decision {
   const account = accountFor(req.from, idx.accounts)
   const home: BranchId = account?.branch ?? 'HAM'
   const audit: string[] = []
@@ -269,6 +270,12 @@ export function decide(req: QuoteRequest, exIn: Extraction, idx: Indexed, rules:
       index: i + 1, ref: ln.ref, qty: ln.qty, match: 'none', sku: null, candidates: [], unresolvedReason: null,
       unitPrice: null, priceSource: null, extended: null, marginPct: null, fromBranch: null, readyDate: null, flags: [],
     }
+    if ('issue' in ln) {
+      base.unresolvedReason = ln.issue
+      unresolved.push(`line ${i + 1}: ${ln.issue}`)
+      audit.push(`${at}  reader  line ${i + 1} held: ${ln.issue}`)
+      return base
+    }
     // A part number inside a longer identifier isn't evidence for that part.
     const pn = normalizePn(ln.ref)
     const isPart = ln.ref_kind === 'part_number' || idx.bySku.has(pn) || idx.xrefByPn.has(pn)
@@ -279,7 +286,12 @@ export function decide(req: QuoteRequest, exIn: Extraction, idx: Indexed, rules:
       audit.push(`${at}  engine  line ${i + 1} "${ln.ref}" not found in request text, not used`)
       return base
     }
-    const res = resolveRef(ln, idx)
+    const parsed = 'parsed' in ln ? ln.parsed : undefined
+    const res = resolveRef(parsed?.descriptionSku ? { ...ln, ref: parsed.descriptionSku } : ln, idx)
+    if (parsed?.descriptionSku && res.match === 'exact') {
+      res.match = 'description'
+      res.via = 'catalog description'
+    }
     base.match = res.match
     base.candidates = res.candidates
     if (!res.item) {
@@ -296,7 +308,10 @@ export function decide(req: QuoteRequest, exIn: Extraction, idx: Indexed, rules:
       return base
     }
     const item = res.item
-    const q = catalogQty(ln, item, quantitySource(req.body, ex.lines, ln))
+    // Only stored model readings lack evidence about the pack contents.
+    const q = parsed
+      ? catalogQty(ln, item, undefined, parsed.contentsUnit)
+      : catalogQty(ln, item, quantitySource(req.body, ex.lines, ln))
     base.sku = item.sku
     if (q.qty === null) {
       base.match = res.match
@@ -352,7 +367,7 @@ export function decide(req: QuoteRequest, exIn: Extraction, idx: Indexed, rules:
 
   const priced = lines.filter((l) => l.extended !== null)
   const total = r2(priced.reduce((n, l) => n + (l.extended ?? 0), 0))
-  const cost = priced.reduce((n, l) => n + idx.bySku.get(normalizePn(l.sku!))!.cost * l.qty, 0)
+  const cost = priced.reduce((n, l) => n + idx.bySku.get(normalizePn(l.sku!))!.cost * l.qty!, 0)
   const marginPct = total > 0 ? r2(((total - cost) / total) * 100) : null
   const readyBy = priced.reduce<string | null>((d, l) => (d === null || l.readyDate! > d ? l.readyDate : d), null)
 
@@ -374,6 +389,12 @@ export function decide(req: QuoteRequest, exIn: Extraction, idx: Indexed, rules:
     audit.push(`${at}  engine  gate "${GATE_LABEL[g]}": ${why}`)
   }
 
+  if ('source' in ex && ex.source === 'typed') {
+    if (!lines.length) unresolved.push('No item and count found.')
+    else if (!gateList.length && !unresolved.length && !review.length && !policyHolds.length) {
+      review.push('Read by a plain parser. A person checks the reading.')
+    }
+  }
   const lane: Lane = gateList.length || unresolved.length || policyHolds.length ? 'held' : review.length ? 'review' : 'untouched'
   audit.push(`${at}  engine  lane: ${lane === 'held' ? 'held for a person' : lane === 'review' ? 'sent after review' : 'sent untouched'}`)
 

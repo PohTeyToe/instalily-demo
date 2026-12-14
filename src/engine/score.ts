@@ -35,7 +35,7 @@ export function goldExtraction(k: KeyEntry): Extraction {
 }
 
 // A correct total can hide quantities assigned to the wrong requested items.
-const lineKey = (ref: string, sku: string | null, qty: number) =>
+const lineKey = (ref: string, sku: string | null, qty: number | null) =>
   `${ref.trim().toLowerCase()} → ${sku ?? '?'} × ${qty}`
 
 export interface LineCheck {
@@ -103,6 +103,7 @@ export function whyWrongUntouched(d: Decision, k: KeyEntry, from: string, book: 
       return `line ${l.index} has no verifiable ready date`
     }
     if (l.readyDate > latest) latest = l.readyDate
+    if (l.qty === null) return `line ${l.index} has no verified quantity`
     const want = l.sku ? keyUnitPrice(l.sku, l.qty, from, book) : null
     if (want === null || l.unitPrice === null || l.extended === null) return `line ${l.index} has no price the key can check`
     if (l.unitPrice !== want) return `line ${l.index} priced ${l.unitPrice.toFixed(2)}; the price list gives ${want.toFixed(2)}`

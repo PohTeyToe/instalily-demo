@@ -55,7 +55,7 @@ nav a:hover, .under:hover, .kicker a:hover, .source:hover {color:var(--green); t
 .hero .kicker {justify-content:center}
 .hero>small {margin-top:8px; line-height:1.25; text-wrap:balance}
 h1,h2 {font-weight:500; letter-spacing:-.052em; line-height:1.1; text-wrap:balance}
-h1 {font-size:clamp(40px,4.1vw,68px); margin:14px 12px}
+h1 {font-size:clamp(40px,3.65vw,66px); margin:14px 12px}
 em {font-style:normal; color:var(--green)}
 .hero>p, .band>.wrap>p {font-size:19px; color:var(--dim); text-wrap:balance}
 .hero>p {margin:0 12px}
@@ -94,7 +94,9 @@ em {font-style:normal; color:var(--green)}
 .reason {font:500 1.06cqw var(--mono); margin-top:.25cqw; animation:show .26s 1s both}
 .inspect {font-size:.97cqw; border-bottom:1px solid #749581; line-height:1.25}
 .paper:hover .inspect {color:var(--green); border-color:currentColor}
-.beams {animation:blink 2s .9s infinite}
+.paper .ink.wide {font-size:1.94cqw; letter-spacing:.025em; white-space:nowrap}
+.deny .ink, .check .ink.wide {animation-delay:0s}
+.beams {animation:blink 2s .9s 2}
 .motion, .close {display:grid; place-items:center; width:39px; height:39px; border-radius:50%; color:var(--ink); background:#fff; border:1px solid #c6cbbf}
 .motion {position:absolute; left:max(3%,(100vw - 1440px)/2); top:16%; box-shadow:0 3px 0 #26321d22}
 .motion:hover, .close:hover {background:#eef5e9}
@@ -102,8 +104,8 @@ em {font-style:normal; color:var(--green)}
 @keyframes stamp {0%{opacity:0; transform:rotate(-14deg) scale(1.8)} 55%{opacity:1; transform:rotate(-6deg) scale(.92)}}
 @keyframes blink {0%,38%,55%,100%{opacity:1} 43%,50%,85%{opacity:0}}
 @keyframes show {from{opacity:0; transform:translateY(-5px)}}
-.paused .scene * {animation:none}
-.paused .beams {opacity:.55}
+.paused .scene *, .paused .boxes * {animation-play-state:paused!important}
+.motion {font-size:23px}
 .lever {justify-content:center; margin:24px auto 16px; gap:32px; width:min(810px,90%)}
 .range {display:grid; gap:7px; min-width:0}
 .range>span, .lane>span:first-child {display:flex; justify-content:space-between; align-items:center; font-weight:500; gap:12px}
@@ -264,7 +266,9 @@ dialog::backdrop {background:#10291f80}
   .wordmark {font-size:18px; gap:7px}
   .wordmark img {width:28px}
   .nav .primary {gap:6px; padding:0 12px; font-size:13px}
-  .hero {padding:21px 0 18px}
+  .hero {padding:19px 0 14px}
+  .hero .kicker {gap:6px; font-size:clamp(9px,2.6vw,11px)}
+  .hero .kicker:before {display:none}
   h1 {font-size:clamp(32px,8.7vw,46px); margin:10px 12px}
   .hero>p,.band>.wrap>p {font-size:17px}
   .scene {--height:clamp(324px,83vw,365px); margin-top:14px}
@@ -273,8 +277,9 @@ dialog::backdrop {background:#10291f80}
   .paper .ticket-title {font-size:1.55cqw}
   .paper .inspect, .paper .reason {font-size:1.2cqw}
   .paper .ink {font-size:2.95cqw}
+  .paper .ink.wide {font-size:2.17cqw}
   .motion {left:2.4%; top:4%; width:35px; height:35px}
-  .lever {flex-direction:column; gap:9px; margin:16px auto; max-width:400px}
+  .lever {flex-direction:column; gap:9px; margin:13px auto; max-width:400px}
   .lever .range,.lever .primary,.lever .seg {width:100%}
   .lever .seg button {flex:1; padding:8px 2px; font-size:15px}
   .lever .range {gap:3px}

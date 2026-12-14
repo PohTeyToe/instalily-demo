@@ -4,10 +4,10 @@ An independent demo by Abdallah Safi. [Open the quote desk](https://instalily-de
 
 ## Try the desk
 
+- **Watch Apply refuse a change.** In the opening replay, T20 misreads two boxes of ten blocks as two blocks. That drops the mock quote from $1,216.80 to $964.08. Lowering the margin floor from 18% to 15% would send it untouched. The answer key catches the $252.72 shortfall and prevents Apply. The mistake is planted for this preview. The actual model reading and the applied queue stay intact.
 - **Switch buyers.** The printer runs the four lines from [Win’s example](https://www.instalily.ai/lily-for-sales/win) through this demo’s catalog and six gates. Win shows its existing customer’s quote sent untouched. Here a new buyer triggers the new customer rule. A returning buyer gets the same $1,168 mock price, with a person checking description matches.
 - **Replay the month.** Move the limit or minimum margin, change the new customer rule or choose how to handle substitutes. Open any lane or the changed quotes. Apply updates the queue for this page session. Reset returns to the original rules.
-- **Plant a misread.** The preview counts two boxes of ten auxiliary blocks as two individual parts and lowers the margin floor if necessary. The resulting quote is $252.72 short. The key blocks Apply while it would leave automatically. This is a deliberate test, never an observed model error. Only rules can be applied.
-- **Type a request.** Click the receipt to edit the email, change a quantity or choose a new buyer. The six gate buttons open saved examples under the proposed rules.
+- **Type a request.** Choose Win’s email and click its receipt to edit the request, change a quantity or choose a new buyer. The six gate buttons open saved examples under the proposed rules.
 - **Compare the readers.** Switch from Gemma alone to the saved Claude reading for H05. The reel size in the comment changes the decision. Inspect held-out misses H02 and H09 or explore any request in the original run.
 
 ## Run locally
@@ -37,7 +37,9 @@ The [replay](src/engine/pipeline.ts) reuses these decisions' inputs. Its [automa
 
 Kestrel Industrial Supply, the accounts, products, prices, inventory, cross-references and 48 saved requests are fictional. “Sent” is a routing decision. Nothing is emailed or posted to an ERP. The four mechanical descriptions and quantities come from Win. Their catalog numbers, costs, prices and inventory are invented. The other editor samples are invented. [Data sources](data/SOURCES.md) describes each file.
 
-Typed text stays in the browser. A [pattern reader](src/engine/reader.ts) passes it to the same pricing and gate logic under the preview rules. It can miss free-form wording. The desk converts metres to feet after totaling reel lengths, rounding up to the next whole foot. Unverified quantities and incompatible measures stay unpriced. Even a clean reading needs a person. The editor has no answer key and never enters the scored batch.
+Typed text stays in the browser. A [local reader](src/engine/reader.ts) uses a [closed grammar](src/engine/grammar.ts). Give one positive whole count and one part number or unique catalog description per item. Examples include `24 6203-2RS bearings`, `TE-CT-AUX11 qty 2 boxes of 10` and `2 reels of 1000 m KS-CBL-04C18-S`. A leftover word, unsupported unit or ambiguous quantity holds the item before pricing or stock allocation. Only priced lines contribute to a partial total. Short requests work best. Free-form notes, including signatures, may need a reviewer.
+
+The same catalog and gates decide all quotes. The desk converts metres to feet after totaling reel lengths, rounding up to the next whole foot. Unverified quantities and incompatible measures stay unpriced. Even a clean reading needs a person. The editor has no answer key and never enters the scored batch.
 
 ## Reproduce the results
 
@@ -46,7 +48,7 @@ npm run decide
 npm test
 ```
 
-The first command rebuilds decisions and scores from saved reads without running models. The tests compare that output with the checked-in decisions, exercise the quote desk, and cover the reader, rules and refusal behavior.
+The first command rebuilds decisions and scores from saved reads without running models. The tests pin the complete recorded run and compare it with checked-in decisions. The [grammar property](tests/grammar.test.ts) exercises all 114 catalog items by number and description. It checks prices independently, inserts unknown words, units and containers, and changes counts and pack sizes. A separate 2,394-case matrix covers mixed measures.
 
 The 28 tuning and 12 held-out requests and their key predate the first run. The 8 targeted traps came later and are scored separately. See the [run log](data/run_log.json) for hashes and timing and [findings](data/findings.json) for the original review notes. Early Gemma times include queueing on a shared CPU. The held-out misses remain visible. Changes to the replay checks did not change the recorded scores or lanes.
 

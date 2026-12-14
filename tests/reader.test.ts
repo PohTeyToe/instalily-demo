@@ -4,29 +4,33 @@
 import { describe, expect, it } from 'vitest'
 import { decideReading } from '../src/engine/pipeline.ts'
 import { readRequest } from '../src/engine/reader.ts'
-import { validateExtraction } from '../src/engine/schema.ts'
+import { decide } from '../src/engine/decide.ts'
 import { whyWrongUntouched } from '../src/engine/score.ts'
-import { SHIPPED_RULES, type QuoteRequest } from '../src/engine/types.ts'
+import { SHIPPED_RULES, EXTRACTION_SCHEMA_VERSION, type QuoteRequest } from '../src/engine/types.ts'
 import { book, idx, keyById, requests } from './load.ts'
 
 const RECEIVED = '2026-12-14T09:00:00-05:00' // a Monday
 const req = (body: string, from = 'buyer@harlowpack.example'): QuoteRequest => ({ id: 'YOU', set: 'tuning', channel: 'email', received: RECEIVED, from, subject: '', body, mock: true })
 const run = (body: string, from?: string) => {
   const r = req(body, from)
-  const rd = readRequest(body, RECEIVED, idx)
-  return { ex: rd.extraction, d: decideReading(r, rd.extraction, idx, SHIPPED_RULES, 'plain reader', rd.doubts) }
+  const { reading, d } = decideReading(r, idx, SHIPPED_RULES)
+  return { ex: reading.extraction, d }
 }
 
 describe('plain reader on the 48 saved requests', () => {
   const out = requests.map((r) => {
-    const rd = readRequest(r.body, r.received, idx)
-    const ex = rd.extraction
-    const d = decideReading(r, ex, idx, SHIPPED_RULES, 'plain reader', rd.doubts)
+    const { reading, d } = decideReading(r, idx, SHIPPED_RULES)
+    const ex = reading.extraction
     return { r, ex, d, k: keyById.get(r.id)! }
   })
 
-  it('always fills a contract that passes the schema, or holds', () => {
-    for (const { ex, d } of out) expect(validateExtraction(ex).ok || d.lane === 'held').toBe(true)
+  it('holds any rejected clause before pricing', () => {
+    for (const { ex, d } of out) ex.lines.forEach((line, i) => {
+      if ('issue' in line) {
+        expect(d.lane).toBe('held')
+        expect(d.lines[i]).toMatchObject({ extended: null, readyDate: null, unresolvedReason: line.issue })
+      }
+    })
   })
 
   it('never sends a quote untouched that the answer key says is wrong', () => {
@@ -46,7 +50,7 @@ describe('plain reader on the 48 saved requests', () => {
 describe('plain reader on visitor text', () => {
   it('reads "N x PART" and "N PART" on one line', () => {
     const { ex } = run('Hi, can you quote 12 x AC-PX18-08PO-Q and 12 KS-CS-M12-4S-05 cordsets?')
-    expect(ex.lines.map((l) => [l.ref, l.qty, l.uom])).toEqual([
+    expect(ex.lines.map((l) => [l.ref, l.qty, 'uom' in l && l.uom])).toEqual([
       ['AC-PX18-08PO-Q', 12, 'each'],
       ['KS-CS-M12-4S-05', 12, 'each'],
     ])
@@ -197,7 +201,7 @@ describe('plain reader, final review repros', () => {
 
   it('holds a short weekday it cannot pin, and marks 12/16 as a date', () => {
     const rd = readRequest('Quote 5 AC-PX18-08PO-Q, need it next tues. Or Wed 12/16 latest.', RECEIVED, idx)
-    expect(rd.doubts.some((d) => /tues/.test(d))).toBe(true)
+    expect(rd.extraction.lines.some((l) => 'issue' in l && /tues/.test(l.issue))).toBe(true)
     expect(rd.spans.some((s) => s.kind === 'date' && rd.extraction && s.end - s.start === 5)).toBe(true)
   })
 })
@@ -246,7 +250,7 @@ describe('pack sizes and units', () => {
   })
 
   it.each([
-    ['2 reels of 1000 yd KS-CBL-04C18-S', 'cannot price "yd"'],
+    ['2 reels of 1000 yd KS-CBL-04C18-S', 'yd'],
     ['2 reels of 1000 KS-CBL-04C18-S', 'feet or metres'],
     ['2 reels of 1000 m and 500 ft KS-CBL-04C18-S', 'one size and unit'],
     ['2 reels of 1000 m/ft KS-CBL-04C18-S', 'one size and unit'],
@@ -277,8 +281,11 @@ describe('pack sizes and units', () => {
   it('rejects a pack size in a reading that differs from the source', () => {
     const r = req('2 reels of 1000 m KS-CBL-04C18-S')
     const { extraction } = readRequest(r.body, RECEIVED, idx)
-    extraction.lines[0].per_pack = 500
-    const d = decideReading(r, extraction, idx, SHIPPED_RULES, 'reader')
+    const line = extraction.lines[0]
+    if ('issue' in line) throw Error(line.issue)
+    const { parsed, ...fields } = line
+    expect(parsed.contentsUnit).toBe('m')
+    const d = decide(r, { ...extraction, schema_version: EXTRACTION_SCHEMA_VERSION, lines: [{ ...fields, per_pack: 500 }] }, idx, SHIPPED_RULES)
     expect(d.lane).toBe('held')
     expect(d.lines[0].extended).toBeNull()
   })
@@ -348,9 +355,9 @@ describe('written measures must be accounted for before pricing', () => {
 
 it('retains the requested THHN description and reel length for a reviewer', () => {
   const { ex, d } = run('3 reels of 12 AWG THHN, 500 ft each')
-  expect(ex.lines).toEqual([{ ref: '12 AWG THHN', ref_kind: 'description', qty: 3, uom: 'reel', per_pack: 500 }])
+  expect(ex.lines[0].ref).toBe('3 reels of 12 AWG THHN, 500 ft each')
   expect(d.lane).toBe('held')
-  expect(d.lines[0]).toMatchObject({ sku: null, extended: null, unresolvedReason: 'no catalog item fits the description' })
+  expect(d.lines[0]).toMatchObject({ sku: null, extended: null, unresolvedReason: expect.stringContaining('No part number was given') })
 })
 
 it.each([

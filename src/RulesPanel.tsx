@@ -22,8 +22,8 @@ function PackingSlip({ batch, inspect }: { batch: Batch; inspect: () => void }) 
         ))}
       </div>
       <p>
-        Reading {box.qty} boxes of {box.per_pack} as {singles} parts cuts{' '}
-        <b>{dollars(original.get(requestId)!.total - mistake.total)}</b> off the quote.
+        {box.qty} boxes of {box.per_pack} read as {singles} parts.{' '}
+        <b>{dollars(original.get(requestId)!.total - mistake.total)}</b> short.
       </p>
       <button className="text" onClick={inspect}>
         Inspect {requestId} ↗
@@ -148,7 +148,7 @@ export function RulesPanel({
                 {refusal ? 'Apply refused' : 'Apply'}
               </button>
             </div>
-            <small>Apply blocks changes if an automatic quote conflicts with the answer key. Reload resets rules.</small>
+            <small>Apply checks automatic quotes against the answer key.</small>
           </div>
         </div>
       </div>

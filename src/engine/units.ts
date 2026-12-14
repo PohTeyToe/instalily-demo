@@ -1,5 +1,5 @@
 // quote-request/1 stores a numeric per_pack but no unit for its contents.
-// Read the measure from the request both for the editor and for saved readings.
+// Recover the measure from the source for saved model readings only.
 // One vocabulary for quantity labels, loose lengths, pack contents and leftovers.
 // Unsupported units must survive reading so they cannot fall back to "each".
 export const MEASURE = String.raw`(?:(?:lf|ft|feet|foot|mi|miles?|furlongs?|m|metres?|meters?|in(?:ch(?:es)?)?|yds?|yards?|[cdkmμ]m|kg|mg|g|grams?|kilograms?|lbs?|pounds?|oz|gallons?|gal|lit(?:re|er)s?|ml|(?:centi|milli|kilo)met(?:re|er)s?)\b(?!-)|['"′″])`

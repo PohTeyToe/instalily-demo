@@ -4,7 +4,6 @@ import { HEADLINE, KEY, PLANTED, RECORDS, REQUESTS } from '../src/data.ts'
 import { canApply, original, preview, quoteInput, requestFilter, returningBuyer, savedBatch, winEmail, trialRules } from '../src/desk.ts'
 import { decide } from '../src/engine/decide.ts'
 import { decideReading, scoreRequest } from '../src/engine/pipeline.ts'
-import { readRequest } from '../src/engine/reader.ts'
 import { validateExtraction } from '../src/engine/schema.ts'
 import { goldExtraction, whyWrongUntouched } from '../src/engine/score.ts'
 import { SHIPPED_RULES, type Decision } from '../src/engine/types.ts'
@@ -91,8 +90,7 @@ describe('the request editor', () => {
         body: sample.text,
         from: 'test@' + (buyer?.domain ?? 'unknown.example'),
       }
-      const reading = readRequest(req.body, req.received, idx)
-      const d = decideReading(req, reading.extraction, idx, SHIPPED_RULES, 'parser', reading.doubts)
+      const { d } = decideReading(req, idx, SHIPPED_RULES)
       expect(d.lane).not.toBe('untouched')
       if (sample.source) {
         expect(d.lane).toBe('held')

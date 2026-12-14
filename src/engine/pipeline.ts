@@ -1,7 +1,7 @@
 // From saved model output to scored decisions. Used by the build script, the
 // tests and the in-browser rule replay, so all three agree by construction.
 import { decide, type Indexed } from './decide.ts'
-import { validateExtraction } from './schema.ts'
+import { readRequest } from './reader.ts'
 import { checkLines, whyWrongUntouched, type KeyEntry, type PriceBook } from './score.ts'
 import { SHIPPED_RULES, type Decision, type Extraction, type GateId, type Lane, type QuoteRequest, type Rules, type SetId } from './types.ts'
 
@@ -54,21 +54,11 @@ export function decideRecord(req: QuoteRequest, rec: ExtractionRecord, idx: Inde
   return decide(req, ex, idx, rules, reader)
 }
 
-/** Decide from a reading that has not been checked yet (the page's plain
- * reader). Anything the reader could not account for holds the request. */
-export function decideReading(req: QuoteRequest, ex: Extraction, idx: Indexed, rules: Rules, reader: string, doubts: string[] = []): Decision {
-  const v = validateExtraction(ex)
-  const d = decide(req, v.ok ? v.value : EMPTY, idx, rules, reader)
-  if (!v.ok) d.unresolved.push(`the reading failed the schema: ${v.errors.join('; ')}`)
-  d.unresolved.push(...doubts)
-  // Pattern code can't vouch for free text, so its best lane is After review.
-  const lane = d.unresolved.length ? 'held' : d.lane === 'untouched' ? 'review' : d.lane
-  if (lane !== d.lane) {
-    if (lane === 'review') d.reviewReasons.push('read by a plain parser, so a person checks the reading')
-    d.audit.push(`${req.received.slice(0, 16).replace('T', ' ')}  engine  lane: ${lane === 'held' ? 'held for a person' : 'sent after review'} (plain reader)`)
-    d.lane = lane
-  }
-  return d
+/** Only the grammar can construct editor lines. Even a complete parse needs review. */
+export function decideReading(req: QuoteRequest, idx: Indexed, rules: Rules) {
+  const reading = readRequest(req.body, req.received, idx)
+  const d = decide(req, reading.extraction, idx, rules, 'plain reader')
+  return { reading, d }
 }
 
 const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9./+]/g, '')

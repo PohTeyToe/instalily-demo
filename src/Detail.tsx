@@ -56,15 +56,15 @@ function highlight(
 
 export function quoteValue(d: Decision) {
   if (!d.lines.some((l) => l.extended !== null)) return 'Unpriced'
-  return (d.lines.some((l) => l.extended === null) ? 'Partial · ' : '') + dollars(d.total)
+  return (d.lines.some((l) => l.extended === null) ? 'Priced lines only · ' : '') + dollars(d.total)
 }
 
-export function Breakdown({ d, select }: { d: Decision; select?: (n: number | null) => void }) {
+export function Breakdown({ d, select, editor }: { d: Decision; editor?: boolean; select?: (n: number | null) => void }) {
   const showYear = d.requiredYearInferred || (!!d.requiredBy && d.readyBy?.slice(0, 4) !== d.requiredBy.slice(0, 4))
   return (
     <div className="breakdown">
       <div className="label-row">
-        <b>{quoteValue(d)}</b>
+        <b>{editor && d.marginPct != null && 'Mock price · '}{quoteValue(d)}</b>
         <small>{d.marginPct != null && `${d.marginPct}% margin`}</small>
       </div>
       {d.lines.map((l) => (
@@ -124,7 +124,7 @@ export function Reasons({ d, editor = false }: { d: Decision; editor?: boolean }
       ))}
       {d.unresolved.map((u, i) => (
         <li key={i}>
-          {editor ? u.replace('no catalog item fits the description', 'No part number was given and no mock catalog item matches this description. A reviewer needs a supplier part number.') : u}
+          {u}
         </li>
       ))}
       {group && <li>A reviewer checks {matches} description matches.</li>}
