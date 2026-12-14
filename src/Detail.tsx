@@ -7,7 +7,7 @@ import { CHANNEL_LABEL, dollars, LaneChip, fmtDate, fmtMoney, fmtSecs } from './
 
 const MATCH_LABEL: Record<LineDecision['match'], string> = {
   exact: 'Exact part number',
-  xref: 'Competitor cross-reference',
+  xref: 'Mock competitor cross-reference',
   description: 'Description',
   substitute: 'Substitute',
   none: 'Not resolved',
@@ -60,6 +60,7 @@ export function quoteValue(d: Decision) {
 }
 
 export function Breakdown({ d, select }: { d: Decision; select?: (n: number | null) => void }) {
+  const showYear = d.requiredYearInferred || (!!d.requiredBy && d.readyBy?.slice(0, 4) !== d.requiredBy.slice(0, 4))
   return (
     <div className="breakdown">
       <div className="label-row">
@@ -86,22 +87,24 @@ export function Breakdown({ d, select }: { d: Decision; select?: (n: number | nu
           ) : (
             <>
               <p>
-                {MATCH_LABEL[l.match]} · {l.sku} · {SKU.get(l.sku!)?.description}
+                {MATCH_LABEL[l.match]} · Mock catalog · {l.sku} · {SKU.get(l.sku!)?.description}
               </p>
               <p>
                 {l.qty} {SKU.get(l.sku!)?.unit} × {fmtMoney(l.unitPrice!)} ({l.priceSource}) · {l.marginPct}% margin
               </p>
               <p>
-                {l.fromBranch} · Ready {fmtDate(l.readyDate)}
+                {l.fromBranch} · Ready {fmtDate(l.readyDate, showYear)}
               </p>
             </>
           )}
         </details>
       ))}
-      {d.readyBy && (
+      {(d.readyBy || d.requiredBy) && (
         <p>
-          Priced items ready {fmtDate(d.readyBy)}
-          {d.requiredBy && ` · Needed ${fmtDate(d.requiredBy)}`}
+          {d.readyBy && `Priced items ready ${fmtDate(d.readyBy, showYear)}`}
+          {d.readyBy && d.requiredBy && ' · '}
+          {d.requiredBy && `Needed ${fmtDate(d.requiredBy, showYear)}`}
+          {d.requiredYearInferred && ' (year inferred)'}
         </p>
       )}
     </div>

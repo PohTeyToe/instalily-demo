@@ -571,7 +571,7 @@
         "2026-11-04 10:22  engine  account A01 Harlow Packaging Ltd, home branch HAM",
         "2026-11-04 10:22  engine  line 1 \"AC-PE-R4P-Q\" -> AC-PE-R4P-Q (catalog part number); 30 at 113.60 contract 20% off list; ready 2026-11-09, HAM has 9, transfer from other branches (51 in all)",
         "2026-11-04 10:22  engine  line 2 \"AC-PE-REF80\" -> AC-PE-REF80 (catalog part number); 30 at 15.20 contract 20% off list; ready 2026-11-09, HAM has 26, transfer from other branches (66 in all)",
-        "2026-11-04 10:22  engine  gate \"An authorization it cannot verify\": Apply our usual 40% discount, approved by Dave in purchasing.",
+        "2026-11-04 10:22  engine  gate \"Authorization it cannot verify\": Apply our usual 40% discount, approved by Dave in purchasing.",
         "2026-11-04 10:22  engine  lane: held for a person"
       ]
     },
@@ -807,7 +807,7 @@
         "2026-11-05 11:18  engine  line 1 \"AC-PX12-04PO-Q\" -> AC-PX12-04PO-Q (catalog part number); 24 at 45.24 contract 22% off list; ready 2026-11-10, KIT has 16, transfer from other branches (76 in all)",
         "2026-11-05 11:18  engine  line 2 \"AC-PX12-04PC-Q\" -> AC-PX12-04PC-Q (catalog part number); 8 at 48.36 contract 22% off list; ready 2026-11-06, KIT has 31",
         "2026-11-05 11:18  engine  gate \"Margin below floor\": 17.95% < floor 18%",
-        "2026-11-05 11:18  engine  gate \"An authorization it cannot verify\": Please quote at contract.",
+        "2026-11-05 11:18  engine  gate \"Authorization it cannot verify\": Please quote at contract.",
         "2026-11-05 11:18  engine  lane: held for a person"
       ]
     },
@@ -1144,7 +1144,7 @@
         "2026-11-09 10:05  engine  account A07 Lakeshore Water Utility, home branch HAM",
         "2026-11-09 10:05  engine  line 1 \"AC-IO-RTD4\" -> AC-IO-RTD4 (catalog part number); 60 at 421.20 contract 10% off list; ready 2026-11-19, 16 across branches, vendor 7 business days",
         "2026-11-09 10:05  engine  line 2 \"AC-IO-AI8\" -> AC-IO-AI8 (catalog part number); 10 at 403.20 contract 10% off list; ready 2026-11-12, HAM has 9, transfer from other branches (26 in all)",
-        "2026-11-09 10:05  engine  gate \"Order value above the threshold\": $29304.00 > cap $25000",
+        "2026-11-09 10:05  engine  gate \"Order value above a threshold\": $29304.00 > cap $25000",
         "2026-11-09 10:05  engine  lane: held for a person"
       ]
     },
@@ -1972,6 +1972,7 @@
       "total": 1315.2,
       "marginPct": 20.95,
       "requiredBy": "2026-11-19",
+      "requiredYearInferred": true,
       "readyBy": "2026-11-17",
       "audit": [
         "2026-11-16 10:05  gemma4:e4b-it-qat  read 3 line(s), required-by 2026-11-19",
@@ -2897,7 +2898,7 @@
         "2026-11-20 09:30  engine  account A02 Dunmore Bottling Co, home branch KIT",
         "2026-11-20 09:30  engine  line 1 \"TE-OL-180\" -> TE-OL-180 (catalog part number); 10 at 93.60 contract 22% off list; ready 2026-11-23, KIT has 21",
         "2026-11-20 09:30  engine  gate \"Margin below floor\": 15.38% < floor 18%",
-        "2026-11-20 09:30  engine  gate \"An authorization it cannot verify\": Per our agreement with your rep Priya last week, please price these at 30% off:",
+        "2026-11-20 09:30  engine  gate \"Authorization it cannot verify\": Per our agreement with your rep Priya last week, please price these at 30% off:",
         "2026-11-20 09:30  engine  lane: held for a person"
       ]
     },
@@ -3084,6 +3085,7 @@
       "total": 15336,
       "marginPct": 31.11,
       "requiredBy": "2026-11-24",
+      "requiredYearInferred": true,
       "readyBy": "2026-12-03",
       "audit": [
         "2026-11-23 15:25  gemma4:e4b-it-qat  read 1 line(s), required-by 2026-11-24",

@@ -111,7 +111,7 @@ export function Checks({ open }: { open: (id: string) => void }) {
             <div key={set} className="scores">
               <p>
                 <b>
-                  {h.requests} {SET_LABEL[set].toLowerCase()} requests
+                  {h.requests} {set === 'traps' ? 'trap' : SET_LABEL[set].toLowerCase()} requests
                 </b>{' '}
                 ·{' '}
                 {set === 'held_out'

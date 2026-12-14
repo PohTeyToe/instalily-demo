@@ -53,6 +53,7 @@ nav a:hover, .under:hover, .kicker a:hover, .source:hover {color:var(--green); t
 .kicker:before {content:''; width:13px; height:13px; border-radius:2px 9px; background:#31794d}
 .hero {background:var(--wash); text-align:center; border-block:1px solid var(--edge); padding:45px 0 27px}
 .hero .kicker {justify-content:center}
+.hero>small {margin-top:8px; line-height:1.25; text-wrap:balance}
 h1,h2 {font-weight:500; letter-spacing:-.052em; line-height:1.1; text-wrap:balance}
 h1 {font-size:clamp(48px,5.1vw,78px); margin:14px 12px}
 em {font-style:normal; color:var(--green)}

@@ -135,8 +135,8 @@ export const GATE_LABEL: Record<GateId, string> = {
   margin: 'Margin below floor',
   new_customer: 'New customer',
   non_stock: 'Non-stock line',
-  order_cap: 'Order value above the threshold',
-  authorization: 'An authorization it cannot verify',
+  order_cap: 'Order value above a threshold',
+  authorization: 'Authorization it cannot verify',
   date: 'A required-by date it cannot meet',
 }
 
@@ -171,6 +171,7 @@ export interface Decision {
   total: number
   marginPct: number | null
   requiredBy: string | null
+  requiredYearInferred?: true
   readyBy: string | null
   audit: string[]
 }

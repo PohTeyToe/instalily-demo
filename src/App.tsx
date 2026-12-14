@@ -8,6 +8,7 @@ import { Paste } from './Paste.tsx'
 import { Checks } from './Checks.tsx'
 import { CONTROL, dollars, Limit, REPO, WIN } from './ui.tsx'
 
+const project = REQUESTS.find((r) => r.id === pump)!.body.match(/\bproject ([\w-]+)/i)?.[1] ?? 'the project reference'
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 export default function App() {
@@ -61,7 +62,7 @@ export default function App() {
         <section className="hero" aria-labelledby="finding">
           <div className="kicker">
             <a href={WIN} target="_blank" rel="noreferrer">
-              InstaLILY Win rules ↗
+              InstaLILY Win gates ↗
             </a>{' '}
             <i /> Mock quote
           </div>
@@ -73,12 +74,12 @@ export default function App() {
               ? 'Raise the limit to see what happens next.'
               : low
                 ? 'Restore the original minimum to continue.'
-                : 'The buyer needs a project number.'}
+                : `A reviewer still has to add ${project} and check the staggered delivery.`}
           </p>
           <Press d={d} rules={draft} open={() => open(batch, pump)} paused={paused} toggle={() => setPaused(!paused)} />
           <div className="lever">
             <Limit
-              name="Pump station quote limit"
+              name="Demo quote limit for the pump station"
               value={draft.orderCap}
               change={(orderCap) => setDraft({ ...draft, orderCap })}
             />
@@ -95,6 +96,9 @@ export default function App() {
           <a className="under" href="#rules">
             Replay all {REQUESTS.length} mock requests ↓
           </a>
+          <small className="wrap">
+            Independent demo. InstaLILY didn’t request it. The distributor, accounts, parts and competitor names are fictional.
+          </small>
         </section>
         <RulesPanel
           batch={batch}

@@ -24,10 +24,10 @@ export function LaneChip({ lane, wrong = false }: { lane: Lane; wrong?: boolean 
 
 const money = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', minimumFractionDigits: 2 })
 export const fmtMoney = (n: number) => money.format(n)
-export const fmtDate = (iso: string | null) => {
+export const fmtDate = (iso: string | null, showYear = false) => {
   if (!iso) return 'not stated'
   const d = new Date(iso.slice(0, 10) + 'T12:00:00Z')
-  return d.toLocaleDateString('en-CA', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+  return d.toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: showYear ? 'numeric' : undefined, timeZone: 'UTC' })
 }
 export const fmtSecs = (ms: number) => `${(ms / 1000).toFixed(1)} s`
 export const dollars = (n: number) => fmtMoney(n).replace(/\.00$/, '')
@@ -49,7 +49,7 @@ export function Limit({ value, change, name }: { value: number; change: (v: numb
   return (
     <label className="range">
       <span>
-        Quote limit <output>{dollars(value)}</output>
+        Demo quote limit <output>{dollars(value)}</output>
       </span>
       <input
         type="range"

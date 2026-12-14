@@ -93,7 +93,6 @@ export function Paste({ batch, browse }: { batch: Batch; browse: (options: Brows
           <i /> {GATES.length} gates
         </div>
         <h2>Paste your own request</h2>
-        <p>Edit Win’s sample email or ask the mock desk for a different part.</p>
         <div className="samples" role="group" aria-label="Sample requests">
           {samples.map((s) => (
             <button key={s.name} aria-pressed={text === s.text && account === s.account} onClick={() => setDraft(s)}>
@@ -112,7 +111,7 @@ export function Paste({ batch, browse }: { batch: Batch; browse: (options: Brows
               )}
             </div>
             <label>
-              Buyer
+              Mock buyer
               <select value={account} onChange={(e) => setDraft({ ...draft, account: e.target.value })}>
                 {ACCOUNTS.map((a) => (
                   <option key={a.id} value={a.id}>

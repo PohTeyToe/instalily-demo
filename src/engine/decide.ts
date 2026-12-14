@@ -1,6 +1,7 @@
 // The decision engine: resolve every line, price it, date it, apply the six
 // gates, pick a lane. Pure functions over data passed in, no I/O.
 import { datesIn } from './dates.ts'
+import { PACKS, packSize, unitWord } from './packs.ts'
 import { canonicalTokens, normalizePn } from './normalize.ts'
 import {
   GATE_LABEL,
@@ -69,32 +70,41 @@ export function accountFor(from: string, accounts: Account[]): Account | null {
 
 // ---- quantity ----
 
-const EACH = new Set(['each', 'ea', 'pc', 'pcs', 'piece', 'pieces', 'unit', 'units', 'qty', ''])
-const PACK = new Set(['box', 'boxes', 'pack', 'packs', 'pkg', 'case', 'cases', 'bag', 'bags', 'reel', 'reels', 'spool', 'spools', 'roll', 'rolls'])
-const FEET = new Set(['ft', 'feet', 'foot', "'", 'lf'])
-const METRES = new Set(['m', 'metre', 'metres', 'meter', 'meters'])
-
 interface QtyResult {
   qty: number | null
   note: string | null
   error: string | null
 }
 
-export function catalogQty(line: ExtractedLine, item: CatalogItem): QtyResult {
-  const u = line.uom.trim().toLowerCase().replace(/\.$/, '')
-  if (!(line.qty > 0)) return { qty: null, note: null, error: 'no usable quantity' }
-  if (u === 'unstated') return { qty: null, note: null, error: 'the request gives no quantity' }
-  if (PACK.has(u)) {
-    if (!line.per_pack) return { qty: null, note: null, error: `"${line.uom}" with no count per ${u}` }
-    return { qty: line.qty * line.per_pack, note: `${line.qty} ${u} x ${line.per_pack}`, error: null }
+export function catalogQty(line: ExtractedLine, item: CatalogItem, source?: string): QtyResult {
+  const fail = (error: string): QtyResult => ({ qty: null, note: null, error })
+  let qty = line.qty
+  let unit = unitWord(line.uom)
+  let note = null
+  if (!(qty > 0)) return fail('no usable quantity')
+  if (unit === 'unstated') return fail('the request gives no quantity')
+  if (line.per_pack && !PACKS.has(unit)) return fail('the pack size does not match the quantity unit')
+  if (PACKS.has(unit)) {
+    const pack = source ? packSize(source) : null
+    if (!line.per_pack) return fail(`no size given for each ${unit}`)
+    if (pack?.mixed) return fail(`give one size and unit per ${unit}`)
+    if (source !== undefined && (!pack || pack.kind !== unit || pack.size !== line.per_pack)) {
+      return fail(`could not verify the size of each ${unit}`)
+    }
+    const contents = pack?.unit ?? ''
+    if (item.unit === 'ft' && contents !== 'm' && contents !== 'ft') {
+      return fail(`${contents ? `cannot price "${contents}" per ${unit}. ` : ''}Give the length of each ${unit} in feet or metres.`)
+    }
+    if (item.unit !== 'ft' && contents && contents !== 'each') return fail(`give the number of pieces per ${unit}`)
+    note = `${qty} ${line.uom} x ${line.per_pack}`
+    qty *= line.per_pack
+    unit = contents || 'each'
   }
   if (item.unit === 'ft') {
-    if (FEET.has(u)) return { qty: line.qty, note: null, error: null }
-    if (METRES.has(u)) return { qty: Math.ceil(line.qty * 3.28084), note: `${line.qty} m converted to feet`, error: null }
-    return { qty: null, note: null, error: `cable is sold by the foot, request says "${line.uom}"` }
-  }
-  if (EACH.has(u)) return { qty: line.qty, note: null, error: null }
-  return { qty: null, note: null, error: `unit "${line.uom}" does not fit ${item.sku}` }
+    if (unit === 'm') return { qty: Math.ceil(qty * 3.28084), note: `${note ?? qty} m converted to feet`, error: null }
+    if (unit !== 'ft') return fail(`cable is sold by the foot, request says "${line.uom}"`)
+  } else if (unit !== 'each') return fail(`unit "${line.uom}" does not fit ${item.sku}`)
+  return { qty, note, error: null }
 }
 
 // ---- line resolution ----
@@ -255,7 +265,14 @@ export function decide(req: QuoteRequest, exIn: Extraction, idx: Indexed, rules:
       return base
     }
     const item = res.item
-    const q = catalogQty(ln, item)
+    // A separate pack note can only be paired with a single item. Never
+    // borrow the unit from a different row of a multi-item request.
+    let source = req.body
+    if (ex.lines.length > 1 && PACKS.has(unitWord(ln.uom))) {
+      const rows = req.body.split('\n').filter((row) => grounded(ln.ref, row) && packSize(row)?.size === ln.per_pack)
+      source = rows.length === 1 ? rows[0] : ''
+    }
+    const q = catalogQty(ln, item, source)
     base.sku = item.sku
     if (q.qty === null) {
       base.match = res.match
@@ -348,6 +365,7 @@ export function decide(req: QuoteRequest, exIn: Extraction, idx: Indexed, rules:
     total,
     marginPct,
     requiredBy: ex.required_by,
+    ...(ex.required_by && written.datesWithInferredYear?.includes(ex.required_by) && { requiredYearInferred: true }),
     readyBy,
     audit,
   }

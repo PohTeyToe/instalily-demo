@@ -207,3 +207,102 @@ describe('plain reader, thousands next to part numbers', () => {
     expect(run('1,200 AC-PX18-08PO-Q and 5 TE-CT-AUX11').ex.lines[0].qty).toBe(1200)
   })
 })
+
+describe('pack sizes and units', () => {
+  it('prices the full metre order in feet at the converted volume tier', () => {
+    const { d } = run('2 reels of 1000 m KS-CBL-04C18-S')
+    expect(d.lane).toBe('review')
+    expect(d.lines[0]).toMatchObject({ qty: 6562, unitPrice: 0.67, extended: 4396.54, priceSource: 'tier', flags: ['converted'] })
+    expect(d.total).toBe(4396.54)
+    expect(d.reviewReasons).toContain('line 1: metres converted to feet')
+  })
+
+  it('rounds up once after adding the reel lengths', () => {
+    expect(run('3 reels of 1 metre KS-CBL-04C18-S').d.lines[0].qty).toBe(10)
+  })
+
+  it('keeps feet in feet and counts the contents only once', () => {
+    const { d } = run('2 reels of 1000 ft KS-CBL-04C18-S')
+    expect(d.lane).toBe('review')
+    expect(d.lines[0]).toMatchObject({ qty: 2000, unitPrice: 0.70, extended: 1400, flags: [] })
+  })
+
+  it.each([
+    '2 x 1000 m reels KS-CBL-04C18-S',
+    'KS-CBL-04C18-S, qty: 2 spools of 1,000m',
+    'KS-CBL-04C18-S\nQuantity: 2 reels of 1000 metres',
+    '2 reels KS-CBL-04C18-S\n1000 m/reel',
+    'KS-CBL-04C18-S\nComments: 2 reels please, 1000 meters per reel.',
+    'Part,Qty,Unit,Comment\nKS-CBL-04C18-S,2,reel,1000 m reels',
+    '2 reels of 1000 m of 4 conductor 18 AWG shielded cable',
+  ])('preserves the contents unit in %s', (body) => {
+    expect(run(body).d).toMatchObject({ lane: 'review', total: 4396.54 })
+  })
+
+  it('keeps different units on separate rows independent', () => {
+    const { d } = run('2 reels of 1000 m KS-CBL-04C18-S\n3 reels of 500 ft KS-CBL-02C18-S')
+    expect(d.lines.map((l) => l.qty)).toEqual([6562, 1500])
+    expect(d.lane).toBe('review')
+  })
+
+  it.each([
+    ['2 reels of 1000 yd KS-CBL-04C18-S', 'cannot price "yd"'],
+    ['2 reels of 1000 KS-CBL-04C18-S', 'feet or metres'],
+    ['2 reels of 1000 m and 500 ft KS-CBL-04C18-S', 'one size and unit'],
+    ['2 reels of 1000 m/ft KS-CBL-04C18-S', 'one size and unit'],
+    ['2 reels of 1000 m/xyz KS-CBL-04C18-S', 'one size and unit'],
+    ['2 reels of 1000 m and 200 mm KS-CBL-04C18-S', 'one size and unit'],
+    ['2 reels of 1000 m KS-CBL-04C18-S (ft)', 'one size and unit'],
+    ['Part,Qty,Unit\nKS-CBL-04C18-S,2 reels of 1000 m,ft', 'one size and unit'],
+    ['2 boxes of 10 m TE-CT-AUX11', 'number of pieces'],
+  ])('holds an unverified unit without quoting a price for %s', (body, reason) => {
+    const { d } = run(body)
+    expect(d.lane).toBe('held')
+    expect(d.lines[0]).toMatchObject({ unitPrice: null, extended: null, readyDate: null })
+    expect(d.lines[0].unresolvedReason).toContain(reason)
+  })
+
+  it('preserves piece counts with a label, another part, or a unit column', () => {
+    for (const text of ['TE-CT-AUX11, qty: 2 boxes of 10', '2 boxes of 10 TE-CT-AUX11 and 3 KS-GL-M20-N', 'Part,Qty,Unit\nTE-CT-AUX11,2,box of 10']) {
+      expect(run(text).d.lines[0]).toMatchObject({ qty: 20, extended: 360 })
+    }
+  })
+
+  it('distinguishes a reel from a loose length of the same part', () => {
+    const { d } = run('2 reels of 1000 m KS-CBL-04C18-S\n500 ft KS-CBL-04C18-S')
+    expect(d.lines.map((l) => l.qty)).toEqual([6562, 500])
+    expect(d.lane).toBe('review')
+  })
+
+  it('rejects a pack size in a reading that differs from the source', () => {
+    const r = req('2 reels of 1000 m KS-CBL-04C18-S')
+    const { extraction } = readRequest(r.body, RECEIVED, idx)
+    extraction.lines[0].per_pack = 500
+    const d = decideReading(r, extraction, idx, SHIPPED_RULES, 'reader')
+    expect(d.lane).toBe('held')
+    expect(d.lines[0].extended).toBeNull()
+  })
+})
+
+describe('deadline years', () => {
+  it('marks a yearless past date as inferred next year', () => {
+    expect(run('10 x AC-PX18-08PO-Q\nNeed by Dec 1').d).toMatchObject({
+      readyBy: '2026-12-15', requiredBy: '2027-12-01', requiredYearInferred: true, total: 512, lane: 'review',
+    })
+  })
+
+  it('marks inferred years in the current year too', () => {
+    for (const date of ['Dec 21', '21 Dec', '12/21']) {
+      expect(run('10 x AC-PX18-08PO-Q\nNeed by ' + date).d).toMatchObject({ requiredBy: '2026-12-21', requiredYearInferred: true })
+    }
+  })
+
+  it('keeps explicit years separate from inferred ones', () => {
+    for (const date of ['Dec 1, 2027', '1 Dec 2027', '2027-12-01', '12/21/27']) {
+      const { d } = run('10 x AC-PX18-08PO-Q\nNeed by ' + date)
+      expect(d.requiredBy?.slice(0, 4)).toBe('2027')
+      expect(d.requiredYearInferred).toBeUndefined()
+      expect(d.lane).toBe('review')
+    }
+  })
+})

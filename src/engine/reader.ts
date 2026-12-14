@@ -3,7 +3,8 @@
 // engine and its checks run unchanged on it. It is pattern code, not a model:
 // it reads part numbers, quantities, units, dates, discounts, authorizations
 // and other asks, and marks where in the text each one came from.
-import { datesIn } from './dates.ts'
+import { DATE_PATTERNS, datesIn } from './dates.ts'
+import { PACKS, packSize, unitWord } from './packs.ts'
 import type { Indexed } from './decide.ts'
 import { canonicalTokens, normalizePn } from './normalize.ts'
 import { EXTRACTION_SCHEMA_VERSION, type ExtractedLine, type Extraction } from './types.ts'
@@ -30,9 +31,8 @@ const PN = /\b[A-Z][A-Z0-9]{0,5}(?:-[A-Z0-9]{1,12}){1,5}(?![\w-])/gi
 const WORD_NUM: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, twenty: 20, dozen: 12 }
 const UNIT = String.raw`(ea|each|pcs?|pieces?|units?|ft|feet|foot|lf|m|metres?|meters?|box(?:es)?|packs?|reels?|spools?|rolls?|bags?|cases?)\b`
 const LEAD_QTY = new RegExp(String.raw`(?<![\w.\-/,$])(\d{1,3}(?:,\d{3})+|\d{1,6}|two dozen|a dozen|${Object.keys(WORD_NUM).join('|')})\s*(?:x|×|\*)?\s*(?:${UNIT})?`, 'gi')
-const QTY_LABEL = /\b(?:qty|quantity)(?:\s*\d(?=\s*:))?\s*[:=]?\s*(\d{1,6})\b/i
+const QTY_LABEL = new RegExp(String.raw`\b(?:qty|quantity)(?:\s*\d(?=\s*:))?\s*[:=]?\s*(\d{1,6})\b(?:\s*${UNIT})?`, 'i')
 const TRAIL_QTY = /(?:\bx|×|\bqty\s*:?)\s*(\d{1,6})\b/i
-const PER_PACK = /\b(\d{1,5})\s*(?:to|in|per)\s+(?:a|each|the)\s+(?:box|pack|reel|spool|roll|bag|case)\b|\b(?:box(?:es)?|packs?|reels?|spools?|rolls?|bags?|cases?)\s+of\s+(\d{1,5})(?:\s*(?:ft|feet|m|pcs?|ea))?\b|\b(\d{1,5})\s*(?:ft|feet|pcs?|ea)?\s*(?:per|\/)\s*(?:box|pack|reel|spool|roll|bag|case)\b|\b(\d{1,5})\s*(?:ft|feet|')\s*(?:reels?|spools?|rolls?)\b|(?:reels?|spools?|rolls?),?\s+(\d{1,5})\s*(?:ft|feet|m)\s+each\b/i
 const DISCOUNT = /(\d{1,2}(?:\.\d)?)\s*%\s*(?:off|discount)|discount\s+of\s+(\d{1,2}(?:\.\d)?)\s*%/i
 // a dollar figure written by the customer is a price claim
 const AUTH = /\$\s?\d|\b(approved|confirmed|quoted (?:us|me)|authori[sz]ed|agreed|okayed|ok'd|signed off|promised|said (?:we|i) (?:could|can) (?:get|have)|price match|match (?:the|their|this) price|per (?:our|the) (?:agreement|contract|deal|call|conversation)|(?:price|pricing|rate|discount|deal|terms|quote)\b[^.!?]{0,30}\b(?:is|was|are) (?:fine|ok|okay|good|approved))\b/i
@@ -42,17 +42,7 @@ const CHANGE = /\b(?:scratch|scrap|cancel(?:led|ed)?|never\s?mind|nvm|disregard|
 const SHORT_DAY = /\b(?:next\s+|this\s+)?(?:mon|tue|tues|wed|weds|thu|thur|thurs|fri|sat|sun)\b\.?/gi
 const ASK = /\b(deliver(?:y|ed)?|liftgate|tail\s*gate|drop[\s-]*ship|ship (?:to|it)|net\s*\d{2}|payment terms|certs?|certificates?|datasheets?|spec sheets?|samples?|install(?:ation)?|call me|on[\s-]*site)\b/i
 
-const PACKS = ['box', 'pack', 'reel', 'spool', 'roll', 'bag', 'case']
-
 const toQty = (s: string) => (/^[\d,]+$/.test(s) ? Number(s.replace(/,/g, '')) : s.toLowerCase().includes('dozen') ? (s.toLowerCase().startsWith('two') ? 24 : 12) : (WORD_NUM[s.toLowerCase()] ?? NaN))
-
-function unitWord(u: string | undefined): string {
-  const x = (u ?? '').toLowerCase()
-  if (!x || ['ea', 'each', 'pc', 'pcs', 'piece', 'pieces', 'unit', 'units'].includes(x)) return 'each'
-  if (['ft', 'feet', 'foot', 'lf'].includes(x)) return 'ft'
-  if (['m', 'metre', 'metres', 'meter', 'meters'].includes(x)) return 'm'
-  return x.replace(/es$/, '').replace(/s$/, '')
-}
 
 interface Found {
   qty: number
@@ -85,7 +75,10 @@ function cellsOf(row: string, re: RegExp): { text: string; start: number }[] {
 /** A quantity in `text` outside the ranges in `skip`, preferring one next to an "x" or a unit. */
 function findQty(text: string, skip: [number, number][]): Found | null {
   const label = QTY_LABEL.exec(text)
-  if (label) return { qty: Number(label[1]), uom: 'each', start: label.index, end: label.index + label[0].length }
+  if (label) return { qty: Number(label[1]), uom: unitWord(label[2]), start: label.index, end: label.index + label[0].length }
+  // The contents of a reel are not another candidate for the number of reels.
+  const pack = packSize(text)
+  if (pack) skip = [...skip, [pack.start, pack.end]]
   const out: (Found & { score: number })[] = []
   for (const m of text.matchAll(LEAD_QTY)) {
     const s = m.index!
@@ -98,7 +91,7 @@ function findQty(text: string, skip: [number, number][]): Found | null {
     if (/^\s*(?:awg|ga\b|gauge|c\b|\/c|cond|conductor|mm|a\b|amp|v\b|vdc|vac|pt\b|point|pin|ch\b|channel|%|:|\/)/i.test(after)) continue
     if (/[m/.]$/i.test(text.slice(Math.max(0, s - 1), s))) continue
     if (m[2] && /^(m|ft|feet|foot)$/i.test(m[2]) && /^\s*(range|reach|sensing|cable|lead|cord|pigtail|long)\b/i.test(after)) continue
-    if (!m[2] && /^\s*\d/.test(after)) continue
+    if (!pack && !m[2] && /^\s*\d/.test(after)) continue
     if (/^[.,]\d/.test(after)) continue
     // a day of the month ("Jan 30", "30th"), not a quantity
     if (/\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*$/i.test(text.slice(Math.max(0, s - 10), s)) || /^(?:st|nd|rd|th)\b/i.test(after)) continue
@@ -114,13 +107,7 @@ function findQty(text: string, skip: [number, number][]): Found | null {
   out.sort((a, b) => b.score - a.score || a.start - b.start)
   const best = out[0]
   const unclear = out.some((o) => o !== best && o.score === best.score && o.qty !== best.qty)
-  return { qty: best.qty, uom: best.uom, start: best.start, end: best.end, unclear }
-}
-
-function packCount(text: string): number | null {
-  const m = PER_PACK.exec(text)
-  if (!m) return null
-  return Number(m.slice(1).find((g) => g !== undefined))
+  return { qty: best.qty, uom: pack && best.uom === 'each' ? pack.kind : best.uom, start: best.start, end: best.end, unclear }
 }
 
 /** A line that names an item with a quantity ("20 M20 nylon cable glands"). */
@@ -160,13 +147,13 @@ export function readRequest(body: string, received: string, idx: Indexed): Readi
   // a table header row ("Item | Qty | Part No", "SKU,Description,Qty") names the columns
   let table: { sep: RegExp; qty: number; unit: number } | null = null
   // pack notes on a line with no part ("3 boxes please, 10 per box")
-  const notes: { row: string; at: number; count: number | null; per: number }[] = []
+  const notes: { row: string; at: number; count: number | null; per: number; kind: string }[] = []
   // a pack size the reader used ("boxes of 10", "1000 ft reels") is accounted for
   const packAt = (row: string, base: number): number | null => {
-    const m = PER_PACK.exec(row)
-    if (!m) return null
-    spans.push({ start: base + m.index, end: base + m.index + m[0].length, kind: 'qty' })
-    return packCount(row)
+    const pack = packSize(row)
+    if (!pack) return null
+    spans.push({ start: base + pack.start, end: base + pack.end, kind: 'qty' })
+    return pack.size || null
   }
   // rows that hold a part number, for the coverage check below
   const partRows: { start: number; end: number; table: boolean }[] = []
@@ -207,7 +194,7 @@ export function readRequest(body: string, received: string, idx: Indexed): Readi
         spans.push({ start: base + from + q.start, end: base + from + q.end, kind: 'qty' })
         spans.push({ start: base + from + d.offset, end: base + from + d.offset + d.ref.length, kind: 'desc' })
         pos.push(base + from + d.offset)
-        lines.push({ ref: d.ref, ref_kind: 'description', qty: q.qty, uom: q.uom, per_pack: PACKS.includes(q.uom) ? packAt(row, base) : null })
+        lines.push({ ref: d.ref, ref_kind: 'description', qty: q.qty, uom: q.uom, per_pack: PACKS.has(q.uom) ? packAt(row, base) : null })
       }
     }
 
@@ -232,7 +219,9 @@ export function readRequest(body: string, received: string, idx: Indexed): Readi
           const c = findQty(cell.text, [])
           if (c) {
             const unit = t.unit >= 0 ? cells[t.unit]?.text.trim() : ''
-            q = { ...c, uom: unit ? unitWord(unit) : c.uom, start: lead + cell.start + c.start, end: lead + cell.start + c.end }
+            // Don't overwrite "2 reels of 1000 m" with a conflicting unit cell.
+            const uom = unit && !PACKS.has(c.uom) ? (packSize(unit)?.kind ?? unitWord(unit)) : c.uom
+            q = { ...c, uom, start: lead + cell.start + c.start, end: lead + cell.start + c.end }
           }
         }
         // one part on the line: any quantity on it is the part's. Several: the
@@ -243,7 +232,12 @@ export function readRequest(body: string, received: string, idx: Indexed): Readi
           const nextStart = parts[i + 1]?.index ?? row.length
           const before = row.slice(prevEnd, m.index!).match(new RegExp(String.raw`(?<![\d,.])(\d{1,3}(?:,\d{3})+|\d{1,6}|two dozen|a dozen|${Object.keys(WORD_NUM).join('|')})\s*(?:x|×|\*|pcs?|ea|units?)?\s*$`, 'i'))
           const after = row.slice(m.index! + m[0].length, nextStart).match(/^\s*(?:x|×|\*|qty:?|-|:|,)?\s*(\d{1,3}(?:,\d{3})+|\d{1,6})\b/i)
-          if (before) q = { qty: toQty(before[1]), uom: 'each', start: m.index! - before[0].length, end: m.index! }
+          const leadIn = row.slice(prevEnd, m.index!).split(/;|\+|\band\b/i).pop()!
+          const pack = packSize(leadIn) && findQty(leadIn, [])
+          if (pack && PACKS.has(pack.uom)) {
+            const from = m.index! - leadIn.length
+            q = { ...pack, start: from + pack.start, end: from + pack.end }
+          } else if (before) q = { qty: toQty(before[1]), uom: 'each', start: m.index! - before[0].length, end: m.index! }
           else if (after) q = { qty: toQty(after[1]), uom: 'each', start: m.index! + m[0].length, end: m.index! + m[0].length + after[0].length }
         }
         // web forms put the quantity on the next line
@@ -251,26 +245,27 @@ export function readRequest(body: string, received: string, idx: Indexed): Readi
           const nx = QTY_LABEL.exec(rows[ri + 1])!
           const s = base + row.length + 1 + nx.index
           spans.push({ start: s, end: s + nx[0].length, kind: 'qty' })
-          q = { qty: Number(nx[1]), uom: 'each', start: -1, end: -1 }
+          q = { qty: Number(nx[1]), uom: unitWord(nx[2]), start: -1, end: -1 }
         }
         // a unit written right after the part: "KS-CBL-02C18-S (ft)"
         const unitAfter = row.slice(m.index! + m[0].length).match(/^\s*\(\s*(ft|feet|m|metres?|meters?)\s*\)/i)
-        if (q && unitAfter) q = { ...q, uom: unitWord(unitAfter[1]) }
+        if (q?.uom === 'each' && unitAfter) q = { ...q, uom: unitWord(unitAfter[1]) }
         spans.push({ start: base + m.index!, end: base + m.index! + m[0].length, kind: 'part' })
         if (q && q.start >= 0) spans.push({ start: base + q.start, end: base + q.end, kind: 'qty' })
         // two numbers that could each be the quantity: a person picks
         if (q?.unclear) doubts.push(`two numbers could each be the quantity in "${row.trim()}"`)
         // no quantity written: the line goes through as "unstated" and the engine holds it
         pos.push(base + m.index!)
-        lines.push({ ref: m[0], ref_kind: 'part_number', qty: q?.qty ?? 1, uom: q ? q.uom : 'unstated', per_pack: q && PACKS.includes(q.uom) ? packAt(row, base) : null })
+        lines.push({ ref: m[0], ref_kind: 'part_number', qty: q?.qty ?? 1, uom: q ? q.uom : 'unstated', per_pack: q && PACKS.has(q.uom) ? packAt(row, base) : null })
       })
       // a table row with a part number is one item; its description cell is not another
       if (!table) describe()
-    } else if (PER_PACK.test(row) && !describesItem(row)) {
-      const m = row.match(/\b(\d{1,4})\s*(?:box(?:es)?|packs?|reels?|bags?|cases?)\b/i)
-      notes.push({ row: row.trim(), at: base, count: m ? Number(m[1]) : null, per: packCount(row)! })
     } else {
-      describe()
+      const pack = packSize(row)
+      if (pack && !describesItem(row)) {
+        const q = findQty(row, [])
+        notes.push({ row, at: base, count: q?.uom === pack.kind ? q.qty : null, per: pack.size, kind: pack.kind })
+      } else describe()
     }
 
     // sentences that claim a price or approval, or ask for something extra
@@ -290,8 +285,9 @@ export function readRequest(body: string, received: string, idx: Indexed): Readi
 
   // a pack note applies to the only line; with several lines a person pairs it
   for (const n of notes) {
-    if (lines.length === 1 && n.count && lines[0].ref_kind === 'part_number') {
-      lines[0] = { ...lines[0], qty: n.count, uom: 'box', per_pack: n.per }
+    const count = n.count ?? (lines[0]?.uom === n.kind ? lines[0].qty : null)
+    if (lines.length === 1 && count && lines[0].ref_kind === 'part_number') {
+      lines[0] = { ...lines[0], qty: count, uom: n.kind, per_pack: n.per || null }
       spans.push({ start: n.at, end: n.at + n.row.length + 1, kind: 'qty' })
     } else doubts.push(`a pack note it could not pair to a line: "${n.row}"`)
   }
@@ -305,7 +301,7 @@ export function readRequest(body: string, received: string, idx: Indexed): Readi
   const written = datesIn(body, received)
   const required_by = written.dates.length === 1 ? written.dates[0] : null
   if (!required_by && written.vague) asks.push('timing the reader cannot pin to one date')
-  for (const re of [/\b\d{4}-\d{2}-\d{2}\b/g, /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?\b/gi, /\b\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/gi, /\b(?:next\s+|this\s+)?(?:mon|tues|wednes|thurs|fri|satur|sun)day\b/gi, /(?<![\w/.-])\d{1,2}\/\d{1,2}(?:\/\d{2,4})?(?![\d/])(?!\s*(?:npt|in\b|inch|"|'|-))/gi, /\b(?:tomorrow|today|tonight|asap|urgent|rush|eod|eow|end of (?:the )?(?:day|week|month)|next week|this week)\b/gi]) {
+  for (const re of [...DATE_PATTERNS, /\b(?:tomorrow|today|tonight|asap|urgent|rush|eod|eow|end of (?:the )?(?:day|week|month)|next week|this week)\b/gi]) {
     for (const m of body.matchAll(re)) spans.push({ start: m.index!, end: m.index! + m[0].length, kind: 'date' })
   }
 

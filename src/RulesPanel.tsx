@@ -63,7 +63,7 @@ export function RulesPanel({
         <p>Change a rule. Your browser replays all {REQUESTS.length} requests before you apply it.</p>
         <div className="spread">
           <div className="controls">
-            <Limit name="Replay quote limit" value={rules.orderCap} change={(orderCap) => change({ ...rules, orderCap })} />
+            <Limit name="Demo quote limit for replay" value={rules.orderCap} change={(orderCap) => change({ ...rules, orderCap })} />
             <label className="range">
               <span>
                 Minimum margin <output>{rules.marginFloorPct}%</output>
