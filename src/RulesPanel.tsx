@@ -34,6 +34,7 @@ function PackingSlip({ batch, inspect }: { batch: Batch; inspect: () => void }) 
 
 export function RulesPanel({
   batch,
+  checking,
   applied,
   change,
   browse,
@@ -42,6 +43,7 @@ export function RulesPanel({
   apply,
 }: {
   batch: Batch
+  checking: boolean
   applied: Batch
   change: (rules: Rules) => void
   browse: (options: Browse) => void
@@ -50,7 +52,7 @@ export function RulesPanel({
   apply: () => void
 }) {
   const { rules, changes, planted } = batch
-  const refusal = changes.find((c) => c.wrong)
+  const refusal = !checking && changes.find((c) => c.wrong)
   const moved = changes.filter((c) => c.from !== c.to)
   const current = sameRules(applied.rules, rules)
   const showReset = planted || !current || !sameRules(rules, savedBatch.rules)
@@ -94,7 +96,7 @@ export function RulesPanel({
           </div>
           <div className={planted ? 'outcomes experiment' : 'outcomes'}>
             <div className="label-row">
-              <b>{planted ? 'Preview with mock error' : current ? 'Applied queue' : 'Rule preview'}</b>
+              <b>{planted ? 'Planted misread' : current ? 'Applied queue' : 'Rule preview'}</b>
               <button className="text" onClick={() => browse(query)}>
                 Open all ↗
               </button>
@@ -121,7 +123,9 @@ export function RulesPanel({
             {planted && <PackingSlip batch={batch} inspect={() => browse({ ...query, id: requestId })} />}
             <div className="actions">
               <div className="feedback" aria-live="polite">
-                {refusal ? (
+                {checking ? (
+                  `${requestId} would go out without human review.`
+                ) : refusal ? (
                   <b className="bad">{refusal.id} would go out wrong.</b>
                 ) : planted ? (
                   'The mock error stays held.'
@@ -143,9 +147,9 @@ export function RulesPanel({
               <button
                 className={refusal ? 'primary refused' : 'primary'}
                 onClick={apply}
-                disabled={!canApply(batch, applied.rules)}
+                disabled={checking || !canApply(batch, applied.rules)}
               >
-                {refusal ? 'Apply refused' : 'Apply'}
+                {checking ? 'Checking' : refusal ? 'Apply refused' : 'Apply'}
               </button>
             </div>
             <small>Apply checks automatic quotes against the answer key.</small>

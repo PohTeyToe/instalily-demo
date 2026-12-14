@@ -28,7 +28,7 @@ The demo uses public rules, wording and a sample email. It uses no InstaLILY cod
 | `requests.json` | 40 inbound requests from November 2026 (28 tuning, 12 held-out) across email, bid lists, spreadsheets and web forms | Written by hand before any model run |
 | `answer_key.json` | For each request: the lines a careful reader should extract, the right part and quantity, and the lane it was designed to land in | Written by hand before any model run; SHA-256 logged in `run_log.json` and committed before the first run. One later edit, logged with both hashes: T04's free-text reason |
 | `traps.json`, `traps_key.json` | 8 trap requests (X01 to X08) and their key: a correction later in an email, last month's quantity quoted as history, a per-line multiplier, reels with a length, a day-first date, boxes of 10 in a comment, a declined part number, "two dozen" | Written by hand on 2026-12-12 after the first runs and review round 1, then frozen (SHA-256 in `run_log.json`, own commit) before any model saw them. Not a blind set: they target misreads I expected |
-| `planted.json` | One planted misread: T20's real small-model reading with line 3 changed from 2 boxes of 10 to 2 single aux blocks. Off by default; labelled "not model output" wherever it shows | Written by hand after the runs, because no real misread got past a gate |
+| `planted.json` | One planted misread: T20's real small-model reading with line 3 changed from 2 boxes of 10 to 2 single aux blocks. The opening preview starts with this mock error. The saved reading and applied queue stay intact | Written by hand after the runs, because no real misread got past a gate |
 
 ## Real model output
 
@@ -45,12 +45,12 @@ The demo uses public rules, wording and a sample email. It uses no InstaLILY cod
 | `headline.json` | Counts per set and lane, wrong quotes sent untouched, escalation counts (same script) |
 | `findings.json` | Written after the runs: what each miss was and what code did about it. Every number in it comes from the files above |
 
+The printer opens with the planted T20 misread. Lowering this demo’s margin floor from 18% to 15% clears the last of the six gates. The mock quote would go out without human review. Replay compares $964.08 against the original $1,216.80, finds the $252.72 shortfall and refuses Apply.
+
 The rule replay on the page recomputes decisions in the browser from `extractions/*.json` with the same engine code. No model is called from the page.
 
 ## Request editor
 
 `samples.json` contains the four line items in the illustrative inbound email on
 [InstaLILY Win](https://www.instalily.ai/lily-for-sales/win) under “The awkward twenty percent”
-(read 2026-12-14), plus three mock prompts for this catalog. Win shows its buyer with an account and its quote sent untouched. The printer starts with
-the same four lines from a buyer without an account at the mock desk. The returning buyer uses an
-existing mock account. All four new mechanical SKUs, inventory and prices are illustrative. The Win email is outside the scored requests. This demo never sends it to Win.
+(read 2026-12-14), plus three mock prompts for this catalog. Win shows its buyer with an account and its quote sent untouched. Choose “Try Win’s email” to run those four lines through the same six gate lights. The mock buyer initially has no account. Switching to a returning buyer keeps the $1,168 mock price and clears the new customer gate. A person still checks the description matches. All four new mechanical SKUs, inventory and prices are illustrative. The Win email is outside the scored requests. This demo never sends it to Win.

@@ -2,7 +2,7 @@
 // share pricing, inventory and gate rules.
 import { ACCOUNTS, PLANTED, REQUESTS } from './data.ts'
 import type { Span, SpanKind } from './engine/reader.ts'
-import { GATE_LABEL, type GateId } from './engine/types.ts'
+import { GATES, GATE_LABEL } from './engine/types.ts'
 import { Breakdown, Reasons, quoteValue } from './Detail.tsx'
 import { LaneChip, WIN } from './ui.tsx'
 
@@ -23,7 +23,7 @@ const KIND_LABEL: Record<SpanKind, string> = {
   unplaced: 'not placed, so a person checks',
 }
 
-const GATES: GateId[] = ['margin', 'new_customer', 'non_stock', 'order_cap', 'authorization', 'date']
+const examples = ['3 KS-VB-A48', '500 ft KS-CBL-04C18-S']
 
 function Marked({ text, spans }: { text: string; spans: Span[] }) {
   const out: React.ReactNode[] = []
@@ -110,7 +110,10 @@ export function Paste({ batch, browse, draft, setDraft, quote }: {
                 Clear
               </button>
             </div>
-            <small>Local parser. Review required. No answer key.</small>
+            <div className="examples" role="group" aria-label="Example requests">
+              {examples.map((value) => <button key={value} onClick={() => setDraft({ account, text: value })}>{value}</button>)}
+            </div>
+            <small>Extra notes can leave a request unpriced and send it to a person.</small>
           </div>
           <div className="outcomes">
             <div className="label-row" aria-live="polite">
@@ -123,7 +126,7 @@ export function Paste({ batch, browse, draft, setDraft, quote }: {
                   <>
                     <div className="unknown">
                       <b>No price available</b>
-                      <p>I couldn’t match an item and quantity. Try the cable example.</p>
+                      <p>{d.unresolved[0] ?? 'I couldn’t match an item and quantity.'}</p>
                       <button className="text" onClick={() => setDraft(cable)}>
                         Try a cable order →
                       </button>
@@ -147,7 +150,7 @@ export function Paste({ batch, browse, draft, setDraft, quote }: {
                       </mark>
                     ))}
                   </div>
-                  <small>Local reader</small>
+                  <small>Local parser. Review required. No answer key.</small>
                   <pre>{JSON.stringify(reading.extraction, null, 2)}</pre>
                 </details>
               </>
@@ -156,27 +159,24 @@ export function Paste({ batch, browse, draft, setDraft, quote }: {
             )}
           </div>
         </div>
-        <div className="gate-key" id="gates">
-          <a href={WIN} target="_blank" rel="noreferrer">
-            Win’s gates ↗
-          </a>{' '}
-          · {REQUESTS.length} requests {batch.planted && `· Planted misread in ${PLANTED.requestId}`}
-        </div>
-        <div className="gates">
-          {GATES.map((gate) => {
-            const count = [...batch.decisions.values()].filter((d) => d.gates.includes(gate)).length
-            return (
-              <button key={gate} disabled={!count} onClick={() => browse({ batch, gate, name: 'Rule preview' })}>
-                <span>{GATE_LABEL[gate]}</span>
-                <b>
-                  {count}
-                  {count > 0 && ' ↗'}
-                </b>
-              </button>
-            )
-          })}
-        </div>
-        <small>Gates can overlap.</small>
+        <details className="gate-browser" id="gates">
+          <summary>Explore {REQUESTS.length} requests by gate {batch.planted && `· Planted misread in ${PLANTED.requestId}`}</summary>
+          <div className="gates">
+            {GATES.map((gate) => {
+              const count = [...batch.decisions.values()].filter((d) => d.gates.includes(gate)).length
+              return (
+                <button key={gate} disabled={!count} onClick={() => browse({ batch, gate, name: 'Rule preview' })}>
+                  <span>{GATE_LABEL[gate]}</span>
+                  <b>
+                    {count}
+                    {count > 0 && ' ↗'}
+                  </b>
+                </button>
+              )
+            })}
+          </div>
+          <small>Gates can overlap.</small>
+        </details>
       </div>
     </section>
   )

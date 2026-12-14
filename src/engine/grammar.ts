@@ -1,6 +1,5 @@
-// The editor's grammar is closed. First reduce each exact catalog name to one
-// token, then match the entire item against a production. No search for a
-// "best" quantity, implied pack size or remaining text to ignore.
+// Tokens retain their source ranges. Only a named production consumes
+// punctuation, including the period between a description and "Qty".
 import type { Indexed } from './decide.ts'
 import type { CatalogItem, TypedLine } from './types.ts'
 import { PACKS, unitWord } from './units.ts'
@@ -14,7 +13,7 @@ export interface Token {
 
 // The final alternative keeps every other non-space character, including
 // fractions, signs and punctuation the grammar doesn't understand.
-function lex(text: string): Token[] {
+function lex(text: string, csv = false): Token[] {
   const words: Token[] = []
   const tokens = /-\d+(?:\.\d+)?|\d{1,3}(?:,\d{3})+(?!\d)|\d*\.\d+|[\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)*|\n|\S/gu
   for (const m of text.matchAll(tokens)) {
@@ -22,7 +21,13 @@ function lex(text: string): Token[] {
     const start = m.index
     const end = start + m[0].length
     const joined = /^(\d+(?:,\d{3})*)(ft|feet|foot|m|metres?|meters?|ea|pcs?|x)$/.exec(word)
-    if (joined) {
+    if (csv && word.length > 1 && word.includes(',')) {
+      // In CSV even a thousands separator introduces a separate cell.
+      for (const m of word.matchAll(/\d+|,/g)) {
+        const at = start + m.index
+        words.push({ word: m[0], start: at, end: at + m[0].length })
+      }
+    } else if (joined) {
       const edge = start + joined[1].length
       words.push({ word: joined[1], start, end: edge }, { word: joined[2], start: edge, end })
     } else words.push({ word, start, end })
@@ -66,12 +71,24 @@ function dictionary(idx: Indexed) {
   return entries
 }
 
-function tokenize(text: string, idx: Indexed) {
-  const raw = lex(text)
+function tokenize(text: string, idx: Indexed, fields: Map<number, Token>, csv: boolean) {
+  const raw = lex(text, csv)
   const names = dictionary(idx)
   const out: Token[] = []
   for (let i = 0; i < raw.length; i++) {
     const t = raw[i]
+    const field = fields.get(t.start)
+    if (field) {
+      // A field can consume only complete tokens. Never drop a suffix
+      // attached to a date (e.g. 2027-01-01-cancel).
+      let last = i
+      while (raw[last + 1]?.start < field.end) last++
+      if (raw[last].end === field.end) {
+        if (field.word === 'D') out.push(field)
+        i = last
+        continue
+      }
+    }
     const name = names.get(t.word)?.find(({ words }) => words.every((w, j) => w === raw[i + j]?.word))
     if (name) {
       i += name.words.length - 1
@@ -80,6 +97,9 @@ function tokenize(text: string, idx: Indexed) {
     } else if (/^v-belts?$/.test(t.word) && /^[a-z]\d+$/.test(raw[i + 1]?.word)) {
       const size = raw[++i]
       out.push({ ...t, end: size.end, part: { issue: `No ${size.word.toUpperCase()} V-belt in the mock catalog.` } })
+    } else if (/^\d{3,}-[a-z][a-z0-9-]*$/.test(t.word)) {
+      const end = /^bearings?$/.test(raw[i + 1]?.word) ? raw[++i].end : t.end
+      out.push({ ...t, end, part: { issue: `No ${t.word.toUpperCase()} in the mock catalog.` } })
     } else if (/^[a-z][a-z0-9]*-[a-z0-9-]*\d[a-z0-9-]*$/.test(t.word) || idx.bySku.has(t.word.toUpperCase())) {
       const pn = t.word.toUpperCase()
       const known = idx.bySku.has(pn) || idx.xrefByPn.has(pn)
@@ -89,68 +109,98 @@ function tokenize(text: string, idx: Indexed) {
   return out
 }
 
-// Only split where another item begins. "..., unit: cm", a stray measure
-// after "+" and a continuation on the next row all stay with their item.
-export function clauses(text: string, idx: Indexed) {
-  const items: Token[][] = []
-  let item: Token[] = []
-  let boundary = -1
-  let named = false
-  for (const t of tokenize(text, idx)) {
-    if (t.part) {
-      if (named && boundary >= 0) {
-        items.push(item.slice(0, boundary))
-        item = item.slice(boundary + 1)
-      }
-      named = true
-      boundary = -1
-    } else if (named && /^(?:[.,;+!?\n]|and|plus|also)$/.test(t.word)) boundary = item.length
-    item.push(t)
-  }
-  if (item.length) items.push(item)
-  return items
+const integer = /^(?:[1-9]\d{0,5}|[1-9]\d{0,2},\d{3})$/
+
+function separator(tokens: Token[]) {
+  const explicit = tokens.findIndex((t) => /^(?:;|\+|and|plus|also)$/.test(t.word))
+  if (explicit >= 0) return explicit
+
+  // Preserve “bearing. Qty 40” and possible numbered list markers.
+  const qty = /^(qty|quantity)$/
+  return tokens.findIndex(({ word }, i) => {
+    if (qty.test(tokens[i + 1]?.word)) return false
+    if (word === '.' && integer.test(tokens[i - 1]?.word)) return qty.test(tokens[i - 2]?.word)
+    return word === ',' || word === '.'
+  })
 }
 
-const integer = /^(?:[1-9]\d{0,5}|[1-9]\d{0,2},\d{3})$/
-const unit = /^(?:ft|m|each)$/
-const front = /^(?:(?:hi|hello|morning|please|pls|can you|could you|we need|need|quote|price out|pricing on|job [a-z]|comments) )+/
-const punctuation = /^[.,:;!?()|\n]$/
+// A physical line naming an item takes precedence over punctuation inside
+// that line. A note without an item stays in the grammar as a continuation.
+export function items(text: string, idx: Indexed, fields: Map<number, Token>, csv: boolean) {
+  const rows: Token[][] = [[]]
+  for (const t of tokenize(text, idx, fields, csv)) {
+    if (t.word === '\n') rows.push([])
+    else rows.at(-1)!.push(t)
+  }
+  const groups: Token[][] = [[]]
+  let named = false
+  for (const row of rows) {
+    const hasPart = row.some((t, i) => t.part || (t.word === 'qty' && row[i - 1]?.word === '.'))
+    if (hasPart && named) groups.push([])
+    if (hasPart) named = true
+    groups.at(-1)!.push(...row)
+  }
+
+  const result: Token[][] = []
+  for (const group of groups) {
+    if (!group.length) continue
+    let start = 0
+    let previous = -1
+    for (let i = 0; i < group.length; i++) {
+      if (!group[i].part) continue
+      if (previous >= 0) {
+        const split = separator(group.slice(previous + 1, i))
+        if (split >= 0) {
+          const end = previous + 1 + split
+          result.push(group.slice(start, end))
+          start = end + 1
+        }
+      }
+      previous = i
+    }
+    result.push(group.slice(start))
+  }
+  return result
+}
 
 function symbol(t: Token) {
   if (t.part) return 'P'
   if (integer.test(t.word)) return 'N'
-  if (t.word === 'qty' || t.word === 'quantity') return 'qty'
+  if (t.word === 'quantity') return 'qty'
   if (t.word === '×') return 'x'
-  const word = unitWord(t.word)
-  if (unit.test(word)) return 'U'
-  if (PACKS.has(word)) return 'B'
+  if (/^(?:[a-z]+|['′])$/.test(t.word) && t.word !== 'qty') {
+    const word = unitWord(t.word)
+    if (['ft', 'm', 'each'].includes(word)) return 'U'
+    if (PACKS.has(word)) return 'B'
+  }
   return t.word
 }
 
-// N = positive integer, P = a single product, U = unit, B = container.
-// These forms deliberately exclude bare multipliers and reversed pack notes.
-const countFirst = /^N(?: x)?(?: U)?(?: of)? P$/
-const partFirst = /^P (?:x |qty )?N(?: U)?$/
-const unitLast = /^N(?: x)? P U$/
-const box = /^(?:N B of N(?: U)?(?: of)? P|P (?:qty )?N B of N(?: U)?|N x N U B P)$/
-const note = /^(?:N B P N U (?:\/|per) B|P (?:qty )?N B(?: please)? N U (?:per )?B|N B P N U each)$/
+// N = positive integer, P = one product, U = unit, B = container, D = deadline.
+// All matchers are anchored. Commas, periods and colons are only legal in
+// specific positions. A question may end a polite request, never a count.
+const greeting = /^(?:(?:hi|hello|hey|morning|good morning|good afternoon)(?: team| there)?(?: ,| !)? )?/
+const question = /^(?:can|could|would) (?:you (?:please )?(?:quote|price out|price|send)|i (?:get|have)) /
+const lead = /^(?:job [a-z] : )?(?:(?:pls|please) )?(?:(?:quote|price out|price|pricing on|we need|need|send) )?(?:qty(?: :)? )?/
+const closing = /(?: ,| \.)? (?:thanks|thank you|many thanks|regards|kind regards|best regards|cheers)(?: [.,!])?$/
+const countFirst = /^N(?: x)?(?: U)?(?: of)?(?: the)? P$/
+const partFirst = /^P (?:(?:[,.] )?qty(?: :)? |x )?N(?: U)?$/
+const unitLast = /^N(?: x)? P (?:U|\( U \))$/
+const box = /^(?:N B of N(?: U)?(?: of)? P|P (?:(?:[,.] )?qty(?: :)? )?N B of N(?: U)?|N x N U B P)$/
+const note = /^(?:N B P N U (?:\/|per) B|P comments : N B(?: please)? , N U per B|N B P , N U each)$/
+const tableRow = /^P , N , (?:U|B of N|B , N U B)$/
 
-export function parseItem(body: string, tokens: Token[]): TypedLine | null {
-  const words = tokens.filter((t) => t.part || !punctuation.test(t.word))
-  if (!words.length) return null
+export function parseItem(body: string, words: Token[], asking: boolean, csv: boolean): TypedLine {
   const parts = words.filter((t) => t.part)
   const source = (t: Token) => body.slice(t.start, t.end)
   const raw = body.slice(words[0].start, words.at(-1)!.end)
   const ref = parts.length === 1 ? source(parts[0]) : raw
   const reject = (issue: string): TypedLine => ({ ref, issue, qty: null })
-
   if (!parts.length) {
-    if (!/\d/.test(raw)) return null
     return reject(`No part number was given. I couldn’t match “${raw}” in the mock catalog. A reviewer needs a supplier part number.`)
   }
   if (parts.length > 1) return reject(`Separate the items in “${raw}” and give a count for each.`)
   const part = parts[0]
-  if (part.part!.issue) return reject(part.part!.issue)
   const sku = part.part!.sku
   const symbols = words.map(symbol)
   const ofKind = (kind: string) => words.filter((_, i) => symbols[i] === kind)
@@ -160,37 +210,51 @@ export function parseItem(body: string, tokens: Token[]): TypedLine | null {
   const count = numbers[0]
   const measure = units[0]?.word
   const kind = packs.length ? unitWord(packs[0].word) : undefined
-  let form = symbols.join(' ').replace(front, '').replace(/ please$/, '').replace(/^qty /, '')
-  form = form.replace(/^P comments /, 'P ')
-  if (words.at(-1)!.word === 'each') form = form.replace(/^N B P N U U$/, 'N B P N U each')
+
+  let form = symbols.join(' ').replace(greeting, '').replace(question, '').replace(lead, '').replace(closing, '')
+  const listMarker = words.some((t, i) => symbols[i] === 'N' && /^[.):]$/.test(symbols[i + 1]) &&
+    (i === 0 || body.slice(words[i - 1].end, t.start).includes('\n')))
+  if (listMarker || /^N [.):](?: |$)/.test(form)) {
+    return reject(`“${raw}” contains a list number. Write the quantity with “qty”.`)
+  }
+  if (/N \?/.test(form)) return reject(`Please confirm the quantity in “${raw}”.`)
+  form = form.replace(/ \.$/, '')
+  if (asking) form = form.replace(/(?<=P|cordsets|rails|D) \?(?= D$|$)/, '')
+  form = form.replace(/(?: [,.])? (?:D|asap)$/, '').replace(/ please$/, '')
+  if (words.at(-1)!.word === 'each') form = form.replace(/^N B P , N U U$/, 'N B P , N U each')
   if (/^ks-cs-/.test(part.word)) form = form.replace(/ cordsets?$/, '')
   if (/^ks-din-/.test(part.word)) form = form.replace(/ rails?$/, '')
+  if (part.part!.issue) {
+    const simple = countFirst.test(form) || partFirst.test(form) || form === 'P'
+    return reject(simple ? part.part!.issue : `${part.part!.issue} I couldn’t place “${raw}”.`)
+  }
   const fields = { ref, ref_kind: sku ? 'description' as const : 'part_number' as const, qty: count }
-  if (countFirst.test(form) || partFirst.test(form) || unitLast.test(form)) {
+  const table = csv && tableRow.test(form)
+  if (countFirst.test(form) || partFirst.test(form) || unitLast.test(form) || (table && !kind)) {
     return { ...fields, uom: measure ?? 'each', per_pack: null, parsed: { descriptionSku: sku } }
   }
-  if (kind && (box.test(form) || note.test(form)) && packs.every((p) => unitWord(p.word) === kind)) {
+  if (kind && (box.test(form) || note.test(form) || table) && packs.every((p) => unitWord(p.word) === kind)) {
     const length = ['reel', 'roll', 'spool'].includes(kind)
-    if (length && !['ft', 'm'].includes(unitWord(measure))) {
-      return reject(`Give the length in feet or metres for “${raw}”.`)
-    }
+    if (length && !['ft', 'm'].includes(unitWord(measure))) return reject(`Give the length in feet or metres for “${raw}”.`)
     if (!length && measure && unitWord(measure) !== 'each') {
       return reject(`Give the number of pieces per ${kind}. I couldn’t place “${source(units[0])}”.`)
     }
     return { ...fields, uom: kind, per_pack: numbers[1], parsed: { descriptionSku: sku, contentsUnit: measure && unitWord(measure) } }
   }
-
+  if (form.includes('?')) return reject(`I couldn’t place “?” in “${raw}”. Please confirm the request.`)
   if (form === 'P') return reject('The request gives no quantity. Give one whole number.')
-  const rest = words.filter((t, i) => !t.part && !['qty', 'x', 'of', 'please', 'N', 'U', 'B'].includes(symbols[i]))
-  const leftover = rest.map(source).join(' ')
   if (units.length > 1 || (units.length && (form.includes('/') || numbers.length > 1))) {
     return reject(`Give one size and unit. I couldn’t place “${raw}”.`)
   }
   if (numbers.length > 1 || form.includes('/') || form.includes(' per ')) {
     return reject(`I couldn’t place “${raw}”. Give one whole count per item.`)
   }
-  if (leftover) return reject(`I couldn’t place “${leftover}”.`)
-  if (!count) return reject(`I couldn’t place “${raw}”. Give one whole count per item.`)
-  if (kind && numbers.length === 1) return reject(`I couldn’t place “${source(packs[0])}”. Give the size of each ${kind}.`)
+  const unknown = words.filter((_, i) => /^[a-z]/.test(symbols[i]) && !['qty', 'x', 'of', 'please', 'the'].includes(symbols[i]))
+  if (unknown.length && !symbols.some((s) => /\d/.test(s))) return reject(`I couldn’t place “${body.slice(unknown[0].start, unknown.at(-1)!.end)}”.`)
+  if (kind && /^(?:N P B|N B P|P N B)$/.test(form)) return reject(`I couldn’t place “${source(packs[0])}”. Give the size of each ${kind}.`)
   return reject(`I couldn’t place “${raw}”. Give one whole count per item.`)
+}
+
+export function isQuestion(tokens: Token[]) {
+  return question.test(tokens.map(symbol).join(' ').replace(greeting, ''))
 }

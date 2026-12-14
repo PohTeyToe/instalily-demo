@@ -1,8 +1,8 @@
-// Typed text and recorded model calls enter the same desk through different
-// contracts. Here each clause must prove its own part, count and units.
+// The editor may price only a complete request. Field tokens keep their
+// ranges in the original text, and a rejected field blocks every item.
 import { DATE_PATTERNS, datesIn } from './dates.ts'
 import type { Indexed } from './decide.ts'
-import { clauses, parseItem } from './grammar.ts'
+import { isQuestion, items, parseItem, type Token } from './grammar.ts'
 import type { TypedExtraction, TypedLine } from './types.ts'
 
 export type SpanKind = 'part' | 'desc' | 'qty' | 'date' | 'auth' | 'ask' | 'declined' | 'unplaced'
@@ -11,57 +11,57 @@ export interface Reading { extraction: TypedExtraction; spans: Span[] }
 
 const DISCOUNT = /\b(\d{1,2}(?:\.\d)?)\s*%\s*(?:off|discount)\b/i
 const AUTH = /\$\s?\d|\b(?:approved|confirmed|authorized|authorised|agreed|promised|price match|(?:price|pricing|rate|discount|deal|terms|quote) (?:is|was|are) (?:fine|ok|okay|good|approved))\b/i
-const ASKS = /\b(?:deliver(?:y|ed)?|liftgate|drop[\s-]*ship|ship to|payment terms|certificates?|install(?:ation)?|call me)\b/i
-
-// Request-level fields have narrow, complete forms too. In particular, a
-// bare fraction can never disappear just because it looks like a date.
+const header = /^ *(?:part|sku|part no), *(?:qty|quantity)(?:, *(?:unit|uom))?(?:, *comment)? *(?=\r?\n)/i
+const declined = /(?:^|(?<=;)) *do not quote \d+ [a-z][a-z0-9]*-[a-z0-9-]+ *(?:;|$)/gim
+const priceClaim = /(?:, *)?\b(?:vp approved|at) +\$\d+(?:\.\d\d)?(?: each)?(?=\s*(?:[.,!?]|$))|^your rep said \d{1,2}% off is fine on these\.? *$/gim
 const deadlines = DATE_PATTERNS.map((pattern) => new RegExp(
-  String.raw`\b(?:need(?:ed)?(?: (?:them|everything|it))? |deliver )?by\s+(${pattern.source})(?=$|[\s.!?,;])`, 'gi',
+  String.raw`\b(?:need(?:ed)?(?: (?:them|everything|it))? |deliver )?by:? +(?:${pattern.source})(?=$|[\s.!?,;])`, 'gi',
 ))
-const header = /^[ ]*(?:part|sku|part no)[,|\t] *(?:qty|quantity)(?:[,|\t] *(?:unit|uom))?(?:[,|\t] *comment)? *$/im
-const declined = /(?:^|(?<=;))\s*do not quote \d+ [a-z][a-z0-9]*-[a-z0-9-]+(?=\s*(?:;|$))/gim
-const priceClaim = /\b(?:vp approved|at) +\$\d+(?:\.\d\d)?(?: each)?(?=\s*(?:[.,!?]|$))|^your rep said \d{1,2}% off is fine on these\.? *$/gim
 
 export function readRequest(body: string, received: string, idx: Indexed): Reading {
   const spans: Span[] = []
+  const fields = new Map<number, Token>()
+  const issues: string[] = []
   const lines: TypedLine[] = []
   const asks: string[] = []
-  const claims: string[] = []
+  const claims = body.split('\n').filter((row) => AUTH.test(row)).map((row) => row.trim())
   const discount = DISCOUNT.exec(body)
-  for (const row of body.split('\n')) {
-    if (AUTH.test(row)) claims.push(row.trim())
-    if (ASKS.test(row)) asks.push(row.trim())
+  const dates: string[] = []
+  function field(m: RegExpMatchArray, kind: SpanKind) {
+    const start = m.index! + m[0].search(/\S/)
+    const end = m.index! + m[0].trimEnd().length
+    if (spans.some((s) => start < s.end && end > s.start)) return
+    fields.set(start, { start, end, word: kind === 'date' ? 'D' : kind })
+    spans.push({ start, end, kind })
+    if (kind === 'date') {
+      const written = datesIn(m[0], received)
+      if (!written.dates.length && !written.vague) issues.push(`Invalid deadline “${m[0]}”. Give a real calendar date.`)
+      dates.push(m[0])
+    } else if (kind !== 'ask') issues.push(`I couldn’t place “${m[0].trim()}”.`)
   }
-  // Mask only complete fields, preserving source offsets for the highlighter.
-  let text = body
-  function consume(pattern: RegExp, kind: SpanKind) {
-    text = text.replace(pattern, (value, ...args) => {
-      const start: number = args.at(-2)
-      spans.push({ start, end: start + value.length, kind })
-      return ' '.repeat(value.length)
-    })
+  const table = header.exec(body)
+  if (table) field(table, 'ask')
+  for (const m of body.matchAll(declined)) field(m, 'declined')
+  for (const m of body.matchAll(priceClaim)) field(m, 'auth')
+  // Numeric fractions are dates only after a deadline label or weekday.
+  for (const pattern of [...deadlines, /\b\d{4}-\d{2}-\d{2}\b/g, /(?<=\b(?:mon|tues?|wed|thu|fri|sat|sun) )\d{1,2}\/\d{1,2}\b/gi]) {
+    for (const m of body.matchAll(pattern)) field(m, 'date')
   }
-  const table = header.exec(text)
-  if (table && table.index === 0) {
-    consume(header, 'ask')
-    // In a CSV, 2,000 spans two cells. Never silently merge them into 2000.
-    if (table[0].includes(',')) text = text.replace(/(?<=\d),(?=\d)/g, ' ')
-  }
-  consume(declined, 'declined')
-  consume(priceClaim, 'auth')
-  for (const pattern of deadlines) consume(pattern, 'date')
-  consume(/(?<=\b(?:mon|tues?|wed|thu|fri|sat|sun) )\d{1,2}\/\d{1,2}\b/gi, 'date')
-  const deadlineText = spans.filter((s) => s.kind === 'date').map((s) => body.slice(s.start, s.end)).join('\n')
+  const deadlineText = dates.join('\n')
   const written = datesIn(deadlineText, received)
   const required = written.dates.length === 1 ? written.dates[0] : null
-  if (!required && written.vague) asks.push('timing the reader cannot pin to one date')
+  if (dates.length > 1) issues.push(`Give one deadline. I found “${dates.join('” and “')}”.`)
+  if (written.vague) asks.push('timing the reader cannot pin to one date')
 
-  for (const tokens of clauses(text, idx)) {
-    const line = parseItem(body, tokens)
-    if (!line) continue
-    lines.push(line)
+  const groups = items(body, idx, fields, !!table)
+  const asking = groups.some(isQuestion)
+  for (const tokens of groups) {
+    const line = parseItem(body, tokens, asking && tokens === groups.at(-1), !!table)
+    if (groups.length === 1 && !tokens.some((t) => t.part) && !/\d/.test(body)) {
+      issues.push(`I couldn’t place “${body.trim()}”.`)
+    } else lines.push(line)
     for (const t of tokens) {
-      if (/^[.,:;!?()|\n]$/.test(t.word)) continue
+      if (fields.has(t.start)) continue
       const kind = 'issue' in line ? 'unplaced' : !t.part ? 'qty' : t.part.sku ? 'desc' : 'part'
       spans.push({ start: t.start, end: t.end, kind })
     }
@@ -69,6 +69,7 @@ export function readRequest(body: string, received: string, idx: Indexed): Readi
   return {
     extraction: {
       source: 'typed',
+      issues,
       deadlineText,
       required_by: required,
       lines,

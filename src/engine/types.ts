@@ -107,7 +107,12 @@ export type TypedLine =
   | (ExtractedLine & { parsed: { descriptionSku?: string; contentsUnit?: string } })
   | { ref: string; issue: string; qty: null }
 
-export type TypedExtraction = Omit<Extraction, 'schema_version' | 'lines'> & { source: 'typed'; deadlineText: string; lines: TypedLine[] }
+export type TypedExtraction = Omit<Extraction, 'schema_version' | 'lines'> & {
+  source: 'typed'
+  deadlineText: string
+  issues: string[]
+  lines: TypedLine[]
+}
 
 // ---- Rules a reviewer can move ----
 
@@ -148,6 +153,8 @@ export const GATE_LABEL: Record<GateId, string> = {
   authorization: 'Authorization it cannot verify',
   date: 'A required-by date it cannot meet',
 }
+
+export const GATES = Object.keys(GATE_LABEL) as GateId[]
 
 export type Lane = 'untouched' | 'review' | 'held'
 

@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { decideReading } from '../src/engine/pipeline.ts'
 import { SHIPPED_RULES, type CatalogItem } from '../src/engine/types.ts'
 import { idx, requests } from './load.ts'
+import buyers from './buyers.json' with { type: 'json' }
+import samples from '../data/samples.json' with { type: 'json' }
 
 const buyer = idx.accounts.find((a) => a.id === 'A01')!
 const request = { ...requests[0], id: 'YOU', from: 'buyer@' + buyer.domain, subject: '' }
@@ -69,7 +71,7 @@ function* mutations(template: string) {
   }
 }
 
-describe('whole-clause property across the catalog', () => {
+describe('complete item grammar across the catalog', () => {
   it('prices only a complete parse, including every exact description and replacement', { timeout: 120000 }, () => {
     let valid = 0
     let invalid = 0
@@ -104,17 +106,17 @@ describe('whole-clause property across the catalog', () => {
     expect({ valid, invalid }).toEqual({ valid: 4244, invalid: 174606 })
   })
 
-  it('prices only the good item and names the unsupported unit on the other', () => {
+  it('blocks the entire quote for an unsupported unit on the second item', () => {
     const d = quote('10 ft KS-CBL-04C18-S + 5 AC-PX18-08PO-Q cm')
-    expect(d).toMatchObject({ total: 7.40, lane: 'held' })
-    expect(d.lines[0]).toMatchObject({ qty: 10, extended: 7.40 })
+    expect(d).toMatchObject({ total: 0, lane: 'held' })
+    expect(d.lines[0]).toMatchObject({ qty: 10, extended: null })
     expect(d.lines[1]).toMatchObject({ extended: null, unitPrice: null, marginPct: null, readyDate: null })
     expect(d.unresolved.join()).toContain('cm')
   })
 
   it('preserves a missing belt in a sentence and accepts an unambiguous bearing rewording', () => {
     const d = quote('Please quote 24 6203-2RS bearings, 2 V-belt B52 and 4 motor mount bracket, 56C frame.')
-    expect(d.lines.map((l) => l.extended)).toEqual([444, null, 336])
+    expect(d.lines.map((l) => l.extended)).toEqual([null, null, null])
     expect(d.unresolved.join()).toContain('No B52 V-belt')
     expect(quote('6203-2RS bearing qty 100')).toMatchObject({ total: 1665, lane: 'review' })
   })
@@ -152,4 +154,64 @@ it('keeps fractions out of delivery instructions and reads a separate deadline',
     expect(held.unresolved.join()).toContain(fraction)
     expect(quote(body + '\nNeed by 2027-01-28').requiredBy).toBe('2027-01-28')
   }
+})
+
+// Independent templates, including the actual accepted email fixtures. The
+// insertion points split punctuation and even the components of a SKU.
+// Test each form alone and after a valid item to detect any partial pricing.
+it('blocks every item for a stray token anywhere in the request', { timeout: 120000 }, () => {
+  const vocabulary = [
+    'cancel', 'scratch', 'remove', 'drop', 'not', 'no', 'without', 'except', 'instead',
+    'actually', 'only', 'just', 'maybe', 'about', 'around', 'or', 'either', '1.', '1)', '1:', '?',
+  ]
+  const examples = new Set([
+    'need 3 KS-VB-A48 asap thanks', 'Hi, can I get 24 of the 6203-2RS bearings?', 'Please quote 10 AC-PX18-08PO-Q.',
+    '3 KS-VB-A48; 10 AC-PX18-08PO-Q', 'TE-CT-AUX11, qty: 2 boxes of 10', '3 x 1000 ft reels KS-CBL-04C18-S',
+    'Job A: 30 x TE-CT-AUX11', 'Part,Qty,Unit\nTE-CT-AUX11,2,box of 10',
+    ...samples.filter((s) => s.name !== 'Discount').map((s) => s.text),
+    ...buyers.filter(([, result]) => Array.isArray(result)).map(([body]) => String(body)),
+  ])
+  for (const sku of ['KS-BRG-6203-2RS', 'KS-CBL-04C18-S']) {
+    const item = idx.bySku.get(sku)!
+    for (const [pattern] of forms(item)) {
+      for (const name of [sku, item.description]) {
+        examples.add(pattern.replace('@', name).replace('#', '3').replace('%', '600'))
+      }
+    }
+  }
+  let checked = 0
+  function blocked(body: string, word: string) {
+    const d = quote(body)
+    if (d.lane !== 'held' || d.total !== 0 || d.readyBy !== null || d.marginPct !== null || !d.unresolved.join().includes(word) ||
+        d.lines.some((l) => l.unitPrice !== null || l.extended !== null || l.marginPct !== null ||
+          l.readyDate !== null || l.fromBranch !== null)) {
+      throw Error(JSON.stringify({ body, word, problems: d.unresolved, total: d.total }))
+    }
+    checked++
+  }
+  for (const body of examples) {
+    const csv = body.startsWith('Part,')
+    const greeting = /^(?:Hi(?: team| there)?|Morning|Hello team|Good morning|Good afternoon)[,!]\n/
+    const later = (s: string) => {
+      if (csv) return s.replace('\n', '\nKS-VB-A48,4,ea\n')
+      const at = s.match(greeting)?.[0].length ?? 0
+      return s.slice(0, at) + '4 KS-VB-A48.\n' + s.slice(at)
+    }
+    for (const clean of [body, later(body)]) {
+      const d = quote(clean)
+      if (d.lane === 'untouched' || !d.total || d.lines.some((l) => l.extended === null)) {
+        throw Error(JSON.stringify({ clean, issues: d.unresolved }))
+      }
+    }
+    const gaps = [0, ...Array.from(body.matchAll(/[\p{L}\p{N}_]+|[^\s]/gu), (m) => m.index + m[0].length)]
+    for (const word of vocabulary) {
+      for (const pos of gaps) {
+        const changed = body.slice(0, pos) + ' ' + word + ' ' + body.slice(pos)
+        blocked(changed, word)
+        blocked(later(changed), word)
+      }
+      blocked(body + '\n' + word + '.', word)
+    }
+  }
+  expect({ forms: examples.size, checked }).toEqual({ forms: 125, checked: 82845 })
 })

@@ -150,7 +150,7 @@ export function Detail({ req, rec, d }: { req: QuoteRequest; rec: ExtractionReco
       </small>
       <h2>{d.accountName}</h2>
       <LaneChip lane={d.lane} wrong={!!wrong} />
-      {wrong && <p className="bad">Apply refused. This quote would reach the buyer unchecked.</p>}
+      {wrong && <p className="bad">Apply refused. This quote would go out without human review.</p>}
       {fake && <p>{PLANTED.what}</p>}
       <Reasons d={d} />
       <div className="letter">

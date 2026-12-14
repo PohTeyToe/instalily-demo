@@ -265,6 +265,30 @@ export function decide(req: QuoteRequest, exIn: Extraction | TypedExtraction, id
   audit.push(`${at}  engine  account ${account ? `${account.id} ${account.name}` : `none for ${req.from.split('@')[1]}`}, home branch ${home}`)
 
   const partNumbers = new Set(req.body.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g))
+  // Resolve all quantities before allocating even one part. Typed input is
+  // all-or-nothing. Saved readings keep their original per-line decisions.
+  const typed = 'source' in ex && ex.source === 'typed' ? ex : null
+  if (typed) unresolved.push(...typed.issues)
+  const plans = ex.lines.map((ln) => {
+    if ('issue' in ln) return { error: ln.issue }
+    const pn = normalizePn(ln.ref)
+    const isPart = ln.ref_kind === 'part_number' || idx.bySku.has(pn) || idx.xrefByPn.has(pn)
+    if (!(isPart ? partNumbers.has(ln.ref.toLowerCase()) : grounded(ln.ref, req.body))) {
+      return { error: 'the reader returned text that is not in the request' }
+    }
+    const parsed = 'parsed' in ln ? ln.parsed : undefined
+    const res = resolveRef(parsed?.descriptionSku ? { ...ln, ref: parsed.descriptionSku } : ln, idx)
+    if (parsed?.descriptionSku && res.match === 'exact') {
+      res.match = 'description'
+      res.via = 'catalog description'
+    }
+    if (!res.item) return { res, error: res.reason }
+    const q = parsed
+      ? catalogQty(ln, res.item, undefined, parsed.contentsUnit)
+      : catalogQty(ln, res.item, quantitySource(req.body, ex.lines, ln))
+    return { res, q, error: q.error }
+  })
+  const stop = typed && (unresolved.length > 0 || plans.some((plan) => plan.error))
   const allocated = new Map<string, number>()
   const lines: LineDecision[] = ex.lines.map((ln, i) => {
     const base: LineDecision = {
@@ -277,25 +301,16 @@ export function decide(req: QuoteRequest, exIn: Extraction | TypedExtraction, id
       audit.push(`${at}  reader  line ${i + 1} held: ${ln.issue}`)
       return base
     }
-    // A part number inside a longer identifier isn't evidence for that part.
-    const pn = normalizePn(ln.ref)
-    const isPart = ln.ref_kind === 'part_number' || idx.bySku.has(pn) || idx.xrefByPn.has(pn)
-    const written = isPart ? partNumbers.has(ln.ref.toLowerCase()) : grounded(ln.ref, req.body)
-    if (!written) {
+    const { res, q } = plans[i]
+    if (!res) {
       base.unresolvedReason = 'the reader returned text that is not in the request'
       unresolved.push(`line ${i + 1}: "${ln.ref}" is not in the request text`)
       audit.push(`${at}  engine  line ${i + 1} "${ln.ref}" not found in request text, not used`)
       return base
     }
-    const parsed = 'parsed' in ln ? ln.parsed : undefined
-    const res = resolveRef(parsed?.descriptionSku ? { ...ln, ref: parsed.descriptionSku } : ln, idx)
-    if (parsed?.descriptionSku && res.match === 'exact') {
-      res.match = 'description'
-      res.via = 'catalog description'
-    }
     base.match = res.match
     base.candidates = res.candidates
-    if (!res.item) {
+    if (!res.item || !q) {
       base.unresolvedReason = res.reason
       unresolved.push(`line ${i + 1}: ${res.reason}`)
       audit.push(`${at}  engine  line ${i + 1} "${ln.ref}" unresolved: ${res.reason}${res.candidates.length ? ` (${res.candidates.join(', ')})` : ''}`)
@@ -309,16 +324,16 @@ export function decide(req: QuoteRequest, exIn: Extraction | TypedExtraction, id
       return base
     }
     const item = res.item
-    // Only stored model readings lack evidence about the pack contents.
-    const q = parsed
-      ? catalogQty(ln, item, undefined, parsed.contentsUnit)
-      : catalogQty(ln, item, quantitySource(req.body, ex.lines, ln))
     base.sku = item.sku
     if (q.qty === null) {
       base.match = res.match
       base.unresolvedReason = q.error
       unresolved.push(`line ${i + 1}: ${q.error}`)
       audit.push(`${at}  engine  line ${i + 1} ${item.sku} quantity unresolved: ${q.error}`)
+      return base
+    }
+    if (stop) {
+      base.unresolvedReason = 'The whole request needs clarification before pricing.'
       return base
     }
     base.qty = q.qty
@@ -390,7 +405,7 @@ export function decide(req: QuoteRequest, exIn: Extraction | TypedExtraction, id
     audit.push(`${at}  engine  gate "${GATE_LABEL[g]}": ${why}`)
   }
 
-  if ('source' in ex && ex.source === 'typed') {
+  if (typed) {
     if (!lines.length) unresolved.push('No item and count found.')
     else if (!gateList.length && !unresolved.length && !review.length && !policyHolds.length) {
       review.push('Read by a plain parser. A person checks the reading.')

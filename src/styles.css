@@ -48,14 +48,14 @@ nav a:hover, .under:hover, .kicker a:hover, .source:hover {color:var(--green); t
 .primary:enabled:hover {transform:translateY(-2px); background:#216745}
 .primary:disabled {background:#e4e8df; color:#5a675e}
 .primary span {font-size:19px; font-weight:400}
-.kicker, .gate-key {font:500 12px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.075em; gap:11px; color:var(--green)}
+.kicker {font:500 12px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.075em; gap:11px; color:var(--green)}
 .kicker i {background:#8ca195; border-radius:50%; width:4px; height:4px}
 .kicker:before {content:''; width:13px; height:13px; border-radius:2px 9px; background:#31794d}
 .hero {background:var(--wash); text-align:center; border-block:1px solid var(--edge); padding:45px 0 27px}
 .hero .kicker {justify-content:center}
 .hero>small {margin-top:8px; line-height:1.25; text-wrap:balance}
 h1,h2 {font-weight:500; letter-spacing:-.052em; line-height:1.1; text-wrap:balance}
-h1 {font-size:clamp(40px,3.65vw,66px); margin:14px 12px}
+h1 {font-size:clamp(32px,3.35vw,66px); margin:14px 12px}
 em {font-style:normal; color:var(--green)}
 .hero>p, .band>.wrap>p {font-size:19px; color:var(--dim); text-wrap:balance}
 .hero>p {margin:0 12px}
@@ -66,6 +66,28 @@ em {font-style:normal; color:var(--green)}
 }
 .machine {position:relative; width:calc(var(--height)*1440/460); height:100%; left:50%; transform:translateX(-50%); container-type:inline-size}
 .workbench {width:100%; height:100%}
+/* Two enamel indicator panels flanking the paper feed. */
+.gate-banks {position:absolute; inset:5% 5.4% auto; display:flex; justify-content:space-between; pointer-events:none}
+.bank {
+  width:29.5%; margin:0; list-style:none; padding:.48cqw 1.2cqw; position:relative;
+  background:linear-gradient(#fffeef,#f0eed5); color:#103a30; border:.2cqw solid #143d35;
+  box-shadow:inset 0 0 0 .28cqw #e3e3c9, 0 .35cqw #487c68, 0 .5cqw #143d35, 0 .85cqw .55cqw #17372a22;
+  border-radius:.9cqw; text-align:left; font-size:1.12cqw; font-weight:500; letter-spacing:-.01em
+}
+.bank:after {content:''; background:#527a68; width:1.2cqw; height:2.2cqw; position:absolute; top:55%; left:100%; border:.18cqw solid #143d35; z-index:-1}
+.bank:last-child:after {left:auto; right:100%}
+.bank li {display:flex; align-items:center; gap:.8cqw; height:2.55cqw; line-height:1.1}
+.bank li+li {border-top:1px solid #294f3829}
+.bulb {
+  --glass:#43d788; --rim:#116443; flex:none; display:grid; place-content:center; height:1.4cqw; width:1.4cqw;
+  color:white; background:linear-gradient(165deg,var(--glass),var(--rim) 95%); border-radius:50%;
+  border:.14cqw solid #163e33; box-shadow:inset 0 .11cqw #ffffff8f,0 0 0 .15cqw #c7d6b8
+}
+.bulb:after {content:''; box-sizing:border-box; width:.65cqw; height:.4cqw; border:solid white; border-width:0 0 .15cqw .15cqw; transform:translateY(-12%) rotate(-45deg)}
+.lit-hold .bulb {--glass:#ffcc53; --rim:#ea7815}
+.lit-hold .bulb:after {width:.68cqw; height:.16cqw; transform:none; background:#5e310a; border:none}
+.lever output span {color:var(--dim)}
+
 .deny {color:#ef6542; --status:#a83016}
 .stop {color:#ff9a1c; --status:#b04712}
 .check {color:#46bbfe; --status:#225fab}
@@ -96,7 +118,7 @@ em {font-style:normal; color:var(--green)}
 .paper:hover .inspect {color:var(--green); border-color:currentColor}
 .paper .ink.wide {font-size:1.94cqw; letter-spacing:.025em; white-space:nowrap}
 .deny .ink, .check .ink.wide {animation-delay:0s}
-.beams {animation:blink 2s .9s 2}
+.beams {animation:blink 1.5s .3s 2}
 .motion, .close {display:grid; place-items:center; width:39px; height:39px; border-radius:50%; color:var(--ink); background:#fff; border:1px solid #c6cbbf}
 .motion {position:absolute; left:max(3%,(100vw - 1440px)/2); top:16%; box-shadow:0 3px 0 #26321d22}
 .motion:hover, .close:hover {background:#eef5e9}
@@ -104,7 +126,7 @@ em {font-style:normal; color:var(--green)}
 @keyframes stamp {0%{opacity:0; transform:rotate(-14deg) scale(1.8)} 55%{opacity:1; transform:rotate(-6deg) scale(.92)}}
 @keyframes blink {0%,38%,55%,100%{opacity:1} 43%,50%,85%{opacity:0}}
 @keyframes show {from{opacity:0; transform:translateY(-5px)}}
-.paused .scene *, .paused .boxes * {animation-play-state:paused!important}
+.paused * {animation-play-state:paused!important; transition:none!important}
 .motion {font-size:23px}
 .lever {justify-content:center; margin:24px auto 16px; gap:32px; width:min(810px,90%)}
 .range {display:grid; gap:7px; min-width:0}
@@ -180,8 +202,11 @@ select, textarea, input[type=search] {width:100%; padding:12px; border-radius:9p
 .compose textarea {border:none; border-radius:0; padding:9px 0; line-height:1.75}
 .unknown {padding:22px 20px; border-block:1px dashed #c9c7b2}
 .unknown b {display:inline-block; color:#95500f; transform:rotate(-3deg); border:2px solid currentColor; margin:0 0 15px; padding:3px 12px; font:500 15px var(--mono); text-transform:uppercase}
-.gate-key {margin:40px 0 16px}
-.gate-key a {text-decoration:underline}
+.examples {display:flex; gap:8px; flex-wrap:wrap}
+.examples button {background:#f2f7ee; font:500 12px var(--mono); padding:8px; border:1px solid #d5e2d2; border-radius:6px}
+.examples button:hover {border-color:var(--green)}
+.gate-browser {margin-top:25px; border:0}
+.gate-browser>summary {font-size:17px}
 .gates {display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-bottom:14px}
 .gates button {display:flex; align-items:center; justify-content:space-between; text-align:left; gap:6px; background:white; border:1px solid #c9d8c6; border-radius:11px; font-size:15px; padding:16px}
 .gates b {font:500 15px var(--mono); color:#1d6440; flex:none}
@@ -250,6 +275,22 @@ dialog::backdrop {background:#10291f80}
 .detail>.reasons,.letter,.detail>.breakdown {margin:18px 0}
 .letter {padding:20px; background:#fff9e8; border-radius:10px}
 .src.is-active {box-shadow:0 0 0 2px #377256}
+@media(min-width:991px) and (max-width:1180px) {
+  .motion {left:1%; top:38%}
+}
+/* The same six lamps form one panel above the roll on narrow screens. */
+@media(max-width:990px) {
+  .scene {--height:clamp(270px,62vw,360px); --panel:104px; height:calc(var(--height) + var(--panel)); padding-top:var(--panel); background-size:auto var(--height); background-position:center bottom}
+  .motion {top:calc(var(--panel) + 12px)}
+  .gate-banks {inset:auto auto 100% 50%; transform:translateX(-50%); margin-bottom:11px; width:min(94vw,570px); border:2px solid #143d35; border-radius:10px; background:#fffdea; box-shadow:inset 0 0 0 2px #e7e7d4,0 3px #3c735f,0 5px #143d35; padding:5px 9px}
+  .bank {padding:0; background:none; border:none; box-shadow:none; width:40%; font-size:clamp(10px,2.95vw,14px)}
+  .bank:last-child {width:60%}
+  .bank:after {display:none}
+  .bank li {height:25px; gap:6px}
+  .bulb {height:13px; width:13px; border-width:1px; box-shadow:inset 0 1px #ffffff8f,0 0 0 1px #c7d6b8}
+  .bulb:after {width:6px; height:4px; border-width:0 0 1.5px 1.5px}
+  .lit-hold .bulb:after {width:6px; height:2px}
+}
 @media(max-width:940px) {
   .wrap {width:92%}
   nav {gap:15px}
@@ -266,20 +307,24 @@ dialog::backdrop {background:#10291f80}
   .wordmark {font-size:18px; gap:7px}
   .wordmark img {width:28px}
   .nav .primary {gap:6px; padding:0 12px; font-size:13px}
-  .hero {padding:19px 0 14px}
-  .hero .kicker {gap:6px; font-size:clamp(9px,2.6vw,11px)}
+  .hero {padding:12px 0}
+  .hero .kicker {font-size:11px; gap:4px 6px; letter-spacing:.025em; flex-wrap:wrap; max-width:95%; margin:auto}
+  .hero .kicker a {width:100%}
+  .hero .kicker i:first-of-type {display:none}
+  .hero h1 {font-size:clamp(28px,7.6vw,40px); min-height:3.3em; margin:7px 9px; display:block; align-content:center}
+  .hero>p {font-size:15px; line-height:1.3; min-height:2.6em; align-content:center}
+  .scene {margin-top:9px}
+  .hero>small {font-size:12px; margin-top:5px}
+  .paper .inspect,.paper .reason {font-size:1.33cqw}
+  .paper .ticket-line {font-size:1.23cqw}
+  .paper .ticket-title {font-size:1.65cqw}
   .hero .kicker:before {display:none}
-  h1 {font-size:clamp(32px,8.7vw,46px); margin:10px 12px}
-  .hero>p,.band>.wrap>p {font-size:17px}
-  .scene {--height:clamp(324px,83vw,365px); margin-top:14px}
+  .band>.wrap>p {font-size:17px}
   .paper {padding:1.2cqw 1.7cqw .75cqw; gap:.48cqw}
-  .paper .ticket-line {font-size:1.13cqw}
-  .paper .ticket-title {font-size:1.55cqw}
-  .paper .inspect, .paper .reason {font-size:1.2cqw}
   .paper .ink {font-size:2.95cqw}
   .paper .ink.wide {font-size:2.17cqw}
-  .motion {left:2.4%; top:4%; width:35px; height:35px}
-  .lever {flex-direction:column; gap:9px; margin:13px auto; max-width:400px}
+  .motion {left:2.4%; width:35px; height:35px}
+  .lever {flex-direction:column; gap:6px; margin:10px auto 8px; max-width:400px}
   .lever .range,.lever .primary,.lever .seg {width:100%}
   .lever .seg button {flex:1; padding:8px 2px; font-size:15px}
   .lever .range {gap:3px}

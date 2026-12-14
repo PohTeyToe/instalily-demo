@@ -65,11 +65,11 @@ export function Limit({ value, change, name }: { value: number; change: (v: numb
   )
 }
 
-export function Margin({ value, change, name }: { value: number; change: (v: number) => void; name: string }) {
+export function Margin({ value, from, change, name }: { value: number; from?: number; change: (v: number) => void; name: string }) {
   return (
     <label className="range">
       <span>
-        Minimum margin <output>{value}%</output>
+        Minimum margin <output>{from != null && from !== value && <span>{from}% → </span>}{value}%</output>
       </span>
       <input
         aria-label={name}

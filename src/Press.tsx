@@ -1,6 +1,6 @@
 import { KEY, PLANTED } from './data.ts'
 import { original } from './desk.ts'
-import type { Decision } from './engine/types.ts'
+import { GATES, GATE_LABEL, type Decision } from './engine/types.ts'
 import { dollars, motionIcon } from './ui.tsx'
 
 // Workbench coordinates are shared by the machine, paper and paper feed.
@@ -172,6 +172,26 @@ function Workbench() {
   )
 }
 
+function GateLights({ d }: { d: Decision }) {
+  return (
+    <div className="gate-banks" role="group" aria-label="Win’s six gates on this quote">
+      {[GATES.slice(0, 3), GATES.slice(3)].map((bank) => (
+        <ul className="bank" key={bank[0]}>
+          {bank.map((gate) => {
+            const held = d.gates.includes(gate)
+            return (
+              <li key={gate} className={held ? 'lit-hold' : 'lit-pass'}>
+                <span className="bulb" role="img" aria-label={held ? 'Held' : 'Passed'} />
+                {GATE_LABEL[gate]}
+              </li>
+            )
+          })}
+        </ul>
+      ))}
+    </div>
+  )
+}
+
 export function Press({
   d,
   planted,
@@ -197,11 +217,12 @@ export function Press({
   const reason = d.gates.includes('order_cap') ? 'Over quote limit'
     : d.gates.includes('new_customer') ? 'New customer'
     : d.gates.includes('margin') ? 'Margin too low'
-    : refused ? 'Wrong quantity' : planted ? 'All gates clear' : 'Check descriptions'
+    : refused ? dollars(original.get(d.requestId)!.total - d.total) + ' under' : planted ? 'All gates clear' : 'Check descriptions'
   return (
     <div className={`scene ${refused ? 'deny' : hold ? 'stop' : 'check'}`}>
       <div className="machine">
         <Workbench />
+        <GateLights d={d} />
         <div className="slot">
           <button className="paper" key={String(planted)} onClick={open} aria-label={planted ? 'Inspect the planted misread' : 'Edit Win’s sample email'}>
             <span className="ticket-title">{planted ? `${quoted} blocks instead of ${box.catalog_qty}` : 'Win’s sample email'}</span>

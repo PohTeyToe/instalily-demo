@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Decision, Rules } from './engine/types.ts'
 import { ACCOUNTS, HEADLINE, PLANTED, REQUESTS } from './data.ts'
-import { canApply, nowToronto, original, preview, quoteInput, returningBuyer, savedBatch, trialRules, winEmail, type Batch, type Input } from './desk.ts'
+import { canApply, nowToronto, original, preview, quoteInput, returningBuyer, savedBatch, sameRules, trialRules, winEmail, type Batch, type Input } from './desk.ts'
 import { Press } from './Press.tsx'
 import { RulesPanel } from './RulesPanel.tsx'
 import { Queue, type Browse } from './Queue.tsx'
@@ -10,20 +10,27 @@ import { Checks } from './Checks.tsx'
 import { CONTROL, dollars, Margin, REPO, WIN } from './ui.tsx'
 
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-const opening = preview(HEADLINE.rules, true, original)
-type Stage = 'held' | 'unchecked' | 'done' | 'manual'
+const stages = {
+  held: { duration: 1450, next: 'cleared' },
+  cleared: { duration: 1200, next: 'refused' },
+  refused: { duration: 850, next: 'done' },
+} as const
+type Stage = keyof typeof stages | 'done' | 'manual'
 
-function finding(d: Decision, rules: Rules, planted: boolean, refused: boolean, floor: number) {
+function finding(d: Decision, batch: Batch, current: Rules, refused: boolean) {
+  const { rules, planted } = batch
   if (planted) {
-    const loss = original.get(PLANTED.requestId)!.total - d.total
+    const loss = <em>{dollars(original.get(PLANTED.requestId)!.total - d.total)}</em>
+    if (d.lane === 'held') return {
+      title: <>The margin gate caught a {loss} underquote.</>,
+      hint: `The quote’s ${d.marginPct}% margin falls below the ${rules.marginFloorPct}% minimum.`,
+    }
+    const oneChange = current.marginFloorPct > d.marginPct! && sameRules({ ...current, marginFloorPct: rules.marginFloorPct }, rules)
     return {
-      title: refused
-        ? <>This demo blocks a rule that lets a <em>{dollars(loss)}</em> error through.</>
-        : <>The margin floor catches a <em>{dollars(loss)}</em> error.</>,
-      hint: !refused ? 'Lower the minimum margin to test the replay.'
-        : floor > d.marginPct!
-          ? `Lowering the minimum margin from ${floor}% to ${rules.marginFloorPct}% would send the quote unchecked.`
-          : `At a ${rules.marginFloorPct}% minimum margin, this error clears all six gates.`,
+      title: <>A {loss} underquote passed all six gates{oneChange && ' after one rule change'}.</>,
+      hint: refused
+        ? 'The quote would go out without human review. Replay blocked the change.'
+        : 'The quote would go out without human review. Checking the answer key…',
     }
   }
   if (d.gates.includes('order_cap')) return {
@@ -57,20 +64,21 @@ export default function App() {
   const [planted, setPlanted] = useState(true)
   const [browse, setBrowse] = useState<Browse | null>(null)
   const applied = useMemo(() => preview(rules, false, original), [rules])
-  const batch = useMemo(() => preview(draft, planted, applied.decisions), [draft, planted, applied])
+  const displayed = stage === 'held' ? rules : draft
+  const batch = useMemo(() => preview(displayed, planted, applied.decisions), [displayed, planted, applied])
   const open = (source: Batch, id?: string) =>
     setBrowse({
       batch: source,
       name: source === applied ? 'Applied queue' : source === savedBatch ? 'Original run' : 'Rule preview',
       id,
     })
-  const sample = useMemo(() => quoteInput({ ...winEmail, account: buyer }, received, draft), [buyer, received, draft])
-  const quote = custom ? quoteInput(custom, received, draft) : sample
+  const sample = useMemo(() => quoteInput({ ...winEmail, account: buyer }, received, displayed), [buyer, received, displayed])
+  const quote = custom ? quoteInput(custom, received, displayed) : sample
   const returning = ACCOUNTS.some((a) => a.id === buyer && !a.isNew)
   const d = planted ? batch.decisions.get(PLANTED.requestId)! : sample.d
-  const refused = planted && batch.wrongUntouched > 0
-  const { title, hint } = finding(d, draft, planted, refused, rules.marginFloorPct)
-  const shown = stage === 'held' ? opening : batch
+  const checking = stage === 'cleared'
+  const refused = planted && batch.wrongUntouched > 0 && !checking
+  const { title, hint } = finding(d, batch, rules, refused)
 
   // The opening replays two real previews. Neither changes the applied queue.
   // A manual edit takes over immediately and cancels the sequence.
@@ -80,10 +88,17 @@ export default function App() {
     setDraft(next)
   }
 
+  const elapsed = useRef(0)
+  useEffect(() => { elapsed.current = 0 }, [stage])
   useEffect(() => {
     if (paused || stage === 'manual' || stage === 'done') return
-    const timer = window.setTimeout(() => setStage(stage === 'held' ? 'unchecked' : 'done'), stage === 'held' ? 1950 : 1600)
-    return () => window.clearTimeout(timer)
+    const step = stages[stage]
+    const start = performance.now()
+    const timer = window.setTimeout(() => setStage(step.next), step.duration - elapsed.current)
+    return () => {
+      window.clearTimeout(timer)
+      elapsed.current += performance.now() - start
+    }
   }, [stage, paused])
 
   function edit(next: Input) {
@@ -139,25 +154,25 @@ export default function App() {
         <section className="hero" aria-labelledby="finding">
           <div className="kicker">
             <a href={WIN} target="_blank" rel="noreferrer">
-              InstaLILY Win ↗
+              Win’s six published gates ↗
             </a>{' '}
-            <i /> Mock quote {planted && <><i /> Planted misread</>}
+            <i /> Rebuilt on mock orders {planted && <><i /> Planted misread</>}
           </div>
           <h1 id="finding" aria-live="polite">{title}</h1>
           <p>{hint}</p>
           <Press
-            d={planted ? shown.decisions.get(PLANTED.requestId)! : d}
+            d={d}
             planted={planted}
-            refused={refused && (stage === 'done' || stage === 'manual')}
-            open={planted ? () => open(shown, d.requestId) : showEmail}
+            refused={refused}
+            open={planted ? () => open(batch, d.requestId) : showEmail}
             paused={paused}
             replay={stage === 'done'}
             toggle={stage === 'manual' ? undefined : () => stage === 'done' ? setStage('held') : setPaused(!paused)}
           />
           <div className="lever">
             {planted ? (
-              <Margin name="Minimum margin for the misread" value={shown.rules.marginFloorPct}
-                change={(marginFloorPct) => change({ ...draft, marginFloorPct })} />
+              <Margin name="Minimum margin for the misread" from={rules.marginFloorPct} value={displayed.marginFloorPct}
+                change={(marginFloorPct) => change({ ...displayed, marginFloorPct })} />
             ) : (
               <div className="seg" role="group" aria-label="Mock buyer for Win’s email">
                 <button aria-pressed={!returning} onClick={() => setBuyer(winEmail.account)}>New buyer</button>
@@ -168,8 +183,8 @@ export default function App() {
               {planted ? 'Try Win’s email' : 'Plant a misread'} <span>→</span>
             </button>
           </div>
-          <a className="under" href={planted ? '#rules' : '#gates'}>
-            {planted ? <>Replay {REQUESTS.length} requests ↓</> : 'See all six gates ↓'}
+          <a className="under" href="#rules">
+            Replay {REQUESTS.length} requests ↓
           </a>
           <small className="wrap">
             Independent demo. InstaLILY didn’t request it. The distributor, accounts, parts and competitor names are fictional.
@@ -177,6 +192,7 @@ export default function App() {
         </section>
         <RulesPanel
           batch={batch}
+          checking={checking}
           applied={applied}
           change={change}
           browse={setBrowse}
@@ -185,7 +201,7 @@ export default function App() {
           apply={() => {
             if (canApply(batch, rules)) {
               setStage('manual')
-              setRules(draft)
+              setRules(displayed)
               setPlanted(false)
             }
           }}

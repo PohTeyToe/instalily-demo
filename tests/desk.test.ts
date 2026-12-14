@@ -105,7 +105,10 @@ describe('the request editor', () => {
         expect(d.total).toBe(1168)
       } else {
         expect(d.lines).toHaveLength(2)
-        expect(d.total).toBeGreaterThan(0)
+        if (sample.name === 'Discount') {
+          expect(d.gates).toContain('authorization')
+          expect(d.lines.every((line) => line.extended === null)).toBe(true)
+        } else expect(d.total).toBeGreaterThan(0)
       }
     })
   }
@@ -153,4 +156,17 @@ describe('positive evidence for each line', () => {
     expect(score.extractionLinesRight).toBe(extra.lines.length - 1)
     expect(validateExtraction({ ...goldExtraction(key), schema_version: 'unknown' }).ok).toBe(false)
   })
+})
+
+it('changing only the floor clears all six gates on T20 but cannot release the underquote', () => {
+  const id = PLANTED.requestId
+  const initial = preview(SHIPPED_RULES, true, original)
+  expect(initial.rules.marginFloorPct).toBe(18)
+  expect(initial.decisions.get(id)).toMatchObject({ gates: ['margin'], lane: 'held', total: 964.08 })
+  const lowered = preview(trialRules(SHIPPED_RULES), true, original)
+  expect(lowered.rules).toEqual({ ...SHIPPED_RULES, marginFloorPct: 15 })
+  expect(lowered.decisions.get(id)).toMatchObject({ gates: [], lane: 'untouched', total: 964.08, reviewReasons: [], unresolved: [] })
+  expect(lowered.changes.filter((c) => c.wrong).map((c) => c.id)).toEqual([id])
+  expect(canApply(lowered, SHIPPED_RULES)).toBe(false)
+  expect(original.get(id)!.total).toBe(1216.80)
 })
