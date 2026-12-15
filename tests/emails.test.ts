@@ -61,3 +61,27 @@ it.each(['40 pcs of sealed bearings', '4 boxes of 10 sealed bearings', 'sealed b
     expect(d.lines).toMatchObject([{ ref: item, sku: null, extended: null }, { sku: 'KS-VB-A48', extended: null }])
   },
 )
+
+it.each(['wave washers', 'blue spacers', 'stainless retaining rings', 'sprockets', 'rubber bushing', 'spacer', 'flat gasket', 'ceramic rollers'])(
+  'keeps an uncounted line for “%s” in the written position', (item) => {
+    for (const parts of [[item], [item, '3 A48 belts'], ['3 A48 belts', item], ['3 A48 belts', item, '2 6203-2RS']]) {
+      const body = parts.join('\n')
+      const d = read(body)
+      expect(d, body).toMatchObject({ lane: 'held', total: 0, readyBy: null })
+      expect(d.lines.map((l) => l.ref), body).toEqual(parts.map((p) => p.replace(/^\d+ /, '')))
+      expect(d.lines[parts.indexOf(item)]).toMatchObject({
+        sku: null, qty: null, unresolvedReason: expect.stringContaining(`“${item}”`),
+      })
+      for (const l of d.lines) expect(l).toMatchObject({ extended: null, unitPrice: null, fromBranch: null, readyDate: null })
+    }
+  },
+)
+
+it('keeps neighbouring missing descriptions separate through the whole email', () => {
+  const d = read('Hello Priya,\n3 A48 belts\nwave washers\nblue spacers\nRegards, Sam')
+  expect(d.lines).toMatchObject([
+    { ref: 'A48 belts', sku: 'KS-VB-A48', extended: null },
+    { ref: 'wave washers', sku: null, extended: null },
+    { ref: 'blue spacers', sku: null, extended: null },
+  ])
+})

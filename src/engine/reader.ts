@@ -1,7 +1,7 @@
 // The editor may price only a complete request. Field tokens keep their
 // ranges in the original text, and a rejected field blocks every item.
 import { DATE_PATTERNS, datesIn } from './dates.ts'
-import { MEASURE, PACKS, unitWord } from './units.ts'
+import { courtesies } from './courtesy.ts'
 import type { Indexed } from './decide.ts'
 import { isQuestion, items, namesProduct, parseItem, type Token } from './grammar.ts'
 import type { TypedExtraction, TypedLine } from './types.ts'
@@ -15,20 +15,6 @@ const AUTH = /\$\s?\d|\b(?:approved|confirmed|authorized|authorised|agreed|promi
 const header = /^ *(?:part|sku|part no), *(?:qty|quantity)(?:, *(?:unit|uom))?(?:, *comment)? *(?=\r?\n)/i
 const declined = /(?:^|(?<=;)) *do not quote \d+ [a-z][a-z0-9]*-[a-z0-9-]+ *(?:;|$)/gim
 const priceClaim = /(?:, *)?\b(?:vp approved|at) +\$\d+(?:\.\d\d)?(?: each)?(?=\s*(?:[.,!?]|$))|^your rep said \d{1,2}% off is fine on these\.? *$/gim
-// Only an email ending can sign off. The comma introduces a single
-// capitalized given name, not another arbitrary line of text.
-const signoff = /(?:, *)?\b(?:thanks|thank you|many thanks|regards|kind regards|best regards|cheers)(?:,\s*([\p{L}]+))?[.,!]?\s*$/iu
-const reservedName = /^(?:cancel|cancelled|scratch|remove|drop|not|no|without|except|instead|actually|only|just|maybe|about|around|or|either|hold|stop|ignore|change|correction|revise|omit|return|urgent|later|tomorrow|today|double|dozen|pair|half|couple|crates?|cartons?|pallets?|skids?|bundles?|belts?|bearings?)$/i
-const measure = new RegExp(`^${MEASURE}$`, 'i')
-function closing(body: string) {
-  const match = signoff.exec(body)
-  if (!match) return
-  const name = match[1]
-  if (name && (!/^\p{Lu}\p{Ll}{1,30}$/u.test(name) || reservedName.test(name) ||
-    measure.test(name) || PACKS.has(unitWord(name)) || unitWord(name) === 'each')) return
-  return match
-}
-
 const deadlines = DATE_PATTERNS.map((pattern) => new RegExp(
   String.raw`\b(?:need(?:ed)?(?: (?:them|everything|it))? |deliver )?by:? +(?:${pattern.source})(?=$|[\s.!?,;])`, 'gi',
 ))
@@ -54,8 +40,10 @@ export function readRequest(body: string, received: string, idx: Indexed): Readi
       dates.push(m[0])
     } else if (kind === 'declined' || kind === 'auth') issues.push(`I couldn’t place “${m[0].trim()}”.`)
   }
-  const end = closing(body)
-  if (end) field(end, 'courtesy')
+  for (const frame of courtesies(body)) {
+    fields.set(frame.start, frame)
+    spans.push({ start: frame.start, end: frame.end, kind: 'courtesy' })
+  }
   const table = header.exec(body)
   if (table) field(table, 'ask')
   for (const m of body.matchAll(declined)) field(m, 'declined')

@@ -165,6 +165,7 @@ it('blocks every item for a stray token anywhere in the request', { timeout: 120
     'actually', 'only', 'just', 'maybe', 'about', 'around', 'or', 'either', '1.', '1)', '1:', '?',
   ]
   const examples = new Set([
+    'Hey,\nWe need 3 KS-VB-A48 asap.\nThank you.', 'Hello team,\nPlease send 1000 ft KS-CBL-04C18-S.\nBest regards!',
     'need 3 KS-VB-A48 asap thanks', 'Hi, can I get 24 of the 6203-2RS bearings?', 'Please quote 10 AC-PX18-08PO-Q.',
     '3 KS-VB-A48; 10 AC-PX18-08PO-Q', 'TE-CT-AUX11, qty: 2 boxes of 10', '3 x 1000 ft reels KS-CBL-04C18-S',
     'Job A: 30 x TE-CT-AUX11', 'Part,Qty,Unit\nTE-CT-AUX11,2,box of 10',
@@ -191,7 +192,7 @@ it('blocks every item for a stray token anywhere in the request', { timeout: 120
   }
   for (const body of examples) {
     const csv = body.startsWith('Part,')
-    const greeting = /^(?:Hi(?: team| there)?|Morning|Hello team|Good morning|Good afternoon)[,!]\n/
+    const greeting = /^(?:Hi(?: team| there)?|Hey|Hello team|Good morning|Good afternoon)[,!]\n/
     const later = (s: string) => {
       if (csv) return s.replace('\n', '\nKS-VB-A48,4,ea\n')
       const at = s.match(greeting)?.[0].length ?? 0

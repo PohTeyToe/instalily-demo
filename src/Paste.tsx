@@ -13,7 +13,7 @@ import type { Browse } from './Queue.tsx'
 const cable = samples.find((s) => s.name === 'Cable')!
 
 const KIND_LABEL: Record<SpanKind, string> = {
-  courtesy: 'sign-off',
+  courtesy: 'greeting or sign-off',
   part: 'part number',
   desc: 'description',
   qty: 'quantity',
@@ -122,13 +122,13 @@ export function Paste({ batch, browse, draft, setDraft, quote }: {
                 Clear
               </button>
             </div>
+            <small>Sign-offs use a short list of names. Other words hold the quote.</small>
             <small>Mock distributor · {CATALOG.length} parts · Add a line</small>
             <div className="examples" role="group" aria-label="Add a catalog item">
               {examples.map(([name, line]) => (
                 <button key={name} title={line} onClick={() => addItem(line)}>{name}</button>
               ))}
             </div>
-            <small>Extra notes can hold pricing for review.</small>
           </div>
           <div className="outcomes">
             <div className="label-row" aria-live="polite">

@@ -154,7 +154,7 @@ function tokenize(text: string, idx: Indexed, fields: Map<number, Token>, csv: b
       let last = i
       while (raw[last + 1]?.start < field.end) last++
       if (raw[last].end === field.end) {
-        if (field.word === 'D') out.push(field)
+        if (field.word === 'D' || field.word === 'G' || field.word === 'C') out.push(field)
         i = last
         continue
       }
@@ -188,9 +188,9 @@ const integer = /^(?:[1-9]\d{0,5}|[1-9]\d{0,2},\d{3})$/
 // on continuation lines and units alone are not additional products.
 const measure = new RegExp(`^${MEASURE}$`, 'i')
 const join = /^(?:;|\+|and|plus|also)$/
-const productNoun = /^(?:bearings?|(?:v-)?belts?|glands?|cables?|fittings?|washers?|brackets?|bushings?|seals?|locknuts?)$/
+const productNoun = /^(?:bearing|(?:v-)?belt|gland|cable|fitting|washer|bracket|bushing|seal|locknut|spacer|gasket|sprocket|sleeve|shim|spring|bolt|screw|nut|o-ring)s?$/
 export function namesProduct(row: Token[]) {
-  return row.some((t) => t.part || productNoun.test(t.word))
+  return row.some((t) => t.part || productNoun.test(t.word)) || bareItem(row)
 }
 
 function itemStarts(row: Token[]) {
@@ -222,7 +222,20 @@ function itemStarts(row: Token[]) {
       !['U', 'B'].includes(symbol(t)) && !/^(?:of|the|x|please|dozen)$/.test(t.word))
     if (unknown) starts.push(unknown)
   }
+  if (!starts.length && bareItem(row)) starts.push(row[0])
   return starts
+}
+
+// A standalone description can be the only evidence of a missing item.
+// Keep free-form names on physical lines separate, without splitting off
+// pack notes, count labels, units or the words inside a sentence.
+function bareItem(row: Token[]) {
+  const form = itemForm(row.map(symbol).concat('')).trimEnd()
+  const words = form.replace(/ \.$/, '').split(' ')
+  const noun = words.at(-1)!
+  if (measure.test(noun) || /^(?:crates?|cartons?|pallets?|skids?|bundles?|pairs?)$/.test(noun)) return false
+  if (!words.every((w) => /^[\p{Ll}][\p{Ll}\d-]*$/u.test(w) && !/^(?:qty|comments|per)$/.test(w))) return false
+  return productNoun.test(noun) || /[a-z]{2}[^siu]s$/.test(noun) || (words.length > 1 && !form.endsWith('.'))
 }
 
 function separator(tokens: Token[]) {
@@ -254,7 +267,12 @@ export function items(text: string, idx: Indexed, fields: Map<number, Token>, cs
     const starts = csv ? row.filter((t) => t.part || t.word === ',') : itemStarts(row)
     for (const t of starts) anchors.add(t)
     const hasPart = starts.length > 0 || row.some((t, i) => t.word === 'qty' && row[i - 1]?.word === '.')
-    if (hasPart && named) groups.push([])
+    // A new greeting cannot introduce a continuation (e.g. “Hi Sam, M”
+    // on the next line must not convert the previous cable order to metres).
+    if (named && (hasPart || row[0]?.word === 'G')) {
+      groups.push([])
+      named = false
+    }
     if (hasPart) named = true
     groups.at(-1)!.push(...row)
   }
@@ -298,9 +316,15 @@ function symbol(t: Token) {
 // N = positive integer, P = one product, U = unit, B = container, D = deadline.
 // All matchers are anchored. Commas, periods and colons are only legal in
 // specific positions. A question may end a polite request, never a count.
-const greeting = /^(?:hi|hello|hey|dear|morning|good morning|good afternoon)(?: sales team| team| sales| there)?(?: ,| !)? /
-const question = /^(?:(?:can|could|would) (?:you (?:please )?(?:quote|price out|price|send)|i (?:get|have))|do you have) /
-const lead = /^(?:job [a-z] : )?(?:(?:pls|please) )?(?:(?:quote|price out|price|pricing on|we need|need|send) )?(?:qty(?: :)? )?/
+// G = greeting. C = sign-off with trailing text, always rejected.
+const question = /(?:(?:can|could|would) (?:you (?:please )?(?:quote|price out|price|send)|i (?:get|have))|do you have) /
+const lead = /(?:job [a-z] : )?(?:(?:pls|please) )?(?:(?:quote|price out|price|pricing on|we need|need|send) )?(?:qty(?: :)? )?/
+const request = `(?:${question.source})?${lead.source}`
+const introduction = new RegExp(`^(?:G )?${request}`)
+const asksQuestion = new RegExp(`^(?:G )?${question.source}`)
+// For diagnostics only. Isolate words before a recognizable request even
+// when there is no comma between the addressee and “can you quote …”.
+const strayPrefix = new RegExp(String.raw`^([\p{Ll}UB-]+(?: [\p{Ll}UB-]+)*?) (?:[,!] )?${request}(?:N (?:U )?P|P (?:qty )?N)(?: |$)`, 'u')
 const countFirst = /^N(?: x)?(?: U)?(?: of)?(?: the)? P$/
 const partFirst = /^P (?:(?:[,.] )?qty(?: :)? |x )?N(?: U)?$/
 const unitLast = /^N(?: x)? P (?:U|\( U \))$/
@@ -309,7 +333,7 @@ const note = /^(?:N B P N U (?:\/|per) B|P comments : N B(?: please)? , N U per 
 const tableRow = /^P , N , (?:U|B of N|B , N U B)$/
 
 function itemForm(symbols: string[]) {
-  return symbols.join(' ').replace(greeting, '').replace(question, '').replace(lead, '')
+  return symbols.join(' ').replace(introduction, '')
 }
 
 export function parseItem(body: string, words: Token[], asking: boolean, csv: boolean, idx: Indexed): TypedLine {
@@ -322,6 +346,11 @@ export function parseItem(body: string, words: Token[], asking: boolean, csv: bo
   const ref = parts.length === 1 ? source(parts[0])
     : body.slice(words[first].start, words.at(-1)!.end).replace(/(?<=[a-z])(?:,? please)?\.$/i, '')
   const reject = (issue: string): TypedLine => ({ ref, issue, qty: null })
+  const closing = words.find((t) => t.word === 'C')
+  if (closing) {
+    const extra = body.slice(closing.end).trim().replace(/(?<=\p{L})[.!]$/u, '')
+    return reject(`I couldn’t place “${extra}”.`)
+  }
   if (!parts.length) return reject(missing(ref, idx))
   if (parts.length > 1) return reject(`Separate the items in “${raw}” and give a count for each.`)
   const part = parts[0]
@@ -363,6 +392,11 @@ export function parseItem(body: string, words: Token[], asking: boolean, csv: bo
     }
     return { ...fields, uom: kind, per_pack: numbers[1], parsed: { descriptionSku: sku, contentsUnit: measure && unitWord(measure) } }
   }
+  const stray = first > 0 && strayPrefix.exec(form)
+  if (stray) {
+    const last = first + stray[1].split(' ').length - 1
+    return reject(`I couldn’t place “${body.slice(words[first].start, words[last].end)}”.`)
+  }
   if (form.includes('?')) return reject(`I couldn’t place “?” in “${raw}”. Please confirm the request.`)
   if (form === 'P') return reject('The request gives no quantity. Give one whole number.')
   if (units.length > 1 || (units.length && (form.includes('/') || numbers.length > 1))) {
@@ -378,5 +412,5 @@ export function parseItem(body: string, words: Token[], asking: boolean, csv: bo
 }
 
 export function isQuestion(tokens: Token[]) {
-  return question.test(tokens.map(symbol).join(' ').replace(greeting, ''))
+  return asksQuestion.test(tokens.map(symbol).join(' '))
 }
